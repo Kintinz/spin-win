@@ -230,7 +230,7 @@ const I18N = {
     'results.undo':'Undo', 'results.stats':'Thống kê', 'results.clear':'Xoá', 'results.export':'Export', 'results.count':'{count} kết quả', 'warning.share':'PHÁT HIỆN CHIA SẺ MÀN HÌNH — Panel điều khiển đã bị tắt',
     'seo.title':'Vòng quay may mắn và bốc thăm ngẫu nhiên miễn phí', 'seo.lead':'Spin & Win là công cụ trực tuyến giúp bạn tạo vòng quay từ danh sách tên hoặc lựa chọn, quay số ngẫu nhiên, chia đội và đọc tên bằng TTS. Không cần đăng ký, phù hợp cho giải trí, lớp học, team building và các sự kiện hợp pháp.', 'seo.whatTitle':'Bạn có thể làm gì với Spin & Win?', 'seo.whatText':'Tạo nhiều vòng quay, nhập dữ liệu nhanh, xáo trộn danh sách, lưu kịch bản, chia sẻ bằng QR và mở overlay riêng cho trình chiếu hoặc OBS.', 'seo.featuresTitle':'Tính năng chính', 'seo.featureWheel':'Vòng quay tên và hình ảnh ngẫu nhiên', 'seo.featureNumber':'Quay số theo cấu hình hoặc danh sách có sẵn', 'seo.featureTeams':'Chia đội tự động và cân bằng', 'seo.featureExtras':'Âm thanh, TTS, giao diện sáng/tối và chia sẻ QR', 'seo.note':'Spin & Win chỉ là công cụ hỗ trợ giải trí và tổ chức hoạt động hợp pháp. Không sử dụng cho cá cược, cờ bạc, đổi thưởng, gian lận hoặc mục đích vi phạm pháp luật.',
     'policy.open':'Đọc quy định sử dụng', 'policy.title':'Quy định sử dụng Spin & Win', 'policy.lead':'Vui lòng đọc các nguyên tắc sử dụng dưới đây. Bạn vẫn có thể sử dụng web dù đồng ý hay không đồng ý với nội dung này.', 'policy.purposeTitle':'1. Mục đích sử dụng', 'policy.purposeText':'Spin & Win được cung cấp cho mục đích giải trí, random picker, bốc thăm, chia đội và các hoạt động hợp pháp.', 'policy.prohibitedTitle':'2. Hành vi không được phép', 'policy.prohibitedText':'Không sử dụng web cho hành vi vi phạm pháp luật, cá cược, đặt cược ăn tiền, đổi thưởng, xổ số hoặc cờ bạc trá hình; không gian lận, lừa đảo hoặc giả mạo kết quả.', 'policy.responsibilityTitle':'3. Trách nhiệm của người dùng', 'policy.responsibilityText':'Người dùng tự chịu trách nhiệm về mục đích sử dụng, nội dung nhập vào và quyền sử dụng tên, hình ảnh, âm thanh hoặc dữ liệu của bên thứ ba.', 'policy.resultTitle':'4. Kết quả và quyết định', 'policy.resultText':'Kết quả ngẫu nhiên chỉ hỗ trợ giải trí và vận hành sự kiện. Hãy tự kiểm tra và chịu trách nhiệm trước khi dùng kết quả cho quyết định quan trọng.', 'policy.ownerTitle':'5. Quyền của chủ web', 'policy.ownerText':'Chủ web có quyền thay đổi quy định, từ chối hỗ trợ, hạn chế hoặc ngừng quyền truy cập và gỡ nội dung có dấu hiệu vi phạm hoặc lạm dụng.', 'policy.disclaimerTitle':'6. Giới hạn trách nhiệm', 'policy.disclaimerText':'Trong phạm vi pháp luật cho phép, chủ web không chịu trách nhiệm về việc sử dụng sai mục đích, tranh chấp giữa các bên, nội dung do người dùng nhập hoặc gián đoạn do thiết bị, trình duyệt, mạng và dịch vụ bên ngoài.', 'policy.dataTitle':'7. Dữ liệu trên trình duyệt', 'policy.dataText':'Cấu hình và dữ liệu vận hành có thể được lưu cục bộ trong trình duyệt. Người dùng tự chịu trách nhiệm khi dùng thiết bị chung, xóa dữ liệu trình duyệt hoặc mất dữ liệu cục bộ.', 'policy.updateTitle':'8. Cập nhật quy định', 'policy.updateText':'Quy định có thể được cập nhật khi cần. Nội dung mới sẽ được hiển thị tại popup này để người dùng tiện theo dõi.', 'policy.footer':'Quy định này là thông báo sử dụng trên giao diện và không thay thế việc rà soát pháp lý chuyên nghiệp.', 'policy.close':'Đã hiểu, đóng',
-    'common.ok':'OK', 'common.cancel':'Huỷ', 'common.close':'Đóng', 'common.copy':'Copy', 'common.delete':'Xoá', 'common.apply':'Áp dụng', 'common.test':'Test', 'common.random':'Random',
+    'nav.home':'Trang chủ', 'nav.deviceInfo':'Thông tin máy', 'common.saved':'Đã lưu', 'nav.duckLink':'Đua vịt', 'nav.duckTitle':'Đua vịt ngẫu nhiên', 'common.ok':'OK', 'common.cancel':'Huỷ', 'common.close':'Đóng', 'common.copy':'Copy', 'common.delete':'Xoá', 'common.apply':'Áp dụng', 'common.test':'Test', 'common.random':'Random',
     'result.title':'Kết quả', 'result.remove':'Xoá tên này', 'result.winnersCount':'{count} người thắng cuộc', 'suspense.default':'Người thắng là...',
     'customize.title':'Tùy chỉnh', 'customize.spinTab':'Trong khi quay', 'customize.afterTab':'Sau khi quay', 'customize.lookTab':'Giao diện',
     'settings.duration':'Thời gian quay', 'settings.volume':'Âm lượng', 'settings.tickEnabled':'Bật âm thanh khi quay', 'settings.tickType':'Loại âm quay', 'settings.uploadTick':'Upload âm quay', 'settings.uploadWin':'Upload âm thắng',
@@ -250,7 +250,7 @@ const I18N = {
     'qr.title':'QR Share', 'qr.description':'Quét bằng điện thoại để mở vòng quay trên thiết bị khác',
     'teams.title':'Chia đội tự động', 'teams.description':'Dán danh sách người → chọn cách chia → nhận kết quả ngẫu nhiên cân bằng.', 'teams.names':'Danh sách', 'teams.namesPlaceholder':'Mỗi dòng 1 tên...', 'teams.method':'Cách chia', 'teams.fixed':'Số đội cố định', 'teams.perTeam':'Số người / đội', 'teams.count':'Số đội', 'teams.people':'Số người / đội', 'teams.teamNames':'Tên đội', 'teams.teamNamesPlaceholder':'VD: Đội A, Đội B, Đội C (để trống → tự đặt)', 'teams.randomize':'Chia ngẫu nhiên', 'teams.copy':'Copy kết quả',
     'templates.title':'Mẫu vòng quay có sẵn', 'templates.description':'Click 1 mẫu để tạo vòng quay mới.', 'stats.title':'Thống kê người thắng', 'number.configTitle':'Cấu hình chi tiết vòng quay số',
-    'wheel.type':'Vòng quay', 'wheel.nameType':'Vòng quay tên', 'wheel.typeRange':'Dải số', 'wheel.typeRoller':'Con lăn', 'wheel.items':'mục', 'wheel.spins':'lượt', 'wheel.spin':'SPIN', 'wheel.clickToSpin':'Click để quay', 'wheel.duplicate':'Nhân bản', 'wheel.delete':'Xoá', 'wheel.itemsCount':'{count} mục', 'wheel.addNames':'Thêm tên', 'number.columnTitle':'Cột {count}',
+    'wheel.type':'Vòng quay', 'wheel.name':'Tên vòng quay', 'wheel.nameType':'Vòng quay tên', 'wheel.typeRange':'Dải số', 'wheel.typeRoller':'Con lăn', 'wheel.items':'mục', 'wheel.spins':'lượt', 'wheel.spin':'SPIN', 'wheel.clickToSpin':'Click để quay', 'wheel.duplicate':'Nhân bản', 'wheel.delete':'Xoá', 'wheel.itemsCount':'{count} mục', 'wheel.addNames':'Thêm tên', 'number.columnTitle':'Cột {count}',
     'range.type':'Dải số', 'range.name':'Quay dải', 'range.configure':'Cấu hình dải', 'range.from':'Từ', 'range.to':'Đến', 'range.step':'Bước', 'range.color':'Màu', 'range.meta':'Dải: {min} → {max} · bước {step}', 'range.summary':'[Quay dải số]\n\nDải: {min} → {max}\nBước: {step}\nĐịnh dạng: {decimals} số thập phân\nPrefix/Suffix: "{prefix}" ... "{suffix}"\n\n→ Bấm Cấu hình dải để cấu hình nâng cao\n→ Chỉnh dải, bước, màu trực tiếp trên card', 'range.decimalsPrompt':'Số chữ số thập phân (0 = số nguyên):', 'range.prefixPrompt':'Tiền tố (VD: "$" hoặc để trống):', 'range.suffixPrompt':'Hậu tố (VD: "đ" hoặc để trống):',
     'roller.type':'Con lăn', 'roller.name':'Con lăn', 'roller.direction':'Hướng', 'roller.horizontal':'Ngang', 'roller.vertical':'Dọc', 'roller.palette':'Bảng màu', 'roller.empty':'Chưa có mục',
     'number.digits':'chữ số', 'number.columns':'Số chữ số / cột', 'number.groups':'Số nhóm (nhân)', 'number.chooseList':'Chọn từ danh sách', 'number.orType':'Hoặc gõ tay', 'number.manual':'Số trúng', 'number.manualPlaceholder':'Gõ nguyên chuỗi (VD: NV001)', 'number.listPlaceholder':'Số VD: 042|123', 'number.randomPlaceholder':'VD: 042 hoặc 042|123 nếu nhiều nhóm', 'number.poolHeading':'Danh sách kết quả cố định', 'number.poolDescription':'Dán danh sách mã/tên (1 dòng 1 giá trị). Slot chỉ dừng ở 1 trong các giá trị này. Hỗ trợ cả số + chữ + ký hiệu.', 'number.poolCount':'Đang dùng {count} giá trị', 'number.noPool':'Chưa dùng (đang random tự do)', 'number.autoDigits':'Tự động theo danh sách', 'number.advanced':'Để cấu hình nâng cao', 'number.randomHeading':'Random tự do (khi không dùng danh sách):', 'number.disabledHeading':'Vô hiệu khi dùng danh sách:', 'number.digitMin':'Digit min', 'number.digitMax':'Digit max', 'number.charset':'Bộ ký tự', 'number.charsetPlaceholder':'Để trống dùng min-max. VD: 0123456789 hoặc ABCDEF hoặc XO', 'number.zeroToNine':'Số 0-9', 'number.hex':'Hex', 'number.binary':'Nhị phân', 'number.alphabet':'A-Z', 'number.dice':'Xúc xắc', 'number.cards':'Bài', 'number.slot':'Slot', 'number.separator':'Dấu phân cách', 'number.prefix':'Tiền tố', 'number.suffix':'Hậu tố', 'number.prefixSuffix':'Tiền tố / Hậu tố', 'number.bgColor':'Màu nền slot', 'number.columnColors':'Màu từng cột', 'number.durationMultiplier':'Tốc độ quay ×', 'number.spinStyle':'Kiểu quay', 'number.stagger':'Lệch nhịp', 'number.staggerDefault':'Lệch nhịp (mặc định)', 'number.together':'Cùng lúc', 'number.sequential':'Từng số một', 'number.staggerDescription':'các số dừng lệch nhau chút', 'number.togetherDescription':'tất cả số dừng đúng cùng thời điểm', 'number.sequentialDescription':'số 1 dừng xong mới đến số 2, rồi số 3...', 'number.showResult':'Hiển thị text kết quả dưới slot', 'number.preview':'Preview kết quả', 'number.allowDup':'Cho phép trùng số', 'number.padChar':'Ký tự đệm', 'number.applyList':'Áp dụng', 'number.clearList':'Bỏ danh sách',
@@ -272,7 +272,7 @@ const I18N = {
     'results.undo':'Undo', 'results.stats':'Statistics', 'results.clear':'Clear', 'results.export':'Export', 'results.count':'{count} results', 'warning.share':'SCREEN SHARING DETECTED — Control panel disabled',
     'seo.title':'Free lucky wheel and random picker', 'seo.lead':'Spin & Win is an online tool for creating wheels from names or choices, picking random numbers, splitting teams and reading names with TTS. No registration is required; it is suitable for entertainment, classrooms, team building and lawful events.', 'seo.whatTitle':'What can you do with Spin & Win?', 'seo.whatText':'Create multiple wheels, enter data quickly, shuffle lists, save scenarios, share by QR and open a separate overlay for presentations or OBS.', 'seo.featuresTitle':'Key features', 'seo.featureWheel':'Random name and image wheel', 'seo.featureNumber':'Number picker from settings or a prepared list', 'seo.featureTeams':'Automatic, balanced team split', 'seo.featureExtras':'Sound, TTS, light/dark themes and QR sharing', 'seo.note':'Spin & Win is a tool for entertainment and lawful activities only. Do not use it for betting, gambling, prize exchange, fraud or unlawful purposes.',
     'policy.open':'Read usage rules', 'policy.title':'Spin & Win usage rules', 'policy.lead':'Please read the principles below. You can continue using the website whether you agree or disagree with this content.', 'policy.purposeTitle':'1. Purpose of use', 'policy.purposeText':'Spin & Win is provided for entertainment, random picker, drawing, team splitting and other lawful activities.', 'policy.prohibitedTitle':'2. Prohibited use', 'policy.prohibitedText':'Do not use the website for unlawful conduct, gambling, cash betting, prize exchange, disguised lottery or gambling; do not cheat, defraud or falsify results.', 'policy.responsibilityTitle':'3. User responsibility', 'policy.responsibilityText':'Users are responsible for their purpose of use, submitted content and the right to use names, images, audio or data belonging to third parties.', 'policy.resultTitle':'4. Results and decisions', 'policy.resultText':'Random results only support entertainment and event operations. Verify the result yourself and take responsibility before using it for an important decision.', 'policy.ownerTitle':'5. Website owner rights', 'policy.ownerText':'The website owner may change these rules, refuse support, restrict or stop access, and remove content that appears to violate the rules or abuse the service.', 'policy.disclaimerTitle':'6. Liability limits', 'policy.disclaimerText':'To the extent permitted by law, the website owner is not responsible for misuse, disputes between parties, user-submitted content, or interruptions caused by devices, browsers, networks or external services.', 'policy.dataTitle':'7. Browser data', 'policy.dataText':'Configuration and operational data may be stored locally in the browser. Users are responsible for shared devices, clearing browser data or losing local data.', 'policy.updateTitle':'8. Rule updates', 'policy.updateText':'These rules may be updated when needed. New content will be shown in this popup for users to review.', 'policy.footer':'These rules are an on-screen usage notice and do not replace professional legal review.', 'policy.close':'Understood, close',
-    'common.ok':'OK', 'common.cancel':'Cancel', 'common.close':'Close', 'common.copy':'Copy', 'common.delete':'Delete', 'common.apply':'Apply', 'common.test':'Test', 'common.random':'Random',
+    'nav.home':'Home', 'nav.deviceInfo':'Device info', 'common.saved':'Saved', 'nav.duckLink':'Duck race', 'nav.duckTitle':'Random duck race', 'common.ok':'OK', 'common.cancel':'Cancel', 'common.close':'Close', 'common.copy':'Copy', 'common.delete':'Delete', 'common.apply':'Apply', 'common.test':'Test', 'common.random':'Random',
     'result.title':'Result', 'result.remove':'Remove this name', 'result.winnersCount':'{count} winners', 'suspense.default':'The winner is...',
     'customize.title':'Customize', 'customize.spinTab':'While spinning', 'customize.afterTab':'After spinning', 'customize.lookTab':'Appearance',
     'settings.duration':'Spin duration', 'settings.volume':'Volume', 'settings.tickEnabled':'Play sound while spinning', 'settings.tickType':'Spin sound', 'settings.uploadTick':'Upload spin sound', 'settings.uploadWin':'Upload winning sound',
@@ -292,7 +292,7 @@ const I18N = {
     'qr.title':'QR Share', 'qr.description':'Scan with your phone to open the wheel on another device',
     'teams.title':'Automatic team split', 'teams.description':'Paste a list of people → choose a split method → get balanced random teams.', 'teams.names':'Names', 'teams.namesPlaceholder':'One name per line...', 'teams.method':'Split method', 'teams.fixed':'Fixed number of teams', 'teams.perTeam':'People per team', 'teams.count':'Teams', 'teams.people':'People / team', 'teams.teamNames':'Team names', 'teams.teamNamesPlaceholder':'e.g. Team A, Team B, Team C (leave empty to auto-name)', 'teams.randomize':'Split randomly', 'teams.copy':'Copy result',
     'templates.title':'Ready-made wheel templates', 'templates.description':'Click a template to create a new wheel.', 'stats.title':'Winner statistics', 'number.configTitle':'Detailed number wheel settings',
-    'wheel.type':'Wheel', 'wheel.nameType':'Name wheel', 'wheel.typeRange':'Number range', 'wheel.typeRoller':'Roller', 'wheel.items':'items', 'wheel.spins':'spins', 'wheel.spin':'SPIN', 'wheel.clickToSpin':'Click to spin', 'wheel.duplicate':'Duplicate', 'wheel.delete':'Delete', 'wheel.itemsCount':'{count} items', 'wheel.addNames':'Add names', 'number.columnTitle':'Column {count}',
+    'wheel.type':'Wheel', 'wheel.name':'Wheel name', 'wheel.nameType':'Name wheel', 'wheel.typeRange':'Number range', 'wheel.typeRoller':'Roller', 'wheel.items':'items', 'wheel.spins':'spins', 'wheel.spin':'SPIN', 'wheel.clickToSpin':'Click to spin', 'wheel.duplicate':'Duplicate', 'wheel.delete':'Delete', 'wheel.itemsCount':'{count} items', 'wheel.addNames':'Add names', 'number.columnTitle':'Column {count}',
     'range.type':'Number range', 'range.name':'Range', 'range.configure':'Range settings', 'range.from':'From', 'range.to':'To', 'range.step':'Step', 'range.color':'Color', 'range.meta':'Range: {min} → {max} · step {step}', 'range.summary':'[Number range]\n\nRange: {min} → {max}\nStep: {step}\nDecimals: {decimals}\nPrefix/Suffix: "{prefix}" ... "{suffix}"\n\n→ Open Range settings for advanced options\n→ Edit range, step and color directly on the card', 'range.decimalsPrompt':'Decimal places (0 = integer):', 'range.prefixPrompt':'Prefix (e.g. "$" or leave empty):', 'range.suffixPrompt':'Suffix (e.g. "đ" or leave empty):',
     'roller.type':'Roller', 'roller.name':'Roller', 'roller.direction':'Direction', 'roller.horizontal':'Horizontal', 'roller.vertical':'Vertical', 'roller.palette':'Palette', 'roller.empty':'No entries yet',
     'number.digits':'digits', 'number.columns':'Digits / column', 'number.groups':'Number of groups', 'number.chooseList':'Choose from list', 'number.orType':'Or type manually', 'number.manual':'Winning number', 'number.manualPlaceholder':'Type the full value (e.g. NV001)', 'number.listPlaceholder':'Number, e.g. 042|123', 'number.randomPlaceholder':'e.g. 042 or 042|123 for multiple groups', 'number.poolHeading':'Fixed result list', 'number.poolDescription':'Paste codes or names, one value per line. The slot will stop at one of these values. Numbers, letters and symbols are supported.', 'number.poolCount':'Using {count} values', 'number.noPool':'Not used (free random)', 'number.autoDigits':'Automatic from list', 'number.advanced':'for advanced settings', 'number.randomHeading':'Free random (when no list is used):', 'number.disabledHeading':'Disabled when using a list:', 'number.digitMin':'Digit min', 'number.digitMax':'Digit max', 'number.charset':'Character set', 'number.charsetPlaceholder':'Leave empty for min-max. E.g. 0123456789 or ABCDEF or XO', 'number.zeroToNine':'0-9', 'number.hex':'Hex', 'number.binary':'Binary', 'number.alphabet':'A-Z', 'number.dice':'Dice', 'number.cards':'Cards', 'number.slot':'Slot', 'number.separator':'Separator', 'number.prefix':'Prefix', 'number.suffix':'Suffix', 'number.prefixSuffix':'Prefix / Suffix', 'number.bgColor':'Slot background', 'number.columnColors':'Column colors', 'number.durationMultiplier':'Spin speed ×', 'number.spinStyle':'Spin style', 'number.stagger':'Staggered', 'number.staggerDefault':'Staggered (default)', 'number.together':'Together', 'number.sequential':'One by one', 'number.staggerDescription':'numbers stop slightly apart', 'number.togetherDescription':'all numbers stop at the same time', 'number.sequentialDescription':'number 1 stops before number 2, then number 3...', 'number.showResult':'Show result text below slot', 'number.preview':'Result preview', 'number.allowDup':'Allow duplicate numbers', 'number.padChar':'Padding character', 'number.applyList':'Apply', 'number.clearList':'Clear list',
@@ -446,6 +446,8 @@ const PAGE_SEO_COPY = Object.freeze({
 });
 
 const STATIC_I18N = Object.freeze({
+  '#saveIndicator':'common.saved', '#clientInfoModal .mbtn.ghost':'common.close',
+  'header a.tbtn[href$="/duck/"]':'nav.duckLink',
   '#modeSel [data-mode="manual"]':'mode.manual', '#modeSel [data-mode="together"]':'mode.together', '#modeSel [data-mode="sequential"]':'mode.sequential', '#spinAllBtn':'mode.spinAll',
   'header button[onclick="app.addWheel()"]':'nav.wheel', 'header button[onclick="app.addNumWheel()"]':'nav.number', 'header button[onclick="app.addRangeWheel()"]':'nav.range', 'header button[onclick="app.addRollerWheel()"]':'nav.roller', 'header button[onclick="app.openTemplates()"]':'nav.templates', 'header button[onclick="app.openTeamSplit()"]':'nav.teams', 'header button[onclick="app.openSessions()"]':'nav.sessions', 'header button[onclick="app.openQR()"]':'nav.qr', 'header button[onclick="app.openCustomize()"]':'nav.customize',
   '.tab-bar button[data-tab="entries"]':'tabs.entries', '.tab-bar button[data-tab="results"]':'tabs.results',
@@ -462,6 +464,8 @@ const STATIC_I18N = Object.freeze({
 });
 
 const STATIC_I18N_ATTRS = Object.freeze([
+  ['button[onclick="app.openClientInfo()"]','title','nav.deviceInfo'], ['button[onclick="app.openClientInfo()"]','aria-label','nav.deviceInfo'],
+  ['header a.tbtn[href$="/duck/"]','title','nav.duckTitle'], ['a.logo','title','nav.home'],
   ['#wheelPicker','title','aside.currentWheel'], ['#asideRename','title','aside.rename'], ['#asideRename','aria-label','aside.rename'], ['#mobileConfigCloseButton','title','common.close'], ['#mobileConfigCloseButton','aria-label','common.close'], ['#themeButton','title','nav.theme'], ['#themeButton','aria-label','nav.theme'], ['#fullscreenButton','title','nav.fullscreen'], ['#fullscreenButton','aria-label','nav.fullscreen'], ['#muteButton','title','nav.sound'], ['#muteButton','aria-label','nav.sound'], ['#mobileToolsButton','title','nav.mobileTools'], ['#mobileToolsButton','aria-label','nav.mobileTools'], ['#mobileConfigButton','title','nav.mobileConfig'], ['#mobileConfigButton','aria-label','nav.mobileConfig'], ['header button[onclick="app.openQR()"]','title','nav.qr'], ['header button[onclick="app.openQR()"]','aria-label','nav.qr'], ['header button[onclick="app.openCustomize()"]','title','nav.customize'], ['header button[onclick="app.openCustomize()"]','aria-label','nav.customize'],
   ['#modeSel [data-mode="manual"]','title','mode.manualTitle'], ['#modeSel [data-mode="together"]','title','mode.togetherTitle'], ['#modeSel [data-mode="sequential"]','title','mode.sequentialTitle'],
   ['#entriesText','placeholder','entries.placeholder'], ['#sessName','placeholder','sessions.namePlaceholder'], ['#policyFab','title','policy.open'], ['#policyFab','aria-label','policy.open'],
@@ -545,10 +549,8 @@ const app = {
     if(!seo) return;
     const setMeta = (selector, value) => document.querySelector(selector)?.setAttribute('content', value);
     const url = new URL(location.href);
-    const englishUrl = new URL(location.href);
-    englishUrl.searchParams.set('lang', 'en');
     const canonical = document.querySelector('link[rel="canonical"]');
-    if(canonical) canonical.setAttribute('href', url.searchParams.get('lang') === 'en' ? englishUrl.href : `${url.origin}${url.pathname}`);
+    if(canonical) canonical.setAttribute('href', `${url.origin}${this.langPath(url.pathname, this.getLanguage())}`);
     document.title = seo.metaTitle;
     setMeta('meta[name="description"]', seo.description);
     setMeta('meta[property="og:title"]', seo.ogTitle);
@@ -569,6 +571,7 @@ const app = {
     });
   },
   applyStaticLanguage(){
+    this.localizeLinks();
     document.querySelectorAll('[data-i18n]').forEach(el=> this.setDirectText(el,el.dataset.i18n));
     Object.entries(STATIC_I18N).forEach(([selector,key])=> this.setDirectText(document.querySelector(selector),key));
     STATIC_I18N_ATTRS.forEach(([selector,attr,key])=>{
@@ -589,8 +592,8 @@ const app = {
     STATIC_I18N_OPTIONS.forEach(([selector,key])=>{
       const option = document.querySelector(selector); if(option) option.textContent = this.t(key);
     });
-    document.querySelectorAll('.dlg-close').forEach(el=>{
-      el.setAttribute('aria-label',this.t('common.close')); el.setAttribute('title',this.t('common.close'));
+    document.querySelectorAll('.dlg-close,.module-picker-close,.mobile-panel-close,.mobile-panel-backdrop').forEach(el=>{
+      el.setAttribute('aria-label',this.t('common.close')); if(el.classList.contains('dlg-close') || el.hasAttribute('title')) el.setAttribute('title',this.t('common.close'));
     });
     const suspense = $('#suspenseText');
     if(suspense && (!this.state.cfg.suspenseText || this.state.cfg.suspenseText==='Người thắng là...' || this.state.cfg.suspenseText==='The winner is...')) suspense.textContent = this.t('suspense.default');
@@ -635,13 +638,7 @@ const app = {
       if(this.state.cfg.suspenseText==='Người thắng là...' || this.state.cfg.suspenseText==='The winner is...') this.state.cfg.suspenseText = next==='en' ? 'The winner is...' : 'Người thắng là...';
     }
     this.state.cfg.language = next;
-    if(PAGE_MODE){
-      const url = new URL(location.href);
-      if(next === 'en') url.searchParams.set('lang','en');
-      else if(url.pathname.startsWith('/en/')) url.searchParams.set('lang','vi');
-      else url.searchParams.delete('lang');
-      history.replaceState(null, '', url.href);
-    }
+    if(PAGE_MODE) this.syncLanguageUrl(next);
     this.applyLanguage();
     this.save();
   },
@@ -734,6 +731,32 @@ const app = {
     const lang = new URL(location.href).searchParams.get('lang');
     if(lang === 'en' || lang === 'vi') this.state.cfg.language = lang;
     else if(location.pathname.startsWith('/en/')) this.state.cfg.language = 'en';
+    // Đường dẫn là nguồn chuẩn của ngôn ngữ: /spin/ luôn là tiếng Việt, /en/spin/ luôn là tiếng Anh
+    else if(PAGE_MODE) this.state.cfg.language = 'vi';
+    if(PAGE_MODE) this.syncLanguageUrl(this.getLanguage());
+  },
+
+  // Đưa URL về đúng trang của ngôn ngữ đang dùng (/spin/ <-> /en/spin/), bỏ tham số ?lang cũ
+  // để canonical và link chia sẻ luôn trỏ tới bản tĩnh tương ứng.
+  langPath(path, lang){
+    const base = path.replace(/^\/en(?=\/|$)/, '') || '/';
+    return lang === 'en' ? ('/en' + base).replace(/\/+$/, '') + '/' : base;
+  },
+  syncLanguageUrl(lang){
+    const url = new URL(location.href);
+    url.searchParams.delete('lang');
+    url.pathname = this.langPath(url.pathname, lang);
+    if(url.href !== location.href) history.replaceState(null, '', url.href);
+  },
+  // Link nội bộ giữ nguyên ngôn ngữ đang chọn (không nhảy từ /en/ về bản tiếng Việt)
+  localizeLinks(){
+    const lang = this.getLanguage();
+    document.querySelectorAll('a[href^="/"]').forEach(a=>{
+      const href = a.getAttribute('href');
+      if(href.startsWith('//') || /^\/(assets|build|docs)\//.test(href) || /\.[a-z0-9]+([?#]|$)/i.test(href)) return;
+      const m = href.match(/^([^?#]*)(.*)$/);
+      a.setAttribute('href', this.langPath(m[1], lang) + m[2]);
+    });
   },
 
   // Restrict the app to one wheel type when the page declares a data-mode. Drops
@@ -1225,26 +1248,8 @@ const app = {
     return location.origin+location.pathname+'?d='+btoa(encodeURIComponent(JSON.stringify(arr)).replace(/%([0-9A-F]{2})/g,(m,p)=>String.fromCharCode('0x'+p)));
   },
 
-  // ==== DevTools detection heuristic ====
-  _startDevToolsDetection(){
-    // Heuristic 1: outerHeight - innerHeight > threshold → DevTools mở docked
-    // Heuristic 2: performance timing of debugger statement (nếu DevTools mở, pause lâu hơn)
-    const check = () => {
-      const wDiff = window.outerWidth - window.innerWidth;
-      const hDiff = window.outerHeight - window.innerHeight;
-      // threshold ~160px là chuẩn khi devtools docked
-      const opened = wDiff > 200 || hDiff > 200;
-      if(opened && !this._devToolsShown){
-        this._devToolsShown = true;
-        this.showDevToolsWarning();
-      } else if(!opened && this._devToolsShown){
-        this._devToolsShown = false;
-        this.hideDevToolsWarning();
-      }
-    };
-    setInterval(check, 1200);
-    check();
-  },
+  // ==== DevTools detection heuristic (disabled to prevent false positives on window resize/sidebars) ====
+  _startDevToolsDetection(){},
   showDevToolsWarning(){
     if(document.getElementById('devToolsBlock')) return;
     const el = document.createElement('div');
@@ -1885,21 +1890,30 @@ const app = {
     const w = this.findWheel(wheelId); if(!w) return;
     this.spinning.add(w.id); w.rotation = rotation;
     const c = document.querySelector(`.wheel-canvas[data-w="${w.id}"]`);
+    const path = document.querySelector(`.pointer-path[data-w="${w.id}"]`);
     if(c){ c.style.setProperty('--dur', (this.state.cfg.dur||6)+'s'); c.style.transform = `rotate(${rotation}deg)`; }
     if(this.state.cfg.tick && !this.state.cfg.mute) this.playTick(this.state.cfg.dur||6);
-    const rafLoop = ()=>{ if(!this.spinning.has(w.id)){ this.updatePointerColor(w); return; } this.updatePointerColor(w); requestAnimationFrame(rafLoop); };
+    let lastUpdate = 0;
+    const rafLoop = (now)=>{
+      if(!this.spinning.has(w.id)){ this.updatePointerColor(w, c, path); return; }
+      if(!lastUpdate || now - lastUpdate >= 60){
+        this.updatePointerColor(w, c, path);
+        lastUpdate = now;
+      }
+      requestAnimationFrame(rafLoop);
+    };
     requestAnimationFrame(rafLoop);
-    setTimeout(()=>{ this.spinning.delete(w.id); this.updatePointerColor(w); }, (this.state.cfg.dur||6)*1000+100);
+    setTimeout(()=>{ this.spinning.delete(w.id); this.updatePointerColor(w, c, path); }, (this.state.cfg.dur||6)*1000+100);
   },
-  updatePointerColor(w){
-    const c = document.querySelector(`.wheel-canvas[data-w="${w.id}"]`); if(!c) return;
+  updatePointerColor(w, canvasEl, pathEl){
+    const c = canvasEl || document.querySelector(`.wheel-canvas[data-w="${w.id}"]`); if(!c) return;
     const n = w.entries.length; if(!n) return;
     let cur = 0;
     try{ const m = new DOMMatrixReadOnly(getComputedStyle(c).transform); cur = Math.atan2(m.b,m.a)*180/Math.PI; }catch{ cur = w.rotation%360; }
     const angle = ((90 - cur)%360+360)%360;
     const idx = Math.floor(angle/(360/n))%n;
     const p = PALETTES[w.palette]||PALETTES.google;
-    const path = document.querySelector(`.pointer-path[data-w="${w.id}"]`);
+    const path = pathEl || document.querySelector(`.pointer-path[data-w="${w.id}"]`);
     if(path) path.setAttribute('fill', p[idx%p.length]);
   },
   async countdown(){ for(const n of [3,2,1]){ this.toast(String(n)); await new Promise(r=>setTimeout(r,700)); } },
@@ -1916,6 +1930,7 @@ const app = {
     }
     try{
       const ctx = this.audioCtx = this.audioCtx || new (window.AudioContext||window.webkitAudioContext)();
+      if(ctx.state === 'suspended'){ ctx.resume().catch(()=>{}); }
       const vol = (this.state.cfg.vol||50)/100*.08;
       const now = ctx.currentTime, end = now + dur;
       const tone = (freq, start, duration, gain, wave='square') => {
@@ -2106,6 +2121,7 @@ const app = {
     }
     try{
       const ctx=this.audioCtx=this.audioCtx||new (window.AudioContext||window.webkitAudioContext)();
+      if(ctx.state === 'suspended'){ ctx.resume().catch(()=>{}); }
       const vol=(this.state.cfg.vol||50)/100*.15;
       const now = ctx.currentTime;
       const tone = (freq, start, dur, gain, wave='triangle') => {
@@ -2217,7 +2233,7 @@ const app = {
   renderWheelCard(w){
     return `<div class="wheel-card ${w.id===this.state.activeWheelId?'active':''}" data-w="${w.id}" onclick="app.selectWheel('${w.id}')">
       <div class="wheel-card-header">
-        <input class="wheel-card-title" value="${this.esc(w.name)}" data-w="${w.id}" onclick="event.stopPropagation()" onchange="app.setWheelName('${w.id}',this.value)">
+        <input class="wheel-card-title" aria-label="${this.esc(this.t('wheel.name'))}" value="${this.esc(w.name)}" data-w="${w.id}" onclick="event.stopPropagation()" onchange="app.setWheelName('${w.id}',this.value)">
         <div class="wheel-card-actions" onclick="event.stopPropagation()">
           <button class="wc-btn" onclick="app.duplicateWheel('${w.id}')" title="${this.t('wheel.duplicate')}" aria-label="${this.t('wheel.duplicate')}">${this.icon('copy',15)}</button>
           <button class="wc-btn danger" onclick="app.removeWheel('${w.id}')" title="${this.t('wheel.delete')}" aria-label="${this.t('wheel.delete')}">${this.icon('trash-2',15)}</button>
@@ -2240,7 +2256,7 @@ const app = {
     const dir = w.rollerDir || 'horizontal';
     return `<div class="wheel-card ${w.id===this.state.activeWheelId?'active':''}" data-w="${w.id}" onclick="app.selectWheel('${w.id}')">
       <div class="wheel-card-header">
-        <input class="wheel-card-title" value="${this.esc(w.name)}" data-w="${w.id}" onclick="event.stopPropagation()" onchange="app.setWheelName('${w.id}',this.value)">
+        <input class="wheel-card-title" aria-label="${this.esc(this.t('wheel.name'))}" value="${this.esc(w.name)}" data-w="${w.id}" onclick="event.stopPropagation()" onchange="app.setWheelName('${w.id}',this.value)">
         <div class="wheel-card-actions" onclick="event.stopPropagation()">
           <button class="wc-btn" onclick="app.duplicateWheel('${w.id}')" title="${this.t('wheel.duplicate')}" aria-label="${this.t('wheel.duplicate')}">${this.icon('copy',15)}</button>
           <button class="wc-btn danger" onclick="app.removeWheel('${w.id}')" title="${this.t('wheel.delete')}" aria-label="${this.t('wheel.delete')}">${this.icon('trash-2',15)}</button>
@@ -2410,7 +2426,7 @@ const app = {
     const glowRGB = this.hexToRGB(color);
     return `<div class="wheel-card ${w.id===this.state.activeWheelId?'active':''}" data-w="${w.id}" onclick="app.selectWheel('${w.id}')">
       <div class="wheel-card-header">
-        <input class="wheel-card-title" value="${this.esc(w.name)}" data-w="${w.id}" onclick="event.stopPropagation()" onchange="app.setWheelName('${w.id}',this.value)">
+        <input class="wheel-card-title" aria-label="${this.esc(this.t('wheel.name'))}" value="${this.esc(w.name)}" data-w="${w.id}" onclick="event.stopPropagation()" onchange="app.setWheelName('${w.id}',this.value)">
         <div class="wheel-card-actions" onclick="event.stopPropagation()">
           <button class="wc-btn" onclick="app.openRangeConfig('${w.id}')" title="${this.t('range.configure')}" aria-label="${this.t('range.configure')}">${this.icon('settings-2',15)}</button>
           <button class="wc-btn" onclick="app.duplicateWheel('${w.id}')" title="${this.t('wheel.duplicate')}" aria-label="${this.t('wheel.duplicate')}">${this.icon('copy',15)}</button>
@@ -2478,7 +2494,7 @@ const app = {
   renderNumCard(w){
     return `<div class="wheel-card ${w.id===this.state.activeWheelId?'active':''}" data-w="${w.id}" onclick="app.selectWheel('${w.id}')">
       <div class="wheel-card-header">
-        <input class="wheel-card-title" value="${this.esc(w.name)}" data-w="${w.id}" onclick="event.stopPropagation()" onchange="app.setWheelName('${w.id}',this.value)">
+        <input class="wheel-card-title" aria-label="${this.esc(this.t('wheel.name'))}" value="${this.esc(w.name)}" data-w="${w.id}" onclick="event.stopPropagation()" onchange="app.setWheelName('${w.id}',this.value)">
         <div class="wheel-card-actions" onclick="event.stopPropagation()">
           <button class="wc-btn" onclick="app.openNumConfig('${w.id}')" title="${this.t('num.configure')}" aria-label="${this.t('num.configure')}">${this.icon('settings-2',15)}</button>
           <button class="wc-btn" onclick="app.duplicateWheel('${w.id}')" title="${this.t('wheel.duplicate')}" aria-label="${this.t('wheel.duplicate')}">${this.icon('copy',15)}</button>
@@ -3265,15 +3281,7 @@ const app = {
     // View Source (Ctrl+U + browser menu): browser xử lý riêng, JS không bắt được click menu
     //   → dùng DevTools-detection heuristic + HTML comment warning ở đầu file
     // Skip DevTools detection on localhost/dev to avoid false positives.
-    // Also skip on touch devices: virtual keyboard shrinks innerHeight và
-    // trigger nhầm màn hình "CẤM XEM MÃ NGUỒN" ngay khi user gõ ký tự đầu.
-    const _isLocalHost = ['localhost','127.0.0.1',''].includes(location.hostname) || location.hostname.endsWith('.local');
-    let _isTouch = false;
-    try{
-      _isTouch = (window.matchMedia && window.matchMedia('(pointer: coarse)').matches)
-        || (navigator.maxTouchPoints > 0);
-    }catch{}
-    if(!_isLocalHost && !_isTouch) this._startDevToolsDetection();
+    // DevTools detection heuristic removed to avoid false positive lock screens
     window.addEventListener('keydown', e => {
       // F12
       if(e.key === 'F12'){ e.preventDefault(); this.stealthFlash('#EA4335'); return; }

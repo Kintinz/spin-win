@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -34,7 +34,7 @@
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Đường Đua trên Spin &amp; Win">
+<meta property="og:image:alt" content="Race Track on Spin &amp; Win">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="vi_VN">
 
@@ -43,14 +43,14 @@
 <meta name="twitter:title" content="Random Race Track - Duck / Horse / Car Race | Spin & Win">
 <meta name="twitter:description" content="Race up to 3,000 racers online with 6 skins. Free random draw with full results.">
 <meta name="twitter:image" content="https://spinwin.io.vn/assets/img/og-image.png">
-<meta name="twitter:image:alt" content="Đường Đua trên Spin &amp; Win">
+<meta name="twitter:image:alt" content="Race Track on Spin &amp; Win">
 
 <!-- JSON-LD -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "WebApplication",
-  "name": "Đường Đua",
+  "name": "Race Track",
   "url": "https://spinwin.io.vn/en/duck/",
   "applicationCategory": "GameApplication",
   "operatingSystem": "Any",
@@ -67,7 +67,7 @@
   "@type": "BreadcrumbList",
   "itemListElement": [
     {"@type":"ListItem","position":1,"name":"Spin & Win","item":"https://spinwin.io.vn/"},
-    {"@type":"ListItem","position":2,"name":"Đường Đua","item":"https://spinwin.io.vn/en/duck/"}
+    {"@type":"ListItem","position":2,"name":"Race Track","item":"https://spinwin.io.vn/en/duck/"}
   ]
 }
 </script>
@@ -184,14 +184,16 @@
   select optgroup{background:#1c2733;color:#f4f7fb}
   select:focus,input:focus,textarea:focus{border-color:var(--brand2)}
 
-  main{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) 300px;height:calc(100dvh - 60px)}
-  @media(max-width:960px){main{grid-template-columns:1fr;grid-template-rows:1fr auto;height:auto;min-height:calc(100vh - 60px);overflow:auto}
-    aside{max-height:none!important;border-left:none!important;border-top:1px solid var(--border)}
+  main{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) 300px;grid-template-rows:minmax(calc(100dvh - 60px),auto) auto;min-height:calc(100dvh - 60px);height:auto;overflow:visible}
+  @media(max-width:960px){main{grid-template-columns:1fr;grid-template-rows:auto auto auto;height:auto;min-height:calc(100vh - 60px);overflow:auto}
+    aside{grid-column:1;grid-row:2;max-height:none!important;border-left:none!important;border-top:1px solid var(--border)}
     html,body{overflow:auto}
   }
 
   /* ===== Arena (single pool, no lanes) ===== */
   .arena-wrap{padding:16px 18px 14px;display:flex;flex-direction:column;gap:10px;min-height:0;min-width:0;overflow:hidden}
+  .seo-summary-extended{grid-column:1/-1;grid-row:2;min-width:0}
+  @media(max-width:960px){.seo-summary-extended{grid-column:1;grid-row:3}}
   .arena-head{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between}
   .arena-head h1{margin:0;font-size:20px;font-weight:800;letter-spacing:-.3px;display:flex;align-items:center;gap:8px}
   .arena-head .sub{color:var(--muted);font-size:12.5px;margin-top:2px}
@@ -753,33 +755,33 @@
   :root[data-theme="light"] #showResultsBtn:hover{background:linear-gradient(135deg,rgba(79,125,166,.22),rgba(79,125,166,.12));border-color:var(--brand2)}
   :root[data-theme="light"] .modal-card{box-shadow:var(--shadow-lg),0 0 50px rgba(60,80,110,.12)}
 </style>
-<link rel="stylesheet" href="assets/css/ui.css?v=1">
+<link rel="stylesheet" href="assets/css/ui.css?v=5">
 </head>
 <body class="site-race">
 
 <header>
   <div class="logo">
-    <div class="logo-mark" style="background:transparent;box-shadow:none;padding:0;overflow:hidden"><img src="assets/img/duck-photo.png" alt="Đường đua ngẫu nhiên — logo" style="width:100%;height:100%;object-fit:contain"></div>
-    <div class="logo-txt">Đường Đua<small>Race Track · Spin &amp; Win</small></div>
+    <div class="logo-mark" style="background:transparent;box-shadow:none;padding:0;overflow:hidden"><img src="assets/img/duck-photo.png" alt="Random race track — logo" style="width:100%;height:100%;object-fit:contain"></div>
+    <div class="logo-txt">Random Race<small>Race Track · Spin &amp; Win</small></div>
   </div>
   <div class="h-actions">
-    <a class="tbtn ghost" href="/"><span class="ui-icon" data-icon="back"></span><span>Vòng quay</span></a>
-    <select id="langSel" title="Ngôn ngữ" style="padding:8px 10px"><option value="vi">VI</option><option value="en">EN</option></select>
-    <button class="tbtn ghost icon-only" id="themeBtn" title="Sáng / Tối"><span class="ui-icon" data-icon="moon"></span></button>
-    <button class="tbtn ghost icon-only" id="muteBtn" title="Âm thanh"><span class="ui-icon" data-icon="volume"></span></button>
-    <button class="tbtn ghost icon-only" id="fsBtn" title="Toàn màn hình"><span class="ui-icon" data-icon="fullscreen"></span></button>
+    <a class="tbtn ghost" href="/en/"><span class="ui-icon" data-icon="back"></span><span>Wheel</span></a>
+    <select id="langSel" title="Language" style="padding:8px 10px"><option value="vi">VI</option><option value="en">EN</option></select>
+    <button class="tbtn ghost icon-only" id="themeBtn" title="Light / Dark"><span class="ui-icon" data-icon="moon"></span></button>
+    <button class="tbtn ghost icon-only" id="muteBtn" title="Sound"><span class="ui-icon" data-icon="volume"></span></button>
+    <button class="tbtn ghost icon-only" id="fsBtn" title="Fullscreen"><span class="ui-icon" data-icon="fullscreen"></span></button>
   </div>
 </header>
 
 <!-- Setup lobby — user configures race here before entering the arena. -->
 <div id="setupScreen" role="dialog" aria-modal="true" aria-labelledby="setupTitle">
   <div class="setup-card">
-    <h2 id="setupTitle">Cấu hình đường đua</h2>
-    <p class="setup-sub">Chọn loại đường đua, nhập danh sách người thi đấu và tuỳ chỉnh cuộc đua. Bấm <b>Bắt đầu</b> để vào arena. Nếu cần sửa, dùng nút <b><span class="ui-icon ui-icon-inline" data-icon="settings"></span>Cấu hình lại</b> trong arena khi chưa đua hoặc đã đua xong.</p>
+    <h2 id="setupTitle">Race setup</h2>
+    <p class="setup-sub">Choose a race type, enter the participants and customize the race. Press <b>Start</b> to enter the arena. To change anything, use <b><span class="ui-icon ui-icon-inline" data-icon="settings"></span>Reconfigure</b> in the arena before the race or once it has finished.</p>
     <!-- .race-config and .participant-block get moved here by JS on load -->
     <div class="setup-cta">
-      <span class="setup-cta-hint" id="setupHint">Nhập ít nhất 2 người tham gia.</span>
-      <button type="button" id="enterArenaBtn" disabled><span class="ui-icon" data-icon="play"></span><span>Bắt đầu</span></button>
+      <span class="setup-cta-hint" id="setupHint">Enter at least 2 participants.</span>
+      <button type="button" id="enterArenaBtn" disabled><span class="ui-icon" data-icon="play"></span><span>Start</span></button>
     </div>
   </div>
 </div>
@@ -790,7 +792,7 @@
       <div>
         <div class="eyebrow">SPIN &amp; WIN / RACE CLUB</div>
         <h1 id="titleH1">Free online random race track</h1>
-        <div class="sub" id="subLine">Nhập tên bên phải, chọn skin, bấm START để bắt đầu cuộc đua.</div>
+        <div class="sub" id="subLine">One starting line. Equal opportunity.</div>
       </div>
       <div class="stats-row">
         <div class="chip hot" id="chipLeader" hidden><span class="ui-icon" data-icon="leader"></span><b id="leaderName">—</b></div>
@@ -799,13 +801,13 @@
     </div>
     <div class="race-toolbar">
       <div class="race-counts">
-        <div class="chip"><b id="chipCount">0</b>&nbsp;người tham gia</div>
-        <div class="chip" id="representativeCount">Hiển thị tất cả</div>
+        <div class="chip"><b id="chipCount">0</b>&nbsp;participants</div>
+        <div class="chip" id="representativeCount">Showing all</div>
       </div>
       <div class="race-actions">
         <button class="tbtn primary" id="startBtn"><span class="ui-icon" data-icon="play"></span><span class="btn-label">START</span></button>
         <button class="tbtn ghost" id="resetBtn"><span class="ui-icon" data-icon="refresh"></span><span>Reset</span></button>
-        <button class="tbtn ghost" id="editConfigBtn" title="Quay lại cấu hình"><span class="ui-icon" data-icon="settings"></span><span>Cấu hình lại</span></button>
+        <button class="tbtn ghost" id="editConfigBtn" title="Back to setup"><span class="ui-icon" data-icon="settings"></span><span>Reconfigure</span></button>
       </div>
     </div>
     <div class="arena" id="arena">
@@ -815,74 +817,74 @@
       <div class="countdown" id="countdown" role="status">3</div>
     </div>
     <div class="race-progress" aria-hidden="true"><div id="raceProgress"></div></div>
-    <div class="track-note"><span id="viewNote"></span><span class="status-pill" id="raceStatus">Sẵn sàng</span></div>
+    <div class="track-note"><span id="viewNote"></span><span class="status-pill" id="raceStatus">Ready</span></div>
   </section>
 
   <aside>
     <details class="race-config" id="raceConfig">
-      <summary><span class="summary-label"><span class="ui-icon" data-icon="settings"></span>Cấu hình đường đua</span><span class="ui-icon summary-chevron" data-icon="chevronDown"></span></summary>
-      <button type="button" class="race-config-backdrop" data-race-config-close aria-label="Đóng cấu hình đường đua" tabindex="-1"></button>
+      <summary><span class="summary-label"><span class="ui-icon" data-icon="settings"></span>Race setup</span><span class="ui-icon summary-chevron" data-icon="chevronDown"></span></summary>
+      <button type="button" class="race-config-backdrop" data-race-config-close aria-label="Close race setup" tabindex="-1"></button>
       <div class="race-config-body" role="dialog" aria-modal="true" aria-labelledby="raceConfigTitle">
         <div class="race-config-head">
-          <h3 class="race-config-title" id="raceConfigTitle">Cấu hình đường đua</h3>
-          <button type="button" class="race-config-close" id="raceConfigClose" aria-label="Đóng cấu hình đường đua"><span class="ui-icon" data-icon="close"></span></button>
+          <h3 class="race-config-title" id="raceConfigTitle">Race setup</h3>
+          <button type="button" class="race-config-close" id="raceConfigClose" aria-label="Close race setup"><span class="ui-icon" data-icon="close"></span></button>
         </div>
     <div class="fancy-select" id="skinSelWrap">
       <button type="button" class="fs-trigger" id="skinSelTrigger" aria-haspopup="listbox" aria-expanded="false">
         <span class="fs-ico" data-ico data-skin-art></span>
-        <span class="fs-label" data-label>Vịt (bể bơi)</span>
+        <span class="fs-label" data-label>Duck (pool)</span>
         <span class="ui-icon fs-caret" data-icon="chevronDown" aria-hidden="true"></span>
       </button>
       <ul class="fs-menu" id="skinSelMenu" role="listbox" tabindex="-1" hidden>
-        <li role="option" data-value="duck"  ><span class="fs-ico" data-skin-art></span><span>Vịt <small>bể bơi</small></span></li>
-        <li role="option" data-value="horse" ><span class="fs-ico" data-skin-art></span><span>Ngựa <small>đất</small></span></li>
-        <li role="option" data-value="car"   ><span class="fs-ico" data-skin-art></span><span>Xe <small>đường</small></span></li>
-        <li role="option" data-value="turtle"><span class="fs-ico" data-skin-art></span><span>Rùa <small>cỏ</small></span></li>
-        <li role="option" data-value="snail" ><span class="fs-ico" data-skin-art></span><span>Ốc sên <small>cát</small></span></li>
-        <li role="option" data-value="space" ><span class="fs-ico" data-skin-art></span><span>Tàu vũ trụ</span></li>
+        <li role="option" data-value="duck"  ><span class="fs-ico" data-skin-art></span><span>Duck <small>pool</small></span></li>
+        <li role="option" data-value="horse" ><span class="fs-ico" data-skin-art></span><span>Horse <small>dirt</small></span></li>
+        <li role="option" data-value="car"   ><span class="fs-ico" data-skin-art></span><span>Car <small>road</small></span></li>
+        <li role="option" data-value="turtle"><span class="fs-ico" data-skin-art></span><span>Turtle <small>grass</small></span></li>
+        <li role="option" data-value="snail" ><span class="fs-ico" data-skin-art></span><span>Snail <small>sand</small></span></li>
+        <li role="option" data-value="space" ><span class="fs-ico" data-skin-art></span><span>Spaceship</span></li>
       </ul>
     </div>
-    <select id="skinSel" aria-label="Loại đường đua" hidden>
-      <option value="duck">Vịt</option>
-      <option value="horse">Ngựa</option>
-      <option value="car">Xe</option>
-      <option value="turtle">Rùa</option>
-      <option value="snail">Ốc sên</option>
-      <option value="space">Tàu vũ trụ</option>
+    <select id="skinSel" aria-label="Race type" hidden>
+      <option value="duck">Duck</option>
+      <option value="horse">Horse</option>
+      <option value="car">Car</option>
+      <option value="turtle">Turtle</option>
+      <option value="snail">Snail</option>
+      <option value="space">Spaceship</option>
     </select>
 
     <div class="field">
-      <label><span class="ui-icon" data-icon="bolt"></span>Chaos <small style="color:var(--dim);font-weight:400">— độ ngẫu nhiên</small></label>
+      <label><span class="ui-icon" data-icon="bolt"></span>Chaos <small style="color:var(--muted);font-weight:400">— randomness</small></label>
       <div class="segmented" id="chaosSeg">
-        <button data-v="0.3">Thấp</button>
-        <button data-v="0.6" class="on">Vừa</button>
-        <button data-v="1.0">Cao</button>
-        <button data-v="1.6">Điên</button>
+        <button data-v="0.3">Low</button>
+        <button data-v="0.6" class="on">Medium</button>
+        <button data-v="1.0">High</button>
+        <button data-v="1.6">Insane</button>
       </div>
     </div>
 
     <div class="field">
-      <label for="lenInput"><span class="ui-icon" data-icon="stopwatch"></span>Thời lượng</label>
+      <label for="lenInput"><span class="ui-icon" data-icon="stopwatch"></span>Duration</label>
       <div class="number-field">
-        <input id="lenInput" type="number" min="1" step="1" inputmode="numeric" aria-label="Thời lượng cuộc đua tính bằng giây">
-        <span>giây</span>
+        <input id="lenInput" type="number" min="1" step="1" inputmode="numeric" aria-label="Race duration in seconds">
+        <span>sec</span>
       </div>
     </div>
 
     <div class="field">
-      <label for="winInput"><span class="ui-icon" data-icon="medal"></span>Số người thắng</label>
+      <label for="winInput"><span class="ui-icon" data-icon="medal"></span>Number of winners</label>
       <div class="number-field">
-        <input id="winInput" type="number" min="1" step="1" inputmode="numeric" aria-label="Số người thắng">
-        <span>người</span>
+        <input id="winInput" type="number" min="1" step="1" inputmode="numeric" aria-label="Number of winners">
+        <span>people</span>
       </div>
     </div>
 
-    <label class="toggle-row"><span class="toggle-label"><span class="ui-icon" data-icon="volume"></span>Đọc tên winner</span><input type="checkbox" id="ttsCk" checked></label>
-    <label class="toggle-row"><span class="toggle-label"><span class="ui-icon" data-icon="music"></span>Âm thanh cuộc đua</span><input type="checkbox" id="soundCk" checked></label>
+    <label class="toggle-row"><span class="toggle-label"><span class="ui-icon" data-icon="volume"></span>Read winners aloud</span><input type="checkbox" id="ttsCk" checked></label>
+    <label class="toggle-row"><span class="toggle-label"><span class="ui-icon" data-icon="music"></span>Race sound</span><input type="checkbox" id="soundCk" checked></label>
     <div class="field" id="musicPickerField">
-      <label for="musicPicker"><span class="ui-icon" data-icon="music"></span><span id="musicPickerLabel">Nhạc nền</span></label>
+      <label for="musicPicker"><span class="ui-icon" data-icon="music"></span><span id="musicPickerLabel">Background music</span></label>
       <div class="music-row">
-        <select id="musicPicker" aria-label="Chọn nhạc nền cuộc đua">
+        <select id="musicPicker" aria-label="Choose race background music">
           <!-- options được inject bởi JS từ mảng RACE_MUSIC -->
         </select>
         <button id="musicPreviewBtn" type="button" class="preview-btn" aria-label="Preview" title="Preview">
@@ -891,35 +893,35 @@
       </div>
     </div>
     <label class="toggle-row"><span class="toggle-label"><span class="ui-icon" data-icon="sparkles"></span>Confetti</span><input type="checkbox" id="confCk" checked></label>
-    <label class="toggle-row"><span class="toggle-label"><span class="ui-icon" data-icon="message"></span>Hiện tên trên đầu</span><input type="checkbox" id="labelCk" checked></label>
+    <label class="toggle-row"><span class="toggle-label"><span class="ui-icon" data-icon="message"></span>Show names above racers</span><input type="checkbox" id="labelCk" checked></label>
       </div>
     </details>
 
     <div class="divider"></div>
 
-    <details class="participant-block" open><summary><span class="summary-label"><span class="ui-icon" data-icon="list"></span>Danh sách người tham gia</span><span class="ui-icon summary-chevron" data-icon="chevronDown"></span></summary>
-    <p class="small-note">Mỗi dòng một người · Tối đa 3.000 người</p>
-    <textarea id="namesTa" aria-label="Danh sách người tham gia" aria-describedby="inputError" placeholder="Nguyễn Minh Anh&#10;Trần Hoàng Nam&#10;..."></textarea>
+    <details class="participant-block" open><summary><span class="summary-label"><span class="ui-icon" data-icon="list"></span>Participant list</span><span class="ui-icon summary-chevron" data-icon="chevronDown"></span></summary>
+    <p class="small-note">One per line · Up to 3,000 people</p>
+    <textarea id="namesTa" aria-label="Participant list" aria-describedby="inputError" placeholder="Alex Morgan&#10;Jamie Lee&#10;..."></textarea>
     <p id="inputError" role="alert"></p>
     <div class="row">
-      <button class="tbtn ghost" id="shuffleBtn"><span class="ui-icon" data-icon="shuffle"></span><span>Xáo</span></button>
+      <button class="tbtn ghost" id="shuffleBtn"><span class="ui-icon" data-icon="shuffle"></span><span>Shuffle</span></button>
       <button class="tbtn ghost" id="genBtn"><span class="ui-icon" data-icon="dice"></span><span>Random</span></button>
-      <button class="tbtn ghost" id="importSpinBtn" title="Nhập từ vòng quay đang mở"><span class="ui-icon" data-icon="download"></span><span>Spin&amp;Win</span></button>
-      <button class="tbtn danger icon-only" id="clearBtn" aria-label="Xóa danh sách" title="Xóa danh sách"><span class="ui-icon" data-icon="trash"></span></button>
+      <button class="tbtn ghost" id="importSpinBtn" title="Import from the open wheel"><span class="ui-icon" data-icon="download"></span><span>Spin&amp;Win</span></button>
+      <button class="tbtn danger icon-only" id="clearBtn" aria-label="Clear list" title="Clear list"><span class="ui-icon" data-icon="trash"></span></button>
     </div>
 
     <div class="divider"></div>
     </details>
     <div class="follow-panel">
-      <label for="followSearch">TÌM NGƯỜI / THEO DÕI</label>
-      <input type="text" id="followSearch" placeholder="Nhập tên hoặc mã số…" maxlength="120" autocomplete="off">
+      <label for="followSearch">FIND / FOLLOW A RACER</label>
+      <input type="text" id="followSearch" placeholder="Enter a name or number…" maxlength="120" autocomplete="off">
       <div id="followInfo" hidden></div>
-      <button class="tbtn" id="clearFollowBtn" hidden>Bỏ theo dõi</button>
+      <button class="tbtn" id="clearFollowBtn" hidden>Unfollow</button>
       <div id="searchResults"></div>
     </div>
-    <h3>Bảng xếp hạng trực tiếp</h3>
-    <div class="leaderboard" id="lbList"></div><p id="lbEmpty" class="small-note">Nhập danh sách để bắt đầu.</p>
-    <button class="tbtn ghost" id="showResultsBtn" hidden><span class="ui-icon" data-icon="trophy"></span><span>Xem kết quả · <span id="resultCount">0</span> người thắng</span></button>
+    <h3>Live leaderboard</h3>
+    <div class="leaderboard" id="lbList"></div><p id="lbEmpty" class="small-note">Enter a list to begin.</p>
+    <button class="tbtn ghost" id="showResultsBtn" hidden><span class="ui-icon" data-icon="trophy"></span><span>View results · <span id="resultCount">0</span> winners</span></button>
   </aside>
 </main>
 
@@ -948,40 +950,40 @@
   <div class="modal-card winner-modal-card">
     <div class="winner-modal-head">
       <div>
-        <h2><span class="ui-icon" data-icon="sparkles"></span><span id="winTitle">Người chiến thắng</span></h2>
-        <div class="sub" id="winSub">Cuộc đua đã kết thúc!</div>
+        <h2><span class="ui-icon" data-icon="sparkles"></span><span id="winTitle">Winner</span></h2>
+        <div class="sub" id="winSub">The race is over!</div>
       </div>
-      <button class="tbtn modal-close" id="closeWinBtn" type="button" aria-label="Đóng kết quả" title="Đóng"><span class="ui-icon" data-icon="close"></span></button>
+      <button class="tbtn modal-close" id="closeWinBtn" type="button" aria-label="Close results" title="Close"><span class="ui-icon" data-icon="close"></span></button>
     </div>
     <div class="podium" id="podium"></div>
     <div class="results-heading">
-        <h3 id="resultsTitle"><span class="ui-icon" data-icon="list"></span><span class="results-title-label">Danh sách người thắng</span></h3>
+        <h3 id="resultsTitle"><span class="ui-icon" data-icon="list"></span><span class="results-title-label">Winners list</span></h3>
         <div class="results-toolbar">
           <div class="segmented" id="resultsView">
-          <button data-v="winners" class="on" type="button"><span class="ui-icon" data-icon="trophy"></span><span>Người thắng</span></button>
-          <button data-v="all" type="button"><span class="ui-icon" data-icon="list"></span><span>Tất cả</span></button>
+          <button data-v="winners" class="on" type="button"><span class="ui-icon" data-icon="trophy"></span><span>Top finishers</span></button>
+          <button data-v="all" type="button"><span class="ui-icon" data-icon="list"></span><span>Everyone</span></button>
         </div>
         <span class="small-note" id="resultsSummary"></span>
       </div>
     </div>
     <div id="winnerList"></div>
-    <nav class="result-pagination" aria-label="Trang kết quả">
-      <button class="tbtn ghost icon-only" id="prevResults" type="button" aria-label="Trang trước"><span class="ui-icon" data-icon="chevronLeft"></span></button>
+    <nav class="result-pagination" aria-label="Result pages">
+      <button class="tbtn ghost icon-only" id="prevResults" type="button" aria-label="Previous page"><span class="ui-icon" data-icon="chevronLeft"></span></button>
       <span id="pageInfo" aria-live="polite"></span>
-      <button class="tbtn ghost icon-only" id="nextResults" type="button" aria-label="Trang sau"><span class="ui-icon" data-icon="chevronRight"></span></button>
+      <button class="tbtn ghost icon-only" id="nextResults" type="button" aria-label="Next page"><span class="ui-icon" data-icon="chevronRight"></span></button>
     </nav>
     <div class="modal-actions">
-      <button class="tbtn primary" id="raceAgainBtn" type="button"><span class="ui-icon" data-icon="refresh"></span><span>Đua lại</span></button>
+      <button class="tbtn primary" id="raceAgainBtn" type="button"><span class="ui-icon" data-icon="refresh"></span><span>Race again</span></button>
     </div>
   </div>
 </div>
 <div class="modal" id="promptModal" role="dialog" aria-modal="true" aria-labelledby="promptTitle">
   <div class="modal-card" style="max-width:420px">
-    <h2 id="promptTitle" style="font-size:20px">Nhập</h2>
+    <h2 id="promptTitle" style="font-size:20px">Enter</h2>
     <div class="sub" id="promptSub" hidden></div>
     <input type="text" id="promptInput" style="width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--glass-brd);background:var(--panel2);color:var(--text);font-size:15px;box-sizing:border-box;margin-bottom:14px" autocomplete="off">
     <div class="modal-actions">
-      <button class="tbtn ghost" id="promptCancel" type="button">Huỷ</button>
+      <button class="tbtn ghost" id="promptCancel" type="button">Cancel</button>
       <button class="tbtn primary" id="promptOk" type="button">OK</button>
     </div>
   </div>
@@ -1216,7 +1218,7 @@
         finished:'Race finished!', speak1:'{name} wins!'}
   };
 
-  const MAX_RACERS = 3000, MAX_FULL_RACERS = 3000, MAX_NAME_LENGTH = 120, MAX_INPUT_LENGTH = 400000;
+  const MAX_RACERS = 3000, MAX_FULL_RACERS = 50, MAX_NAME_LENGTH = 120, MAX_INPUT_LENGTH = 400000;
   const TRACK_TOP = {duck:.21, horse:.24, car:.26, turtle:.28, snail:.29, space:.12};
   // Right edge of the actual nose, including its outline, in the 76-unit artwork.
   const NOSE_X = {duck:72.9, horse:69, car:72.65, turtle:70.75, snail:71.75, space:68.65};
@@ -1247,7 +1249,7 @@
     if(['vi','en'].includes(saved.lang)) state.lang=saved.lang;
     const queryLang=new URL(location.href).searchParams.get('lang');
     if(['vi','en'].includes(queryLang)) state.lang=queryLang;
-    else if(location.pathname.startsWith('/en/')) state.lang='en';
+    else state.lang=location.pathname.startsWith('/en/')?'en':'vi';
     if(['light','dark'].includes(saved.theme)) state.theme=saved.theme;
     if(Array.isArray(saved.lastResults) && saved.lastResults.length<=MAX_RACERS){
       const places=new Set();
@@ -1464,7 +1466,7 @@
     return el;
   }
   function drawLines(){
-    const top=poolY0-8, height=poolY1-top;
+    const top=poolY0-8, height=Math.max(0,poolY1-top);
     for(const [id,x] of [['startLine',startX],['finish',finishX]]){
       const box=$('#'+id); box.style.left=x+'px'; box.style.top=top+'px'; box.style.height=height+'px';
       box.style.bottom='auto'; box.replaceChildren();
@@ -1589,7 +1591,8 @@
       // but the front-runner never crowds the right edge.
       leadPos = avgX*.55 + maxX*.45;
     } else if(phase!=='idle' && phase!=='countdown'){
-      for(const r of racers){ const p=progressAt(r,seconds); const x=startX+(finishX-startX)*p; if(x>leadPos) leadPos=x; }
+      const candidates = (topRacers && topRacers.length) ? topRacers : (racers.length <= 50 ? racers : racers.slice(0, 50));
+      for(const r of candidates){ const p=progressAt(r,seconds); const x=startX+(finishX-startX)*p; if(x>leadPos) leadPos=x; }
     } else leadPos=startX;
     const targetOnScreen=arenaW*.62;
     // Camera has NO upper cap while a race is running or finishing — as soon as any
@@ -1939,8 +1942,72 @@
   }
   function applyTheme(){ document.documentElement.setAttribute('data-theme',state.theme); setUiIcon($('#themeBtn'),state.theme==='light'?'sun':'moon'); }
   function applySkin(){ $('#arena').className='arena skin-'+state.skin; }
+  function langPath(path,lang){
+    const base=path.replace(/^\/en(?=\/|$)/,'')||'/';
+    return lang==='en'?('/en'+base).replace(/\/+$/,'')+'/':base;
+  }
+  // URL, canonical và link nội bộ đi theo ngôn ngữ đang hiển thị (/duck/ <-> /en/duck/)
+  function syncLanguageUrl(){
+    const url=new URL(location.href);
+    url.searchParams.delete('lang');
+    url.pathname=langPath(url.pathname,state.lang);
+    if(url.href!==location.href) history.replaceState(null,'',url.href);
+    document.querySelector('link[rel="canonical"]')?.setAttribute('href',url.origin+url.pathname);
+    document.querySelectorAll('a[href^="/"]').forEach(a=>{
+      const href=a.getAttribute('href');
+      if(href.startsWith('//')||/^\/assets\//.test(href)||/\.[a-z0-9]+([?#]|$)/i.test(href)) return;
+      const m=href.match(/^([^?#]*)(.*)$/);
+      a.setAttribute('href',langPath(m[1],state.lang)+m[2]);
+    });
+  }
+  // Bảng dịch cho chữ tĩnh trong HTML (hai chiều vi <-> en). Chữ động đã dùng tr() riêng.
+  const UI_DICT=[
+    ['Đường Đua','Random Race'],['Vòng quay','Wheel'],['Cấu hình đường đua','Race setup'],
+    ['Chọn loại đường đua, nhập danh sách người thi đấu và tuỳ chỉnh cuộc đua. Bấm','Choose a race type, enter the participants and customize the race. Press'],
+    ['Bắt đầu','Start'],['để vào arena. Nếu cần sửa, dùng nút','to enter the arena. To change anything, use'],
+    ['Cấu hình lại','Reconfigure'],['trong arena khi chưa đua hoặc đã đua xong.','in the arena before the race or once it has finished.'],
+    ['Nhập ít nhất 2 người tham gia.','Enter at least 2 participants.'],
+    ['người tham gia','participants'],['Hiển thị tất cả','Showing all'],['Quay lại cấu hình','Back to setup'],['Sẵn sàng','Ready'],
+    ['Đóng cấu hình đường đua','Close race setup'],['Loại đường đua','Race type'],
+    ['Vịt (bể bơi)','Duck (pool)'],['Vịt','Duck'],['bể bơi','pool'],['Ngựa','Horse'],['đất','dirt'],['Xe','Car'],['đường','road'],
+    ['Rùa','Turtle'],['cỏ','grass'],['Ốc sên','Snail'],['cát','sand'],['Tàu vũ trụ','Spaceship'],
+    ['— độ ngẫu nhiên','— randomness'],['Thấp','Low'],['Vừa','Medium'],['Cao','High'],['Điên','Insane'],
+    ['Thời lượng','Duration'],['Thời lượng cuộc đua tính bằng giây','Race duration in seconds'],['giây','sec'],
+    ['Số người thắng','Number of winners'],['người','people'],['Đọc tên winner','Read winners aloud'],['Âm thanh cuộc đua','Race sound'],
+    ['Chọn nhạc nền cuộc đua','Choose race background music'],['Hiện tên trên đầu','Show names above racers'],
+    ['Danh sách người tham gia','Participant list'],['Mỗi dòng một người · Tối đa 3.000 người','One per line · Up to 3,000 people'],
+    ['Nguyễn Minh Anh\nTrần Hoàng Nam\n...','Alex Morgan\nJamie Lee\n...'],
+    ['Xáo','Shuffle'],['Nhập từ vòng quay đang mở','Import from the open wheel'],['Xóa danh sách','Clear list'],
+    ['TÌM NGƯỜI / THEO DÕI','FIND / FOLLOW A RACER'],['Nhập tên hoặc mã số…','Enter a name or number…'],['Bỏ theo dõi','Unfollow'],
+    ['Bảng xếp hạng trực tiếp','Live leaderboard'],['Nhập danh sách để bắt đầu.','Enter a list to begin.'],
+    ['Xem kết quả ·','View results ·'],['người thắng','winners'],
+    ['Người chiến thắng','Winner'],['Cuộc đua đã kết thúc!','The race is over!'],['Đóng kết quả','Close results'],['Đóng','Close'],
+    ['Danh sách người thắng','Winners list'],['Người thắng','Top finishers'],['Tất cả','Everyone'],
+    ['Trang kết quả','Result pages'],['Trang trước','Previous page'],['Trang sau','Next page'],['Đua lại','Race again'],
+    ['Nhập','Enter'],['Huỷ','Cancel'],['Âm thanh','Sound'],['Sáng / Tối','Light / Dark'],['Toàn màn hình','Fullscreen'],['Ngôn ngữ','Language'],
+    ['Đường đua ngẫu nhiên — logo','Random race track — logo']
+  ];
+  const UI_TO_EN=new Map(UI_DICT), UI_TO_VI=new Map(UI_DICT.map(([vi,en])=>[en,vi]));
+  function translateStatic(){
+    const map=state.lang==='en'?UI_TO_EN:UI_TO_VI;
+    // Bỏ qua vùng chứa tên người chơi / kết quả để không dịch nhầm dữ liệu người dùng
+    const skip=el=>el.closest('script,style,textarea,#arena,#lbList,#searchResults,#winnerList,#musicPicker');
+    const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+    for(let n=walker.nextNode();n;n=walker.nextNode()){
+      const t=n.data.trim(), r=t&&map.get(t);
+      if(r!==undefined&&n.parentElement&&!skip(n.parentElement)) n.data=n.data.replace(t,r);
+    }
+    document.querySelectorAll('[title],[aria-label],[placeholder],[alt]').forEach(el=>{
+      if(skip(el)) return;
+      for(const a of ['title','aria-label','placeholder','alt']){
+        const v=el.getAttribute(a), r=v&&map.get(v);
+        if(r!==undefined) el.setAttribute(a,r);
+      }
+    });
+  }
   function applyLang(){
     document.documentElement.lang=state.lang;
+    translateStatic();
     const english=state.lang==='en';
     const seo=english ? {
       title:'Free Online Random Race — Random Race | Spin & Win',
@@ -1960,10 +2027,7 @@
     document.querySelector('meta[name="twitter:title"]')?.setAttribute('content',seo.ogTitle);
     document.querySelector('meta[name="twitter:description"]')?.setAttribute('content',seo.ogDescription);
     document.querySelector('meta[property="og:locale"]')?.setAttribute('content',english?'en_US':'vi_VN');
-    const currentUrl=new URL(location.href);
-    const canonical=document.querySelector('link[rel="canonical"]');
-    if(english) currentUrl.searchParams.set('lang','en'); else currentUrl.searchParams.delete('lang');
-    canonical?.setAttribute('href',currentUrl.href);
+    syncLanguageUrl();
     $('#titleH1').textContent=tr('Đường đua ngẫu nhiên miễn phí','Free online race track');
     $('#subLine').textContent=tr('Cùng xuất phát. Cùng cơ hội.','One starting line. Equal opportunity.');
     $('#musicPickerLabel').textContent=tr('Nhạc nền','Background music');
@@ -2058,11 +2122,6 @@
   })();
   $('#langSel').onchange=e=>{
     state.lang=e.target.value;
-    const nextUrl=new URL(location.href);
-    if(state.lang==='en') nextUrl.searchParams.set('lang','en');
-    else if(location.pathname.startsWith('/en/')) nextUrl.searchParams.set('lang','vi');
-    else nextUrl.searchParams.delete('lang');
-    history.replaceState(null,'',nextUrl.href);
     applyLang(); save();
   };
   $('#themeBtn').onclick=()=>{state.theme=state.theme==='light'?'dark':'light';applyTheme();save();};

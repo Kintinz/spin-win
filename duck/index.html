@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="vi">
 <head>
 <meta charset="utf-8">
@@ -184,14 +184,16 @@
   select optgroup{background:#1c2733;color:#f4f7fb}
   select:focus,input:focus,textarea:focus{border-color:var(--brand2)}
 
-  main{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) 300px;height:calc(100dvh - 60px)}
-  @media(max-width:960px){main{grid-template-columns:1fr;grid-template-rows:1fr auto;height:auto;min-height:calc(100vh - 60px);overflow:auto}
-    aside{max-height:none!important;border-left:none!important;border-top:1px solid var(--border)}
+  main{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) 300px;grid-template-rows:minmax(calc(100dvh - 60px),auto) auto;min-height:calc(100dvh - 60px);height:auto;overflow:visible}
+  @media(max-width:960px){main{grid-template-columns:1fr;grid-template-rows:auto auto auto;height:auto;min-height:calc(100vh - 60px);overflow:auto}
+    aside{grid-column:1;grid-row:2;max-height:none!important;border-left:none!important;border-top:1px solid var(--border)}
     html,body{overflow:auto}
   }
 
   /* ===== Arena (single pool, no lanes) ===== */
   .arena-wrap{padding:16px 18px 14px;display:flex;flex-direction:column;gap:10px;min-height:0;min-width:0;overflow:hidden}
+  .seo-summary-extended{grid-column:1/-1;grid-row:2;min-width:0}
+  @media(max-width:960px){.seo-summary-extended{grid-column:1;grid-row:3}}
   .arena-head{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between}
   .arena-head h1{margin:0;font-size:20px;font-weight:800;letter-spacing:-.3px;display:flex;align-items:center;gap:8px}
   .arena-head .sub{color:var(--muted);font-size:12.5px;margin-top:2px}
@@ -772,7 +774,7 @@
     background: rgba(37,99,235,.1);
   }
 </style>
-<link rel="stylesheet" href="assets/css/ui.css?v=1">
+<link rel="stylesheet" href="assets/css/ui.css?v=5">
 </head>
 <body class="site-race">
 
@@ -871,7 +873,7 @@
     </select>
 
     <div class="field">
-      <label><span class="ui-icon" data-icon="bolt"></span>Chaos <small style="color:var(--dim);font-weight:400">— độ ngẫu nhiên</small></label>
+      <label><span class="ui-icon" data-icon="bolt"></span>Chaos <small style="color:var(--muted);font-weight:400">— độ ngẫu nhiên</small></label>
       <div class="segmented" id="chaosSeg">
         <button data-v="0.3">Thấp</button>
         <button data-v="0.6" class="on">Vừa</button>
@@ -1235,7 +1237,7 @@
         finished:'Race finished!', speak1:'{name} wins!'}
   };
 
-  const MAX_RACERS = 3000, MAX_FULL_RACERS = 3000, MAX_NAME_LENGTH = 120, MAX_INPUT_LENGTH = 400000;
+  const MAX_RACERS = 3000, MAX_FULL_RACERS = 50, MAX_NAME_LENGTH = 120, MAX_INPUT_LENGTH = 400000;
   const TRACK_TOP = {duck:.21, horse:.24, car:.26, turtle:.28, snail:.29, space:.12};
   // Right edge of the actual nose, including its outline, in the 76-unit artwork.
   const NOSE_X = {duck:72.9, horse:69, car:72.65, turtle:70.75, snail:71.75, space:68.65};
@@ -1266,7 +1268,7 @@
     if(['vi','en'].includes(saved.lang)) state.lang=saved.lang;
     const queryLang=new URL(location.href).searchParams.get('lang');
     if(['vi','en'].includes(queryLang)) state.lang=queryLang;
-    else if(location.pathname.startsWith('/en/')) state.lang='en';
+    else state.lang=location.pathname.startsWith('/en/')?'en':'vi';
     if(['light','dark'].includes(saved.theme)) state.theme=saved.theme;
     if(Array.isArray(saved.lastResults) && saved.lastResults.length<=MAX_RACERS){
       const places=new Set();
@@ -1483,7 +1485,7 @@
     return el;
   }
   function drawLines(){
-    const top=poolY0-8, height=poolY1-top;
+    const top=poolY0-8, height=Math.max(0,poolY1-top);
     for(const [id,x] of [['startLine',startX],['finish',finishX]]){
       const box=$('#'+id); box.style.left=x+'px'; box.style.top=top+'px'; box.style.height=height+'px';
       box.style.bottom='auto'; box.replaceChildren();
@@ -1608,7 +1610,8 @@
       // but the front-runner never crowds the right edge.
       leadPos = avgX*.55 + maxX*.45;
     } else if(phase!=='idle' && phase!=='countdown'){
-      for(const r of racers){ const p=progressAt(r,seconds); const x=startX+(finishX-startX)*p; if(x>leadPos) leadPos=x; }
+      const candidates = (topRacers && topRacers.length) ? topRacers : (racers.length <= 50 ? racers : racers.slice(0, 50));
+      for(const r of candidates){ const p=progressAt(r,seconds); const x=startX+(finishX-startX)*p; if(x>leadPos) leadPos=x; }
     } else leadPos=startX;
     const targetOnScreen=arenaW*.62;
     // Camera has NO upper cap while a race is running or finishing — as soon as any
@@ -1958,8 +1961,72 @@
   }
   function applyTheme(){ document.documentElement.setAttribute('data-theme',state.theme); setUiIcon($('#themeBtn'),state.theme==='light'?'sun':'moon'); }
   function applySkin(){ $('#arena').className='arena skin-'+state.skin; }
+  function langPath(path,lang){
+    const base=path.replace(/^\/en(?=\/|$)/,'')||'/';
+    return lang==='en'?('/en'+base).replace(/\/+$/,'')+'/':base;
+  }
+  // URL, canonical và link nội bộ đi theo ngôn ngữ đang hiển thị (/duck/ <-> /en/duck/)
+  function syncLanguageUrl(){
+    const url=new URL(location.href);
+    url.searchParams.delete('lang');
+    url.pathname=langPath(url.pathname,state.lang);
+    if(url.href!==location.href) history.replaceState(null,'',url.href);
+    document.querySelector('link[rel="canonical"]')?.setAttribute('href',url.origin+url.pathname);
+    document.querySelectorAll('a[href^="/"]').forEach(a=>{
+      const href=a.getAttribute('href');
+      if(href.startsWith('//')||/^\/assets\//.test(href)||/\.[a-z0-9]+([?#]|$)/i.test(href)) return;
+      const m=href.match(/^([^?#]*)(.*)$/);
+      a.setAttribute('href',langPath(m[1],state.lang)+m[2]);
+    });
+  }
+  // Bảng dịch cho chữ tĩnh trong HTML (hai chiều vi <-> en). Chữ động đã dùng tr() riêng.
+  const UI_DICT=[
+    ['Đường Đua','Random Race'],['Vòng quay','Wheel'],['Cấu hình đường đua','Race setup'],
+    ['Chọn loại đường đua, nhập danh sách người thi đấu và tuỳ chỉnh cuộc đua. Bấm','Choose a race type, enter the participants and customize the race. Press'],
+    ['Bắt đầu','Start'],['để vào arena. Nếu cần sửa, dùng nút','to enter the arena. To change anything, use'],
+    ['Cấu hình lại','Reconfigure'],['trong arena khi chưa đua hoặc đã đua xong.','in the arena before the race or once it has finished.'],
+    ['Nhập ít nhất 2 người tham gia.','Enter at least 2 participants.'],
+    ['người tham gia','participants'],['Hiển thị tất cả','Showing all'],['Quay lại cấu hình','Back to setup'],['Sẵn sàng','Ready'],
+    ['Đóng cấu hình đường đua','Close race setup'],['Loại đường đua','Race type'],
+    ['Vịt (bể bơi)','Duck (pool)'],['Vịt','Duck'],['bể bơi','pool'],['Ngựa','Horse'],['đất','dirt'],['Xe','Car'],['đường','road'],
+    ['Rùa','Turtle'],['cỏ','grass'],['Ốc sên','Snail'],['cát','sand'],['Tàu vũ trụ','Spaceship'],
+    ['— độ ngẫu nhiên','— randomness'],['Thấp','Low'],['Vừa','Medium'],['Cao','High'],['Điên','Insane'],
+    ['Thời lượng','Duration'],['Thời lượng cuộc đua tính bằng giây','Race duration in seconds'],['giây','sec'],
+    ['Số người thắng','Number of winners'],['người','people'],['Đọc tên winner','Read winners aloud'],['Âm thanh cuộc đua','Race sound'],
+    ['Chọn nhạc nền cuộc đua','Choose race background music'],['Hiện tên trên đầu','Show names above racers'],
+    ['Danh sách người tham gia','Participant list'],['Mỗi dòng một người · Tối đa 3.000 người','One per line · Up to 3,000 people'],
+    ['Nguyễn Minh Anh\nTrần Hoàng Nam\n...','Alex Morgan\nJamie Lee\n...'],
+    ['Xáo','Shuffle'],['Nhập từ vòng quay đang mở','Import from the open wheel'],['Xóa danh sách','Clear list'],
+    ['TÌM NGƯỜI / THEO DÕI','FIND / FOLLOW A RACER'],['Nhập tên hoặc mã số…','Enter a name or number…'],['Bỏ theo dõi','Unfollow'],
+    ['Bảng xếp hạng trực tiếp','Live leaderboard'],['Nhập danh sách để bắt đầu.','Enter a list to begin.'],
+    ['Xem kết quả ·','View results ·'],['người thắng','winners'],
+    ['Người chiến thắng','Winner'],['Cuộc đua đã kết thúc!','The race is over!'],['Đóng kết quả','Close results'],['Đóng','Close'],
+    ['Danh sách người thắng','Winners list'],['Người thắng','Top finishers'],['Tất cả','Everyone'],
+    ['Trang kết quả','Result pages'],['Trang trước','Previous page'],['Trang sau','Next page'],['Đua lại','Race again'],
+    ['Nhập','Enter'],['Huỷ','Cancel'],['Âm thanh','Sound'],['Sáng / Tối','Light / Dark'],['Toàn màn hình','Fullscreen'],['Ngôn ngữ','Language'],
+    ['Đường đua ngẫu nhiên — logo','Random race track — logo']
+  ];
+  const UI_TO_EN=new Map(UI_DICT), UI_TO_VI=new Map(UI_DICT.map(([vi,en])=>[en,vi]));
+  function translateStatic(){
+    const map=state.lang==='en'?UI_TO_EN:UI_TO_VI;
+    // Bỏ qua vùng chứa tên người chơi / kết quả để không dịch nhầm dữ liệu người dùng
+    const skip=el=>el.closest('script,style,textarea,#arena,#lbList,#searchResults,#winnerList,#musicPicker');
+    const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+    for(let n=walker.nextNode();n;n=walker.nextNode()){
+      const t=n.data.trim(), r=t&&map.get(t);
+      if(r!==undefined&&n.parentElement&&!skip(n.parentElement)) n.data=n.data.replace(t,r);
+    }
+    document.querySelectorAll('[title],[aria-label],[placeholder],[alt]').forEach(el=>{
+      if(skip(el)) return;
+      for(const a of ['title','aria-label','placeholder','alt']){
+        const v=el.getAttribute(a), r=v&&map.get(v);
+        if(r!==undefined) el.setAttribute(a,r);
+      }
+    });
+  }
   function applyLang(){
     document.documentElement.lang=state.lang;
+    translateStatic();
     const english=state.lang==='en';
     const seo=english ? {
       title:'Free Online Random Race — Random Race | Spin & Win',
@@ -1979,10 +2046,7 @@
     document.querySelector('meta[name="twitter:title"]')?.setAttribute('content',seo.ogTitle);
     document.querySelector('meta[name="twitter:description"]')?.setAttribute('content',seo.ogDescription);
     document.querySelector('meta[property="og:locale"]')?.setAttribute('content',english?'en_US':'vi_VN');
-    const currentUrl=new URL(location.href);
-    const canonical=document.querySelector('link[rel="canonical"]');
-    if(english) currentUrl.searchParams.set('lang','en'); else currentUrl.searchParams.delete('lang');
-    canonical?.setAttribute('href',currentUrl.href);
+    syncLanguageUrl();
     $('#titleH1').textContent=tr('Đường đua ngẫu nhiên miễn phí','Free online race track');
     $('#subLine').textContent=tr('Cùng xuất phát. Cùng cơ hội.','One starting line. Equal opportunity.');
     $('#musicPickerLabel').textContent=tr('Nhạc nền','Background music');
@@ -2077,11 +2141,6 @@
   })();
   $('#langSel').onchange=e=>{
     state.lang=e.target.value;
-    const nextUrl=new URL(location.href);
-    if(state.lang==='en') nextUrl.searchParams.set('lang','en');
-    else if(location.pathname.startsWith('/en/')) nextUrl.searchParams.set('lang','vi');
-    else nextUrl.searchParams.delete('lang');
-    history.replaceState(null,'',nextUrl.href);
     applyLang(); save();
   };
   $('#themeBtn').onclick=()=>{state.theme=state.theme==='light'?'dark':'light';applyTheme();save();};

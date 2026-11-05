@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -18,9 +18,8 @@
 <link rel="alternate" hreflang="x-default" href="https://spinwin.io.vn/">
 <link rel="icon" href="../assets/img/logo-mark.png">
 <link rel="apple-touch-icon" href="../assets/img/logo-mark.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="preload" href="/assets/fonts/kpz/KPZ-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/kpz/KPZ-Bold.woff2" as="font" type="font/woff2" crossorigin>
 
 <meta property="og:site_name" content="Spin &amp; Win">
 <meta property="og:type" content="website">
@@ -104,7 +103,7 @@
     min-height: 100vh;
     color: var(--ink);
     background: var(--paper);
-    font: 400 15px/1.6 "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font: 400 15px/1.6 "KPZ", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
   }
@@ -644,7 +643,7 @@
     background: rgba(34, 115, 181, 0.1);
     color: var(--blue);
   }
-  .tool-card-featured .tool-tag { background: rgba(245, 188, 44, 0.2); color: var(--yellow); }
+  .tool-card-featured .tool-tag { background: rgba(245, 188, 44, 0.2); color: #ffd45e; }
 
   .tool-card h3 { margin: 0 0 10px; font-size: 22px; font-weight: 800; color: var(--ink); }
   .tool-card-featured h3 { color: #ffffff; font-size: 28px; }
@@ -681,7 +680,7 @@
     background: var(--surface);
     border: 1px solid var(--line);
   }
-  .feature-content h4 { margin: 0 0 4px; font-size: 15px; font-weight: 800; color: var(--ink); }
+  .feature-content h3 { margin: 0 0 4px; font-size: 15px; font-weight: 800; color: var(--ink); }
   .feature-content p { margin: 0; font-size: 12px; color: var(--muted); line-height: 1.5; }
 
   /* FAQ Accordion */
@@ -793,7 +792,7 @@
     footer { flex-direction: column; text-align: center; }
   }
 </style>
-<link rel="stylesheet" href="../assets/css/ui.css?v=1">
+<link rel="stylesheet" href="../assets/css/ui.css?v=5">
 </head>
 <body class="site-home">
 
@@ -807,16 +806,16 @@
   <!-- Header -->
   <header class="site-header">
     <a class="brand" href="/en/" aria-label="Spin &amp; Win — Home">
-      <img src="../assets/img/logo-wordmark.png" alt="Spin &amp; Win Logo">
+      <img src="../assets/img/logo-wordmark.png" alt="Spin &amp; Win Logo" width="164" height="51" decoding="async">
     </a>
     <div class="site-header-right">
       <nav class="nav" aria-label="Main menu">
-        <a href="/spin/" data-i18n="nav.wheel">Name wheel</a>
-        <a href="/number/" data-i18n="nav.number">Number picker</a>
-        <a href="/range/" data-i18n="nav.range">Range picker</a>
-        <a href="/roller/" data-i18n="nav.roller">Slot roller</a>
-        <a href="/duck/" data-i18n="nav.duck">Race track</a>
-        <a class="nav-cta" href="/spin/"><span data-i18n="nav.cta">Try now</span> <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg></a>
+        <a href="/en/spin/" data-i18n="nav.wheel">Name wheel</a>
+        <a href="/en/number/" data-i18n="nav.number">Number picker</a>
+        <a href="/en/range/" data-i18n="nav.range">Range picker</a>
+        <a href="/en/roller/" data-i18n="nav.roller">Slot roller</a>
+        <a href="/en/duck/" data-i18n="nav.duck">Race track</a>
+        <a class="nav-cta" href="/en/spin/"><span data-i18n="nav.cta">Try now</span> <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg></a>
       </nav>
       <div class="home-controls" aria-label="Settings">
         <select class="home-language-select" id="homeLanguage" aria-label="Language">
@@ -847,7 +846,7 @@
         </p>
 
         <div class="hero-actions">
-          <a class="button button-primary" href="/spin/">
+          <a class="button button-primary" href="/en/spin/">
             <span data-i18n="hero.primary">Open name wheel</span>
             <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
           </a>
@@ -1023,7 +1022,7 @@
 
       <div class="tools-grid">
         <!-- Tool 1: Wheel -->
-        <a class="tool-card tool-card-featured" href="/spin/">
+        <a class="tool-card tool-card-featured" href="/en/spin/">
           <div class="tool-card-top">
             <div class="tool-illustration-badge tool-badge-wheel">
               <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1043,7 +1042,7 @@
         </a>
 
         <!-- Tool 2: Number -->
-        <a class="tool-card" href="/number/">
+        <a class="tool-card" href="/en/number/">
           <div class="tool-card-top">
             <div class="tool-illustration-badge tool-badge-number">
               <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1055,7 +1054,7 @@
                 <circle cx="15.5" cy="15.5" r="1.5" fill="currentColor"/>
               </svg>
             </div>
-            <span class="tool-tag" style="background: rgba(139, 92, 246, 0.1); color: var(--purple);" data-i18n="card.number.label">QUICK PICK</span>
+            <span class="tool-tag" style="background: rgba(139, 92, 246, 0.1); color: #6d3fd6;" data-i18n="card.number.label">QUICK PICK</span>
           </div>
           <h3 data-i18n="card.number.title">Random Number Picker</h3>
           <p data-i18n="card.number.description">Internal raffles, lucky draw numbers — customizable digit lengths and non-repeating picks.</p>
@@ -1066,7 +1065,7 @@
         </a>
 
         <!-- Tool 3: Range -->
-        <a class="tool-card" href="/range/">
+        <a class="tool-card" href="/en/range/">
           <div class="tool-card-top">
             <div class="tool-illustration-badge tool-badge-range">
               <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1076,7 +1075,7 @@
                 <circle cx="10" cy="18" r="2.5" fill="currentColor"/>
               </svg>
             </div>
-            <span class="tool-tag" style="background: rgba(13, 148, 136, 0.1); color: var(--teal);" data-i18n="card.range.label">ANY RANGE</span>
+            <span class="tool-tag" style="background: rgba(13, 148, 136, 0.1); color: #0b6b62;" data-i18n="card.range.label">ANY RANGE</span>
           </div>
           <h3 data-i18n="card.range.title">Pick from a Range</h3>
           <p data-i18n="card.range.description">Draw a random number from any Min to Max range (e.g., 1–100 or 1–1000).</p>
@@ -1087,7 +1086,7 @@
         </a>
 
         <!-- Tool 4: Roller -->
-        <a class="tool-card" href="/roller/">
+        <a class="tool-card" href="/en/roller/">
           <div class="tool-card-top">
             <div class="tool-illustration-badge tool-badge-slot">
               <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1097,7 +1096,7 @@
                 <path d="M4.5 12h3.5M12.5 12h3.5M16.5 12h3.5"/>
               </svg>
             </div>
-            <span class="tool-tag" style="background: rgba(245, 188, 44, 0.15); color: #d99b00;" data-i18n="card.roller.label">SUSPENSE</span>
+            <span class="tool-tag" style="background: rgba(245, 188, 44, 0.15); color: #8a5a00;" data-i18n="card.roller.label">SUSPENSE</span>
           </div>
           <h3 data-i18n="card.roller.title">Slot Machine Roller</h3>
           <p data-i18n="card.roller.description">Roll parallel columns casino-style to build suspense for every result.</p>
@@ -1108,7 +1107,7 @@
         </a>
 
         <!-- Tool 5: Duck Race -->
-        <a class="tool-card" href="/duck/">
+        <a class="tool-card" href="/en/duck/">
           <div class="tool-card-top">
             <div class="tool-illustration-badge tool-badge-duck">
               <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1117,7 +1116,7 @@
                 <circle cx="16" cy="8" r="1" fill="currentColor"/>
               </svg>
             </div>
-            <span class="tool-tag" style="background: rgba(232, 85, 73, 0.1); color: var(--coral);" data-i18n="card.duck.label">FOR EVENTS</span>
+            <span class="tool-tag" style="background: rgba(232, 85, 73, 0.1); color: #b03f2c;" data-i18n="card.duck.label">FOR EVENTS</span>
           </div>
           <h3 data-i18n="card.duck.title">Random Duck Race</h3>
           <p data-i18n="card.duck.description">An exciting online race supporting up to 3,000 racers. Great for corporate events.</p>
@@ -1149,7 +1148,7 @@
             </svg>
           </div>
           <div class="feature-content">
-            <h4 data-i18n="benefit.tts.title">TTS Voice Reader</h4>
+            <h3 data-i18n="benefit.tts.title">TTS Voice Reader</h3>
             <p data-i18n="benefit.tts.description">Automatically reads winning names aloud in clear natural voice.</p>
           </div>
         </div>
@@ -1163,7 +1162,7 @@
             </svg>
           </div>
           <div class="feature-content">
-            <h4 data-i18n="benefit.obs.title">OBS Overlay Mode</h4>
+            <h3 data-i18n="benefit.obs.title">OBS Overlay Mode</h3>
             <p data-i18n="benefit.obs.description">Transparent backgrounds ready to embed as OBS Browser Source.</p>
           </div>
         </div>
@@ -1177,7 +1176,7 @@
             </svg>
           </div>
           <div class="feature-content">
-            <h4 data-i18n="benefit.sessions.title">Save &amp; Load Preset Lists</h4>
+            <h3 data-i18n="benefit.sessions.title">Save &amp; Load Preset Lists</h3>
             <p data-i18n="benefit.sessions.description">Save class rosters and event names for quick re-use anytime.</p>
           </div>
         </div>
@@ -1193,7 +1192,7 @@
             </svg>
           </div>
           <div class="feature-content">
-            <h4 data-i18n="benefit.palette.title">Rich Color Themes</h4>
+            <h3 data-i18n="benefit.palette.title">Rich Color Themes</h3>
             <p data-i18n="benefit.palette.description">Google, Pastel, Neon and Casino Gold color themes for your mood.</p>
           </div>
         </div>
@@ -1208,7 +1207,7 @@
             </svg>
           </div>
           <div class="feature-content">
-            <h4 data-i18n="benefit.qr.title">Share via QR Code</h4>
+            <h3 data-i18n="benefit.qr.title">Share via QR Code</h3>
             <p data-i18n="benefit.qr.description">Generate instant QR codes so viewers can join on their smartphones.</p>
           </div>
         </div>
@@ -1220,7 +1219,7 @@
             </svg>
           </div>
           <div class="feature-content">
-            <h4 data-i18n="benefit.theme.title">Light &amp; Dark Themes</h4>
+            <h3 data-i18n="benefit.theme.title">Light &amp; Dark Themes</h3>
             <p data-i18n="benefit.theme.description">Eye-friendly dark theme tailored for night streams and low light.</p>
           </div>
         </div>
@@ -1342,14 +1341,14 @@
   <footer>
     <div>
       <p data-i18n="footer.disclaimer">© 2026 Spin &amp; Win — Free random &amp; entertainment tools.</p>
-      <p data-i18n="footer.tagline" style="margin-top: 4px; opacity: 0.8;">Spin once. Choose something fun.</p>
+      <p data-i18n="footer.tagline" style="margin-top: 4px;">Spin once. Choose something fun.</p>
     </div>
     <div style="display: flex; gap: 14px; flex-wrap: wrap;">
-      <a href="/spin/" data-i18n="nav.wheel">Name wheel</a>
-      <a href="/number/" data-i18n="nav.number">Number picker</a>
-      <a href="/range/" data-i18n="nav.range">Range picker</a>
-      <a href="/roller/" data-i18n="nav.roller">Slot roller</a>
-      <a href="/duck/" data-i18n="nav.duck">Race track</a>
+      <a href="/en/spin/" data-i18n="nav.wheel">Name wheel</a>
+      <a href="/en/number/" data-i18n="nav.number">Number picker</a>
+      <a href="/en/range/" data-i18n="nav.range">Range picker</a>
+      <a href="/en/roller/" data-i18n="nav.roller">Slot roller</a>
+      <a href="/en/duck/" data-i18n="nav.duck">Race track</a>
       <a href="#usage-policy" data-i18n="footer.policy">Usage rules</a>
     </div>
   </footer>
@@ -1440,6 +1439,26 @@
     const savePrefs = () => { try { localStorage.setItem(HOME_PREFS_KEY, JSON.stringify({language, theme})); } catch {} };
     const copy = () => HOME_I18N[language] || HOME_I18N.en;
 
+    const langPath = (path, lang) => {
+      const base = path.replace(/^\/en(?=\/|$)/, '') || '/';
+      return lang === 'en' ? ('/en' + base).replace(/\/+$/, '') + '/' : base;
+    };
+    // URL, canonical và link nội bộ luôn đi theo ngôn ngữ đang hiển thị (/ <-> /en/, /spin/ <-> /en/spin/)
+    const syncLanguageUrl = () => {
+      const url = new URL(location.href);
+      url.searchParams.delete('lang');
+      url.pathname = langPath(url.pathname, language);
+      if (url.href !== location.href) history.replaceState(null, '', url.href);
+      const canonical = document.querySelector('link[rel="canonical"]');
+      if (canonical) canonical.setAttribute('href', url.origin + url.pathname);
+      document.querySelectorAll('a[href^="/"]').forEach((a) => {
+        const href = a.getAttribute('href');
+        if (href.startsWith('//') || /^\/assets\//.test(href) || /\.[a-z0-9]+([?#]|$)/i.test(href)) return;
+        const m = href.match(/^([^?#]*)(.*)$/);
+        a.setAttribute('href', langPath(m[1], language) + m[2]);
+      });
+    };
+
     const applyLanguage = () => {
       const strings = copy();
       document.documentElement.lang = language;
@@ -1448,6 +1467,7 @@
       });
       document.title = strings['meta.title'];
       languageSelect.value = language;
+      syncLanguageUrl();
     };
 
     const applyTheme = () => {
@@ -1519,16 +1539,22 @@
     const renderConfetti = () => {
       confettiFrame = 0;
       ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
-      particles.forEach((p, idx) => {
+      const remaining = [];
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
         p.x += p.vx;
         p.y += p.vy;
         p.vy += 0.25;
         p.alpha -= p.decay;
-        if (p.alpha <= 0) { particles.splice(idx, 1); return; }
-        ctx.globalAlpha = p.alpha;
-        ctx.fillStyle = p.color;
-        ctx.fillRect(p.x, p.y, p.size, p.size);
-      });
+        if (p.alpha > 0) {
+          ctx.globalAlpha = p.alpha;
+          ctx.fillStyle = p.color;
+          ctx.fillRect(p.x, p.y, p.size, p.size);
+          remaining.push(p);
+        }
+      }
+      ctx.globalAlpha = 1;
+      particles = remaining;
       if (particles.length) confettiFrame = requestAnimationFrame(renderConfetti);
     };
 
@@ -1563,7 +1589,7 @@
         wCtx.rotate(angle + arc / 2);
         wCtx.textAlign = "right";
         wCtx.fillStyle = "#ffffff";
-        wCtx.font = "bold 11px 'Be Vietnam Pro', sans-serif";
+        wCtx.font = "bold 11px 'KPZ', sans-serif";
         wCtx.fillText(wheelNames[i], radius - 14, 4);
         wCtx.restore();
       }

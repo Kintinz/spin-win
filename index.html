@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="vi">
 <head>
 <meta charset="utf-8">
@@ -17,9 +17,8 @@
 <link rel="alternate" hreflang="x-default" href="https://spinwin.io.vn/">
 <link rel="icon" href="assets/img/logo-mark.png">
 <link rel="apple-touch-icon" href="assets/img/logo-mark.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="preload" href="/assets/fonts/kpz/KPZ-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/kpz/KPZ-Bold.woff2" as="font" type="font/woff2" crossorigin>
 
 <meta property="og:site_name" content="Spin &amp; Win">
 <meta property="og:type" content="website">
@@ -112,7 +111,7 @@
     min-height: 100vh;
     color: var(--ink);
     background: var(--paper);
-    font: 400 15px/1.6 "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font: 400 15px/1.6 "KPZ", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
   }
@@ -719,7 +718,7 @@
     background: rgba(34, 115, 181, 0.1);
     color: var(--blue);
   }
-  .tool-card-featured .tool-tag { background: rgba(245, 188, 44, 0.2); color: var(--yellow); }
+  .tool-card-featured .tool-tag { background: rgba(245, 188, 44, 0.2); color: #ffd45e; }
 
   .tool-card h3 { margin: 0 0 10px; font-size: 22px; font-weight: 800; color: var(--ink); }
   .tool-card-featured h3 { color: #ffffff; font-size: 28px; }
@@ -756,7 +755,7 @@
     background: var(--surface);
     border: 1px solid var(--line);
   }
-  .feature-content h4 { margin: 0 0 4px; font-size: 15px; font-weight: 800; color: var(--ink); }
+  .feature-content h3 { margin: 0 0 4px; font-size: 15px; font-weight: 800; color: var(--ink); }
   .feature-content p { margin: 0; font-size: 12px; color: var(--muted); line-height: 1.5; }
 
   /* FAQ Accordion */
@@ -868,7 +867,7 @@
     footer { flex-direction: column; text-align: center; }
   }
 </style>
-<link rel="stylesheet" href="assets/css/ui.css?v=1">
+<link rel="stylesheet" href="assets/css/ui.css?v=5">
 </head>
 <body class="site-home">
 
@@ -882,7 +881,7 @@
   <!-- Header -->
   <header class="site-header">
     <a class="brand" href="/" aria-label="Spin &amp; Win — Trang chủ">
-      <img src="assets/img/logo-wordmark.png" alt="Spin &amp; Win Logo">
+      <img src="assets/img/logo-wordmark.png" alt="Spin &amp; Win Logo" width="164" height="51" decoding="async">
     </a>
     <div class="site-header-right">
       <nav class="nav" aria-label="Menu chính">
@@ -1130,7 +1129,7 @@
                 <circle cx="15.5" cy="15.5" r="1.5" fill="currentColor"/>
               </svg>
             </div>
-            <span class="tool-tag" style="background: rgba(139, 92, 246, 0.1); color: var(--purple);" data-i18n="card.number.label">NHANH GỌN</span>
+            <span class="tool-tag" style="background: rgba(139, 92, 246, 0.1); color: #6d3fd6;" data-i18n="card.number.label">NHANH GỌN</span>
           </div>
           <h3 data-i18n="card.number.title">Quay số ngẫu nhiên</h3>
           <p data-i18n="card.number.description">Xổ số nội bộ, bốc thăm giải thưởng số may mắn — tùy chỉnh số lượng chữ số và loại bỏ số đã trúng.</p>
@@ -1151,7 +1150,7 @@
                 <circle cx="10" cy="18" r="2.5" fill="currentColor"/>
               </svg>
             </div>
-            <span class="tool-tag" style="background: rgba(13, 148, 136, 0.1); color: var(--teal);" data-i18n="card.range.label">TÙY KHỎANG</span>
+            <span class="tool-tag" style="background: rgba(13, 148, 136, 0.1); color: #0b6b62;" data-i18n="card.range.label">TÙY KHỎANG</span>
           </div>
           <h3 data-i18n="card.range.title">Chọn số trong khoảng</h3>
           <p data-i18n="card.range.description">Rút 1 số ngẫu nhiên trong khoảng bất kỳ từ Min tới Max (ví dụ từ 1–100 hoặc 1–1000).</p>
@@ -1172,7 +1171,7 @@
                 <path d="M4.5 12h3.5M12.5 12h3.5M16.5 12h3.5"/>
               </svg>
             </div>
-            <span class="tool-tag" style="background: rgba(245, 188, 44, 0.15); color: #d99b00;" data-i18n="card.roller.label">HỒI HỘP</span>
+            <span class="tool-tag" style="background: rgba(245, 188, 44, 0.15); color: #8a5a00;" data-i18n="card.roller.label">HỒI HỘP</span>
           </div>
           <h3 data-i18n="card.roller.title">Con lăn Slot Machine</h3>
           <p data-i18n="card.roller.description">Cuộn các cột danh sách song song phong cách slot machine casino, tạo nhịp theo dõi đầy hào hứng.</p>
@@ -1192,7 +1191,7 @@
                 <circle cx="16" cy="8" r="1" fill="currentColor"/>
               </svg>
             </div>
-            <span class="tool-tag" style="background: rgba(232, 85, 73, 0.1); color: var(--coral);" data-i18n="card.duck.label">CHO SỰ KIỆN</span>
+            <span class="tool-tag" style="background: rgba(232, 85, 73, 0.1); color: #b03f2c;" data-i18n="card.duck.label">CHO SỰ KIỆN</span>
           </div>
           <h3 data-i18n="card.duck.title">Đường đua Vịt ngẫu nhiên</h3>
           <p data-i18n="card.duck.description">Giải đua online sôi động hỗ trợ tới 3.000 người tham gia cùng lúc. Phù hợp cho event công ty, trường học.</p>
@@ -1224,7 +1223,7 @@
             </svg>
           </div>
           <div class="feature-content">
-            <h4 data-i18n="benefit.tts.title">Đọc kết quả TTS</h4>
+            <h3 data-i18n="benefit.tts.title">Đọc kết quả TTS</h3>
             <p data-i18n="benefit.tts.description">Tự động xướng tên người thắng bằng giọng đọc tiếng Việt / tiếng Anh truyền cảm.</p>
           </div>
         </div>
@@ -1238,7 +1237,7 @@
             </svg>
           </div>
           <div class="feature-content">
-            <h4 data-i18n="benefit.obs.title">Overlay OBS / Streamlabs</h4>
+            <h3 data-i18n="benefit.obs.title">Overlay OBS / Streamlabs</h3>
             <p data-i18n="benefit.obs.description">Nền transparent tách nền, sẵn sàng chèn làm Browser Source cho streamer.</p>
           </div>
         </div>
@@ -1252,7 +1251,7 @@
             </svg>
           </div>
           <div class="feature-content">
-            <h4 data-i18n="benefit.sessions.title">Lưu &amp; Phôi danh sách</h4>
+            <h3 data-i18n="benefit.sessions.title">Lưu &amp; Phôi danh sách</h3>
             <p data-i18n="benefit.sessions.description">Lưu sẵn danh sách học sinh, nhân viên để mở ra dùng lại bất kỳ lúc nào.</p>
           </div>
         </div>
@@ -1268,7 +1267,7 @@
             </svg>
           </div>
           <div class="feature-content">
-            <h4 data-i18n="benefit.palette.title">Bảng màu phong phú</h4>
+            <h3 data-i18n="benefit.palette.title">Bảng màu phong phú</h3>
             <p data-i18n="benefit.palette.description">Chủ đề màu Google, Pastel, Neon, Casino Gold — tùy chỉnh theo phong cách cá nhân.</p>
           </div>
         </div>
@@ -1283,7 +1282,7 @@
             </svg>
           </div>
           <div class="feature-content">
-            <h4 data-i18n="benefit.qr.title">Chia sẻ mã QR</h4>
+            <h3 data-i18n="benefit.qr.title">Chia sẻ mã QR</h3>
             <p data-i18n="benefit.qr.description">Tạo mã QR tức thì để người xem quét điện thoại tự mở vòng quay tham gia.</p>
           </div>
         </div>
@@ -1295,7 +1294,7 @@
             </svg>
           </div>
           <div class="feature-content">
-            <h4 data-i18n="benefit.theme.title">Giao diện Sáng / Tối</h4>
+            <h3 data-i18n="benefit.theme.title">Giao diện Sáng / Tối</h3>
             <p data-i18n="benefit.theme.description">Chế độ tối dịu mắt cho không gian thiếu sáng hoặc livestream ban đêm.</p>
           </div>
         </div>
@@ -1417,7 +1416,7 @@
   <footer>
     <div>
       <p data-i18n="footer.disclaimer">© 2026 Spin &amp; Win — Bộ công cụ ngẫu nhiên &amp; giải trí miễn phí.</p>
-      <p data-i18n="footer.tagline" style="margin-top: 4px; opacity: 0.8;">Quay một vòng. Chọn một niềm vui.</p>
+      <p data-i18n="footer.tagline" style="margin-top: 4px;">Quay một vòng. Chọn một niềm vui.</p>
     </div>
     <div style="display: flex; gap: 14px; flex-wrap: wrap;">
       <a href="/spin/" data-i18n="nav.wheel">Vòng quay tên</a>
@@ -1515,6 +1514,26 @@
     const savePrefs = () => { try { localStorage.setItem(HOME_PREFS_KEY, JSON.stringify({language, theme})); } catch {} };
     const copy = () => HOME_I18N[language] || HOME_I18N.vi;
 
+    const langPath = (path, lang) => {
+      const base = path.replace(/^\/en(?=\/|$)/, '') || '/';
+      return lang === 'en' ? ('/en' + base).replace(/\/+$/, '') + '/' : base;
+    };
+    // URL, canonical và link nội bộ luôn đi theo ngôn ngữ đang hiển thị (/ <-> /en/, /spin/ <-> /en/spin/)
+    const syncLanguageUrl = () => {
+      const url = new URL(location.href);
+      url.searchParams.delete('lang');
+      url.pathname = langPath(url.pathname, language);
+      if (url.href !== location.href) history.replaceState(null, '', url.href);
+      const canonical = document.querySelector('link[rel="canonical"]');
+      if (canonical) canonical.setAttribute('href', url.origin + url.pathname);
+      document.querySelectorAll('a[href^="/"]').forEach((a) => {
+        const href = a.getAttribute('href');
+        if (href.startsWith('//') || /^\/assets\//.test(href) || /\.[a-z0-9]+([?#]|$)/i.test(href)) return;
+        const m = href.match(/^([^?#]*)(.*)$/);
+        a.setAttribute('href', langPath(m[1], language) + m[2]);
+      });
+    };
+
     const applyLanguage = () => {
       const strings = copy();
       document.documentElement.lang = language;
@@ -1523,6 +1542,7 @@
       });
       document.title = strings['meta.title'];
       languageSelect.value = language;
+      syncLanguageUrl();
     };
 
     const applyTheme = () => {
@@ -1532,7 +1552,7 @@
 
     const prefs = readPrefs();
     const queryLang = new URLSearchParams(location.search).get('lang');
-    language = queryLang === 'en' || queryLang === 'vi' ? queryLang : (prefs.language === 'en' ? 'en' : 'vi');
+    language = queryLang === 'en' ? 'en' : 'vi';
     theme = prefs.theme === 'dark' ? 'dark' : 'light';
     applyTheme();
     applyLanguage();
@@ -1594,16 +1614,22 @@
     const renderConfetti = () => {
       confettiFrame = 0;
       ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
-      particles.forEach((p, idx) => {
+      const remaining = [];
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
         p.x += p.vx;
         p.y += p.vy;
         p.vy += 0.25;
         p.alpha -= p.decay;
-        if (p.alpha <= 0) { particles.splice(idx, 1); return; }
-        ctx.globalAlpha = p.alpha;
-        ctx.fillStyle = p.color;
-        ctx.fillRect(p.x, p.y, p.size, p.size);
-      });
+        if (p.alpha > 0) {
+          ctx.globalAlpha = p.alpha;
+          ctx.fillStyle = p.color;
+          ctx.fillRect(p.x, p.y, p.size, p.size);
+          remaining.push(p);
+        }
+      }
+      ctx.globalAlpha = 1;
+      particles = remaining;
       if (particles.length) confettiFrame = requestAnimationFrame(renderConfetti);
     };
 
@@ -1638,7 +1664,7 @@
         wCtx.rotate(angle + arc / 2);
         wCtx.textAlign = "right";
         wCtx.fillStyle = "#ffffff";
-        wCtx.font = "bold 11px 'Be Vietnam Pro', sans-serif";
+        wCtx.font = "bold 11px 'KPZ', sans-serif";
         wCtx.fillText(wheelNames[i], radius - 14, 4);
         wCtx.restore();
       }
