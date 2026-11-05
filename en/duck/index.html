@@ -2005,8 +2005,30 @@
       }
     });
   }
+  // Khối SEO dài là HTML tĩnh theo ngôn ngữ; đổi ngôn ngữ tại chỗ thì lấy bản của trang tương ứng
+  const STATIC_PAGE_LANG=document.documentElement.lang==='en'?'en':'vi';
+  let extSeo=null;
+  async function syncExtendedSeo(lang){
+    const el=document.querySelector('.seo-summary-extended'); if(!el) return;
+    if(!extSeo){
+      if(lang===STATIC_PAGE_LANG) return;
+      extSeo={[STATIC_PAGE_LANG]:{html:el.innerHTML,label:el.getAttribute('aria-label')}};
+    }
+    if(!extSeo[lang]){
+      try{
+        const res=await fetch(langPath(location.pathname,lang));
+        const src=new DOMParser().parseFromString(await res.text(),'text/html').querySelector('.seo-summary-extended');
+        if(src) extSeo[lang]={html:src.innerHTML,label:src.getAttribute('aria-label')};
+      }catch{}
+    }
+    const data=extSeo[lang];
+    if(!data||state.lang!==lang) return;
+    el.innerHTML=data.html;
+    if(data.label) el.setAttribute('aria-label',data.label);
+  }
   function applyLang(){
     document.documentElement.lang=state.lang;
+    syncExtendedSeo(state.lang);
     translateStatic();
     const english=state.lang==='en';
     const seo=english ? {

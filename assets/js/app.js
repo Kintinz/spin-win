@@ -7,6 +7,7 @@ const uid = () => Math.random().toString(36).slice(2,10);
 // to a single wheel type — powers unique URLs / SEO metadata per mode.
 // The hub index.html leaves it unset ⇒ all types available.
 const PAGE_MODE = (document.body?.dataset?.mode) || null;
+const STATIC_PAGE_LANG = document.documentElement.lang === 'en' ? 'en' : 'vi';
 const PAGE_MODE_LABELS = {wheel:'Vòng quay tên', numbers:'Quay số ngẫu nhiên', range:'Quay 1 số trong khoảng', roller:'Con lăn'};
 document.documentElement.dataset.pageMode = PAGE_MODE || 'all';
 
@@ -642,7 +643,29 @@ const app = {
     this.applyLanguage();
     this.save();
   },
+  // Khối nội dung SEO dài là HTML tĩnh theo từng ngôn ngữ; khi đổi ngôn ngữ tại chỗ thì lấy bản
+  // tương ứng từ trang /en/... hoặc /... để không bị lệch ngôn ngữ với phần còn lại.
+  async syncExtendedSeo(lang){
+    const el = document.querySelector('.seo-summary-extended');
+    if(!el) return;
+    if(!this._extSeo){
+      if(lang === STATIC_PAGE_LANG) return;
+      this._extSeo = {[STATIC_PAGE_LANG]:{html:el.innerHTML,label:el.getAttribute('aria-label')}};
+    }
+    if(!this._extSeo[lang]){
+      try{
+        const res = await fetch(this.langPath(location.pathname, lang));
+        const src = new DOMParser().parseFromString(await res.text(),'text/html').querySelector('.seo-summary-extended');
+        if(src) this._extSeo[lang] = {html:src.innerHTML,label:src.getAttribute('aria-label')};
+      }catch{}
+    }
+    const data = this._extSeo[lang];
+    if(!data || this.getLanguage() !== lang) return;
+    el.innerHTML = data.html;
+    if(data.label) el.setAttribute('aria-label',data.label);
+  },
   applyLanguage(render=true){
+    if(PAGE_MODE) this.syncExtendedSeo(this.getLanguage());
     const motionTargets = render ? [document.querySelector('header'),document.querySelector('main'),...document.querySelectorAll('.modal.on')].filter(Boolean) : [];
     motionTargets.forEach(el=>el.classList.add('motion-language-target','language-out'));
     this.applyStaticLanguage();
