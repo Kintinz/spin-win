@@ -755,13 +755,13 @@
   :root[data-theme="light"] #showResultsBtn:hover{background:linear-gradient(135deg,rgba(79,125,166,.22),rgba(79,125,166,.12));border-color:var(--brand2)}
   :root[data-theme="light"] .modal-card{box-shadow:var(--shadow-lg),0 0 50px rgba(60,80,110,.12)}
 </style>
-<link rel="stylesheet" href="assets/css/ui.css?v=5">
+<link rel="stylesheet" href="assets/css/ui.css?v=6">
 </head>
 <body class="site-race">
 
 <header>
   <div class="logo">
-    <div class="logo-mark" style="background:transparent;box-shadow:none;padding:0;overflow:hidden"><img src="assets/img/duck-photo.png" alt="Random race track — logo" style="width:100%;height:100%;object-fit:contain"></div>
+    <div class="logo-mark" style="background:transparent;box-shadow:none;padding:0;overflow:hidden"><img src="assets/img/duck-photo.webp" alt="Random race track — logo" style="width:100%;height:100%;object-fit:contain"></div>
     <div class="logo-txt">Random Race<small>Race Track · Spin &amp; Win</small></div>
   </div>
   <div class="h-actions">
@@ -1076,12 +1076,12 @@
     const style = `style="width:${w};height:${h};object-fit:contain;filter:drop-shadow(0 3px 2px rgba(7,30,45,.28)) hue-rotate(${hue}deg)"`;
     return `<img class="racer-art" src="${src}" alt="" aria-hidden="true" draggable="false" ${style}>`;
   }
-  function duckPhoto(i)  { return photoRacer('assets/img/duck-photo.png', i); }
-  function turtlePhoto(i){ return photoRacer('assets/img/rua.png', i); }
-  function snailPhoto(i) { return photoRacer('assets/img/ocsen.png', i); }
-  function spacePhoto(i) { return photoRacer('assets/img/tauvutru.png', i); }
-  function horsePhoto(i) { return photoRacer('assets/img/ngua.png', i); }
-  function carPhoto(i)   { return photoRacer('assets/img/xe.png', i); }
+  function duckPhoto(i)  { return photoRacer('assets/img/duck-photo.webp', i); }
+  function turtlePhoto(i){ return photoRacer('assets/img/rua.webp', i); }
+  function snailPhoto(i) { return photoRacer('assets/img/ocsen.webp', i); }
+  function spacePhoto(i) { return photoRacer('assets/img/tauvutru.webp', i); }
+  function horsePhoto(i) { return photoRacer('assets/img/ngua.webp', i); }
+  function carPhoto(i)   { return photoRacer('assets/img/xe.webp', i); }
   function duckSVG(index){
     return duckPhoto(index);
     const p = DUCK_ART[index % DUCK_ART.length];
