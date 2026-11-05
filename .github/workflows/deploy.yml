@@ -43,6 +43,8 @@ jobs:
           cp -v assets/css/*.css _site/assets/css/ 2>/dev/null || true
           cp -v assets/js/*.js _site/assets/js/ 2>/dev/null || true
           cp -v assets/mp3/*.mp3 _site/assets/mp3/ 2>/dev/null || true
+          mkdir -p _site/assets/fonts/kpz
+          cp -v assets/fonts/kpz/*.woff2 _site/assets/fonts/kpz/
           # Root-level SEO / verification files
           cp -v CNAME robots.txt sitemap.xml _site/ 2>/dev/null || true
           cp -v google*.html _site/ 2>/dev/null || true
