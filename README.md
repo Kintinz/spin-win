@@ -4,7 +4,7 @@
 >
 > **Live:** [spinwin.io.vn](https://spinwin.io.vn/)
 
-Vòng quay may mắn, bốc thăm, chọn số, con lăn ngẫu nhiên và một đường đua ngẫu nhiên (6 loại nhân vật) — tất cả trong một trang, hai ngôn ngữ VI/EN, sẵn overlay cho OBS livestream.
+Vòng quay tên ngẫu nhiên và một đường đua ngẫu nhiên (6 loại nhân vật) — tất cả trong một trang, hai ngôn ngữ VI/EN, sẵn overlay cho OBS livestream.
 
 ---
 
@@ -14,9 +14,6 @@ Vòng quay may mắn, bốc thăm, chọn số, con lăn ngẫu nhiên và một
 |---|---|
 | [`/`](https://spinwin.io.vn/) | Landing hub — giới thiệu + link 5 công cụ |
 | [`/spin/`](https://spinwin.io.vn/spin/) | Vòng quay tên (Random Name Picker) |
-| [`/number/`](https://spinwin.io.vn/number/) | Quay số ngẫu nhiên nhiều chữ số |
-| [`/range/`](https://spinwin.io.vn/range/) | Chọn 1 số trong khoảng bất kỳ |
-| [`/roller/`](https://spinwin.io.vn/roller/) | Con lăn ngẫu nhiên đa cột |
 | [`/duck/`](https://spinwin.io.vn/duck/) | Đường đua ngẫu nhiên — tối đa 3.000 người, 6 skin |
 
 Các URL `.html` cũ (`spin.html`, `duck.html`, …) redirect 200ms sang path clean tương ứng, canonical đã cập nhật để Google index đúng.
@@ -37,11 +34,8 @@ Các URL `.html` cũ (`spin.html`, `duck.html`, …) redirect 200ms sang path cl
 lucky-wheel/
 ├── index.html                landing hub (plaintext, SEO tối ưu)
 ├── spin/index.html           mode: name wheel
-├── number/index.html         mode: number picker
-├── range/index.html          mode: single-number range
-├── roller/index.html         mode: reel roller
 ├── duck/index.html           mode: random race track
-├── {spin,number,...}.html    stub redirect từ URL cũ sang path clean
+├── {spin,duck}.html          stub redirect từ URL cũ sang path clean
 ├── trick.html                utility page
 ├── CNAME                     tên miền tùy chỉnh (GitHub Pages)
 ├── robots.txt, sitemap.xml   SEO

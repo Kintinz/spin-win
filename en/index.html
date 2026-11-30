@@ -6,8 +6,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Spin &amp; Win — Free Lucky Wheel &amp; Random Picker Suite</title>
 
-<meta name="description" content="Free online random toolset: name wheel, number picker, range picker, slot roller and random race track. No signup required, 100% free.">
-<meta name="keywords" content="random name picker, wheel of names, random number generator, random range picker, reel picker, random race track, spin the wheel, free random tools">
+<meta name="description" content="Free online random toolset: name wheel and random race track. No signup required, 100% free.">
+<meta name="keywords" content="random name picker, wheel of names, random race track, spin the wheel, free random tools">
 <meta name="author" content="Spin &amp; Win">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <meta name="theme-color" content="#2273b5">
@@ -24,7 +24,7 @@
 <meta property="og:site_name" content="Spin &amp; Win">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Spin &amp; Win — Free Lucky Wheel &amp; Random Picker Suite">
-<meta property="og:description" content="Free online random toolset: name wheel, number picker, range picker, slot roller and random race track. No signup required.">
+<meta property="og:description" content="Free online random toolset: name wheel and random race track. No signup required.">
 <meta property="og:url" content="https://spinwin.io.vn/en/">
 <meta property="og:image" content="https://spinwin.io.vn/assets/img/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -35,19 +35,16 @@
 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Spin &amp; Win — Free Lucky Wheel &amp; Random Picker Suite">
-<meta name="twitter:description" content="Free online random toolset: name wheel, number picker, range picker, slot roller and random race track.">
+<meta name="twitter:description" content="Free online random toolset: name wheel and random race track.">
 <meta name="twitter:image" content="https://spinwin.io.vn/assets/img/og-image.png">
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebSite","name":"Spin & Win","url":"https://spinwin.io.vn/en/","inLanguage":["vi","en"],"description":"Free online random toolset: name wheel, number picker, range picker, slot roller and random race track."}
+{"@context":"https://schema.org","@type":"WebSite","name":"Spin & Win","url":"https://spinwin.io.vn/en/","inLanguage":["vi","en"],"description":"Free online random toolset: name wheel and random race track."}
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ItemList","itemListElement":[
 {"@type":"ListItem","position":1,"url":"https://spinwin.io.vn/spin/","name":"Name wheel"},
-{"@type":"ListItem","position":2,"url":"https://spinwin.io.vn/number/","name":"Number picker"},
-{"@type":"ListItem","position":3,"url":"https://spinwin.io.vn/range/","name":"Range picker"},
-{"@type":"ListItem","position":4,"url":"https://spinwin.io.vn/roller/","name":"Slot roller"},
-{"@type":"ListItem","position":5,"url":"https://spinwin.io.vn/duck/","name":"Race track"}
+{"@type":"ListItem","position":3,"url":"https://spinwin.io.vn/duck/","name":"Race track"}
 ]}
 </script>
 
@@ -441,44 +438,7 @@
   .wheel-spin-hub:hover { transform: translate(-50%, -50%) scale(1.08); }
   .wheel-spin-hub:active { transform: translate(-50%, -50%) scale(0.94); }
 
-  /* View 2: Number */
-  .number-stage { display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 20px 0; }
-  .number-range-badge { font-size: 11px; font-weight: 700; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; }
-  .number-display {
-    display: flex;
-    gap: 10px;
-    padding: 14px 28px;
-    border-radius: var(--radius-md);
-    background: var(--surface-solid);
-    border: 1px solid var(--line);
-    box-shadow: inset 0 2px 6px rgba(0,0,0,0.06);
-  }
-  .number-display .digit {
-    font-size: 38px;
-    font-weight: 900;
-    color: var(--blue);
-    font-family: ui-monospace, SFMono-Regular, monospace;
-    width: 32px;
-    text-align: center;
-  }
-
-  /* View 3: Slot */
-  .slot-stage { display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 15px 0; }
-  .slot-reels { display: flex; gap: 12px; }
-  .slot-reel {
-    width: 68px;
-    height: 78px;
-    display: grid;
-    place-items: center;
-    font-size: 34px;
-    background: var(--surface-solid);
-    border: 2px solid var(--line);
-    border-radius: 14px;
-    box-shadow: var(--shadow-sm);
-    transition: transform 0.1s var(--ease);
-  }
-
-  /* View 4: Duck Race */
+  /* View 2: Duck Race */
   .duck-stage { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 10px 0; }
   .duck-track { width: 100%; display: flex; flex-direction: column; gap: 8px; background: rgba(0,0,0,0.04); padding: 12px; border-radius: 14px; position: relative; }
   html[data-theme="dark"] .duck-track { background: rgba(255,255,255,0.04); }
@@ -552,9 +512,6 @@
   .tool-card:hover .tool-illustration-badge { transform: scale(1.1) rotate(-4deg); }
 
   .tool-badge-wheel { background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%); color: #ffffff; }
-  .tool-badge-number { background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%); color: #ffffff; }
-  .tool-badge-range { background: linear-gradient(135deg, #0d9488 0%, #0f766e 100%); color: #ffffff; }
-  .tool-badge-slot { background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); color: #ffffff; }
   .tool-badge-duck { background: linear-gradient(135deg, #e11d48 0%, #be123c 100%); color: #ffffff; }
 
   .feature-badge-tts { width: 44px; height: 44px; background: linear-gradient(135deg, #6366f1 0%, #4338ca 100%); color: #ffffff; box-shadow: 0 6px 16px -4px rgba(99, 102, 241, 0.35); }
@@ -811,9 +768,6 @@
     <div class="site-header-right">
       <nav class="nav" aria-label="Main menu">
         <a href="/en/spin/" data-i18n="nav.wheel">Name wheel</a>
-        <a href="/en/number/" data-i18n="nav.number">Number picker</a>
-        <a href="/en/range/" data-i18n="nav.range">Range picker</a>
-        <a href="/en/roller/" data-i18n="nav.roller">Slot roller</a>
         <a href="/en/duck/" data-i18n="nav.duck">Race track</a>
         <a class="nav-cta" href="/en/spin/"><span data-i18n="nav.cta">Try now</span> <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg></a>
       </nav>
@@ -842,7 +796,7 @@
           <span class="hero-gradient-text" data-i18n="hero.titleAccent">free for everyone</span>
         </h1>
         <p data-i18n="hero.description">
-          Name wheel, number picker, reel roller and race track — all in one sleek interface. No ads, no signup.
+          Name wheel and race track — all in one sleek interface. No ads, no signup.
         </p>
 
         <div class="hero-actions">
@@ -885,8 +839,6 @@
 
             <div class="playground-tabs" role="tablist">
               <button class="playground-tab active" data-tab="wheel" type="button">Wheel</button>
-              <button class="playground-tab" data-tab="number" type="button">Number</button>
-              <button class="playground-tab" data-tab="slot" type="button">Slot</button>
               <button class="playground-tab" data-tab="duck" type="button">Race</button>
             </div>
           </div>
@@ -904,38 +856,7 @@
               </div>
             </div>
 
-            <!-- Tab 2: Number -->
-            <div class="playground-view" id="demoViewNumber">
-              <div class="number-stage">
-                <div class="number-range-badge">RANGE: 001 — 999</div>
-                <div class="number-display">
-                  <span class="digit" id="d1">0</span>
-                  <span class="digit" id="d2">8</span>
-                  <span class="digit" id="d3">5</span>
-                </div>
-                <button class="button button-primary demo-action-btn" id="heroNumberBtn" type="button">Roll Number</button>
-              </div>
-              <div class="demo-result-bar" id="numberResultBar">
-                100% Fair Random Generator
-              </div>
-            </div>
-
-            <!-- Tab 3: Slot -->
-            <div class="playground-view" id="demoViewSlot">
-              <div class="slot-stage">
-                <div class="slot-reels">
-                  <div class="slot-reel" id="s1">💎</div>
-                  <div class="slot-reel" id="s2">🌟</div>
-                  <div class="slot-reel" id="s3">🔥</div>
-                </div>
-                <button class="button button-primary demo-action-btn" id="heroSlotBtn" type="button">Roll Reels</button>
-              </div>
-              <div class="demo-result-bar" id="slotResultBar">
-                Reel-style roller suspense
-              </div>
-            </div>
-
-            <!-- Tab 4: Duck -->
+            <!-- Tab 2: Duck -->
             <div class="playground-view" id="demoViewDuck">
               <div class="duck-stage">
                 <div class="duck-track">
@@ -1037,71 +958,6 @@
           <p data-i18n="card.spin.description">Enter names, spin the wheel and pick a winner. Perfect for classrooms, giveaways, events and streams.</p>
           <div class="tool-card-cta">
             <span data-i18n="card.spin.link">Open name wheel</span>
-            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
-          </div>
-        </a>
-
-        <!-- Tool 2: Number -->
-        <a class="tool-card" href="/en/number/">
-          <div class="tool-card-top">
-            <div class="tool-illustration-badge tool-badge-number">
-              <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="3" y="3" width="18" height="18" rx="4"/>
-                <circle cx="8.5" cy="8.5" r="1.5" fill="currentColor"/>
-                <circle cx="15.5" cy="8.5" r="1.5" fill="currentColor"/>
-                <circle cx="12" cy="12" r="1.5" fill="currentColor"/>
-                <circle cx="8.5" cy="15.5" r="1.5" fill="currentColor"/>
-                <circle cx="15.5" cy="15.5" r="1.5" fill="currentColor"/>
-              </svg>
-            </div>
-            <span class="tool-tag" style="background: rgba(139, 92, 246, 0.1); color: #6d3fd6;" data-i18n="card.number.label">QUICK PICK</span>
-          </div>
-          <h3 data-i18n="card.number.title">Random Number Picker</h3>
-          <p data-i18n="card.number.description">Internal raffles, lucky draw numbers — customizable digit lengths and non-repeating picks.</p>
-          <div class="tool-card-cta">
-            <span data-i18n="card.number.link">Open number picker</span>
-            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
-          </div>
-        </a>
-
-        <!-- Tool 3: Range -->
-        <a class="tool-card" href="/en/range/">
-          <div class="tool-card-top">
-            <div class="tool-illustration-badge tool-badge-range">
-              <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M4 12h16M4 6h16M4 18h16"/>
-                <circle cx="8" cy="6" r="2.5" fill="currentColor"/>
-                <circle cx="16" cy="12" r="2.5" fill="currentColor"/>
-                <circle cx="10" cy="18" r="2.5" fill="currentColor"/>
-              </svg>
-            </div>
-            <span class="tool-tag" style="background: rgba(13, 148, 136, 0.1); color: #0b6b62;" data-i18n="card.range.label">ANY RANGE</span>
-          </div>
-          <h3 data-i18n="card.range.title">Pick from a Range</h3>
-          <p data-i18n="card.range.description">Draw a random number from any Min to Max range (e.g., 1–100 or 1–1000).</p>
-          <div class="tool-card-cta">
-            <span data-i18n="card.range.link">Open range picker</span>
-            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
-          </div>
-        </a>
-
-        <!-- Tool 4: Roller -->
-        <a class="tool-card" href="/en/roller/">
-          <div class="tool-card-top">
-            <div class="tool-illustration-badge tool-badge-slot">
-              <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="2" y="4" width="20" height="16" rx="3"/>
-                <line x1="8" y1="4" x2="8" y2="20"/>
-                <line x1="16" y1="4" x2="16" y2="20"/>
-                <path d="M4.5 12h3.5M12.5 12h3.5M16.5 12h3.5"/>
-              </svg>
-            </div>
-            <span class="tool-tag" style="background: rgba(245, 188, 44, 0.15); color: #8a5a00;" data-i18n="card.roller.label">SUSPENSE</span>
-          </div>
-          <h3 data-i18n="card.roller.title">Reel Roller</h3>
-          <p data-i18n="card.roller.description">Roll parallel columns to build suspense for every result.</p>
-          <div class="tool-card-cta">
-            <span data-i18n="card.roller.link">Open reel roller</span>
             <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
           </div>
         </a>
@@ -1345,9 +1201,6 @@
     </div>
     <div style="display: flex; gap: 14px; flex-wrap: wrap;">
       <a href="/en/spin/" data-i18n="nav.wheel">Name wheel</a>
-      <a href="/en/number/" data-i18n="nav.number">Number picker</a>
-      <a href="/en/range/" data-i18n="nav.range">Range picker</a>
-      <a href="/en/roller/" data-i18n="nav.roller">Slot roller</a>
       <a href="/en/duck/" data-i18n="nav.duck">Race track</a>
       <a href="#usage-policy" data-i18n="footer.policy">Usage rules</a>
     </div>
@@ -1363,17 +1216,14 @@
     const HOME_I18N = {
       en: {
         'meta.title':'Spin & Win — Free Lucky Wheel & Random Picker Suite',
-        'meta.description':'Free online random toolset: name wheel, number picker, range picker, slot roller and random race track.',
-        'nav.wheel':'Name wheel', 'nav.number':'Number picker', 'nav.range':'Range picker', 'nav.roller':'Slot roller', 'nav.duck':'Race track', 'nav.cta':'Try now',
+        'meta.description':'Free online random toolset: name wheel and random race track.',
+        'nav.wheel':'Name wheel', 'nav.duck':'Race track', 'nav.cta':'Try now',
         'hero.eyebrow':'Free Online Random Suite', 'hero.title':'Random Tools', 'hero.titleAccent':'free for everyone',
-        'hero.description':'Name wheel, number picker, reel roller and race track — all in one sleek interface. No ads, no signup.',
+        'hero.description':'Name wheel and race track — all in one sleek interface. No ads, no signup.',
         'hero.primary':'Open name wheel', 'hero.secondary':'View all tools', 'hero.free':'100% Free forever', 'hero.private':'100% Private local data',
         'preview.live':'Interactive Live Demo',
         'tools.kicker':'TOOL SUITE', 'tools.title':'One situation,', 'tools.titleAccent':'one professional way to spin.', 'tools.description':'Choose the exact tool you need to create excitement and guarantee fair results.',
         'card.spin.label':'MOST POPULAR', 'card.spin.title':'Random Name Wheel', 'card.spin.description':'Enter names, spin the wheel and pick a winner. Perfect for classrooms, giveaways, events and streams.', 'card.spin.link':'Open name wheel',
-        'card.number.label':'QUICK PICK', 'card.number.title':'Random Number Picker', 'card.number.description':'Internal raffles, lucky draw numbers — customizable digit lengths and non-repeating picks.', 'card.number.link':'Open number picker',
-        'card.range.label':'ANY RANGE', 'card.range.title':'Pick from a Range', 'card.range.description':'Draw a random number from any Min to Max range (e.g., 1–100 or 1–1000).', 'card.range.link':'Open range picker',
-        'card.roller.label':'SUSPENSE', 'card.roller.title':'Reel Roller', 'card.roller.description':'Roll parallel columns to build suspense for every result.', 'card.roller.link':'Open reel roller',
         'card.duck.label':'FOR EVENTS', 'card.duck.title':'Random Duck Race', 'card.duck.description':'An exciting online race supporting up to 3,000 racers. Great for corporate events.', 'card.duck.link':'Open race track',
         'trust.ready':'Instant Use', 'trust.readyText':'No account needed', 'trust.private':'100% Private', 'trust.privateText':'Data stays on your device', 'trust.free':'Free Forever', 'trust.freeText':'Zero interrupting ads', 'trust.obs':'OBS Stream Ready', 'trust.obsText':'1-click transparent overlay',
         'benefits.kicker':'PRO FEATURES', 'benefits.title':'Built for real users.', 'benefits.titleAccent':'Fast, smooth & versatile.',
@@ -1394,17 +1244,14 @@
       },
       vi: {
         'meta.title':'Spin & Win — Vòng Quay May Mắn & Bốc Thăm Ngẫu Nhiên Miễn Phí',
-        'meta.description':'Bộ công cụ ngẫu nhiên miễn phí: vòng quay tên, quay số ngẫu nhiên, chọn số trong khoảng, con lăn ngẫu nhiên và đường đua ngẫu nhiên.',
-        'nav.wheel':'Vòng quay tên', 'nav.number':'Quay số', 'nav.range':'Chọn số', 'nav.roller':'Con lăn', 'nav.duck':'Đường đua', 'nav.cta':'Thử ngay',
+        'meta.description':'Bộ công cụ ngẫu nhiên miễn phí: vòng quay tên và đường đua ngẫu nhiên.',
+        'nav.wheel':'Vòng quay tên', 'nav.duck':'Đường đua', 'nav.cta':'Thử ngay',
         'hero.eyebrow':'Bộ công cụ ngẫu nhiên online', 'hero.title':'Bộ công cụ', 'hero.titleAccent':'ngẫu nhiên miễn phí',
-        'hero.description':'Vòng quay tên, quay số, con lăn ngẫu nhiên và đường đua ngẫu nhiên — tất cả trong một giao diện mượt mà, không quảng cáo, mở lên là quay.',
+        'hero.description':'Vòng quay tên và đường đua ngẫu nhiên — tất cả trong một giao diện mượt mà, không quảng cáo, mở lên là quay.',
         'hero.primary':'Mở vòng quay tên', 'hero.secondary':'Xem tất cả công cụ', 'hero.free':'Miễn phí 100%', 'hero.private':'Bảo mật trên máy bạn',
         'preview.live':'Trải nghiệm trực tiếp',
         'tools.kicker':'DANH SÁCH CÔNG CỤ', 'tools.title':'Mỗi tình huống,', 'tools.titleAccent':'một cách quay chuyên nghiệp.', 'tools.description':'Chọn đúng công cụ bạn đang cần để tạo bầu không khí hồi hộp, công bằng nhất.',
         'card.spin.label':'PHỔ BIẾN NHẤT', 'card.spin.title':'Vòng quay tên ngẫu nhiên', 'card.spin.description':'Nhập danh sách tên, bấm quay và để may mắn chọn người chiến thắng. Hoàn hảo cho lớp học, giveaway, sự kiện và livestream.', 'card.spin.link':'Mở vòng quay tên',
-        'card.number.label':'NHANH GỌN', 'card.number.title':'Quay số ngẫu nhiên', 'card.number.description':'Chọn số nội bộ, bốc thăm giải thưởng số may mắn — tùy chỉnh số lượng chữ số và loại bỏ số đã trúng.', 'card.number.link':'Mở quay số',
-        'card.range.label':'TÙY KHỎANG', 'card.range.title':'Chọn số trong khoảng', 'card.range.description':'Rút 1 số ngẫu nhiên trong khoảng bất kỳ từ Min tới Max (ví dụ từ 1–100 hoặc 1–1000).', 'card.range.link':'Mở chọn số trong khoảng',
-        'card.roller.label':'HỒI HỘP', 'card.roller.title':'Con lăn ngẫu nhiên', 'card.roller.description':'Cuộn các cột danh sách song song phong cách cuộn cột, tạo nhịp theo dõi đầy hào hứng.', 'card.roller.link':'Mở con lăn',
         'card.duck.label':'CHO SỰ KIỆN', 'card.duck.title':'Đường đua Vịt ngẫu nhiên', 'card.duck.description':'Giải đua online sôi động hỗ trợ tới 3.000 người tham gia cùng lúc. Phù hợp cho event công ty, trường học.', 'card.duck.link':'Mở đường đua vịt',
         'trust.ready':'Dùng ngay tức thì', 'trust.readyText':'Không cần tạo tài khoản', 'trust.private':'Bảo mật tuyệt đối', 'trust.privateText':'Dữ liệu nằm trên máy bạn', 'trust.free':'Miễn phí 100%', 'trust.freeText':'Không có quảng cáo chen ngang', 'trust.obs':'Hỗ trợ Streamer & OBS', 'trust.obsText':'Background trong suốt 1-click',
         'benefits.kicker':'TÍNH NĂNG CHUYÊN NGHIỆP', 'benefits.title':'Tối ưu cho người dùng thật.', 'benefits.titleAccent':'Dễ dùng, mượt mà & linh hoạt.',
@@ -1417,7 +1264,7 @@
         'faq.kicker':'CÂU HỎI THƯỜNG GẶP', 'faq.title':'Bạn thắc mắc?', 'faq.titleAccent':'Chúng tôi trả lời.',
         'faq.free.question':'Spin & Win có hoàn toàn miễn phí không?', 'faq.free.answer':'Có! Tất cả 5 bộ công cụ trên Spin & Win đều miễn phí 100%, không bắt đăng ký tài khoản và hoàn toàn không chèn quảng cáo gây phiền nhiễu.',
         'faq.obs.question':'Có dùng cho livestream OBS / Streamlabs được không?', 'faq.obs.answer':'Rất tốt! Tất cả trang công cụ đều trang bị nút bật chế độ Overlay nền trong suốt. Bạn chỉ cần copy link đưa vào Browser Source của OBS/Streamlabs là dùng được ngay.',
-        'faq.limit.question':'Có giới hạn số lượng người tham gia không?', 'faq.limit.answer':'Vòng quay tên và các mode quay số không giới hạn thực tế. Riêng công cụ Đường đua Vịt hỗ trợ quy mô cực lớn tới 3.000 người tham gia cùng lúc.',
+        'faq.limit.question':'Có giới hạn số lượng người tham gia không?', 'faq.limit.answer':'Vòng quay tên không giới hạn thực tế. Riêng công cụ Đường đua Vịt hỗ trợ quy mô cực lớn tới 3.000 người tham gia cùng lúc.',
         'faq.random.question':'Kết quả quay có công bằng ngẫu nhiên không?', 'faq.random.answer':'Có! Spin & Win sử dụng thuật toán ngẫu nhiên Math.random chuẩn của trình duyệt. Không hề có mã ẩn gian lận hay thiên vị người dùng.',
         'faq.data.question':'Dữ liệu vòng quay có bị lưu trên máy chủ không?', 'faq.data.answer':'Không. Toàn bộ danh sách tên và cài đặt của bạn chỉ lưu trực tiếp trong trình duyệt máy cá nhân (localStorage). Dữ liệu của bạn được bảo mật tuyệt đối.',
         'policy.kicker':'QUY ĐỊNH SỬ DỤNG', 'policy.title':'Quy định sử dụng Spin & Win', 'policy.lead':'Vui lòng đọc các nguyên tắc sử dụng dưới đây. Bạn vẫn có thể sử dụng web dù đồng ý hay không đồng ý với nội dung này.', 'policy.purposeTitle':'1. Mục đích sử dụng', 'policy.purposeText':'Spin & Win được cung cấp cho mục đích giải trí, random picker, bốc thăm, chia đội và các hoạt động hợp pháp.', 'policy.prohibitedTitle':'2. Hành vi không được phép', 'policy.prohibitedText':'Không sử dụng web cho hành vi vi phạm pháp luật; không gian lận, lừa đảo hoặc giả mạo kết quả.', 'policy.responsibilityTitle':'3. Trách nhiệm của người dùng', 'policy.responsibilityText':'Người dùng tự chịu trách nhiệm về mục đích sử dụng, nội dung nhập vào và quyền sử dụng tên, hình ảnh, âm thanh hoặc dữ liệu của bên thứ ba.', 'policy.resultTitle':'4. Kết quả và quyết định', 'policy.resultText':'Kết quả ngẫu nhiên chỉ hỗ trợ giải trí và vận hành sự kiện. Hãy tự kiểm tra và chịu trách nhiệm trước khi dùng kết quả cho quyết định quan trọng.', 'policy.ownerTitle':'5. Quyền của chủ web', 'policy.ownerText':'Chủ web có quyền thay đổi quy định, từ chối hỗ trợ, hạn chế hoặc ngừng quyền truy cập và gỡ nội dung có dấu hiệu vi phạm hoặc lạm dụng.', 'policy.disclaimerTitle':'6. Giới hạn trách nhiệm', 'policy.disclaimerText':'Trong phạm vi pháp luật cho phép, chủ web không chịu trách nhiệm về việc sử dụng sai mục đích, tranh chấp giữa các bên, nội dung do người dùng nhập hoặc gián đoạn do thiết bị, trình duyệt, mạng và dịch vụ bên ngoài.', 'policy.dataTitle':'7. Dữ liệu trên trình duyệt', 'policy.dataText':'Cấu hình và dữ liệu vận hành có thể được lưu cục bộ trong trình duyệt. Người dùng tự chịu trách nhiệm khi dùng thiết bị chung, xóa dữ liệu trình duyệt hoặc mất dữ liệu cục bộ.', 'policy.updateTitle':'8. Cập nhật quy định', 'policy.updateText':'Quy định có thể được cập nhật khi cần. Nội dung mới sẽ được hiển thị tại khu vực này để người dùng tiện theo dõi.', 'policy.footer':'Quy định này là thông báo sử dụng trên giao diện và không thay thế việc rà soát pháp lý chuyên nghiệp.',
@@ -1625,43 +1472,6 @@
         }
       };
       requestAnimationFrame(animateSpin);
-    });
-
-    // Demo Number Spin
-    document.getElementById('heroNumberBtn').addEventListener('click', () => {
-      let ticks = 0;
-      const interval = setInterval(() => {
-        document.getElementById('d1').textContent = Math.floor(Math.random() * 10);
-        document.getElementById('d2').textContent = Math.floor(Math.random() * 10);
-        document.getElementById('d3').textContent = Math.floor(Math.random() * 10);
-        ticks++;
-        if (ticks > 14) {
-          clearInterval(interval);
-          const winnerNum = `${document.getElementById('d1').textContent}${document.getElementById('d2').textContent}${document.getElementById('d3').textContent}`;
-          document.getElementById('numberResultBar').innerHTML = `🎉 Winning Number: <strong>#${winnerNum}</strong>!`;
-          burstConfetti();
-        }
-      }, 70);
-    });
-
-    // Demo Slot Spin
-    const slotSymbols = ['💎', '🌟', '🔥', '🍀', '🎁', '⚡'];
-    document.getElementById('heroSlotBtn').addEventListener('click', () => {
-      let ticks = 0;
-      const interval = setInterval(() => {
-        document.getElementById('s1').textContent = slotSymbols[Math.floor(Math.random() * slotSymbols.length)];
-        document.getElementById('s2').textContent = slotSymbols[Math.floor(Math.random() * slotSymbols.length)];
-        document.getElementById('s3').textContent = slotSymbols[Math.floor(Math.random() * slotSymbols.length)];
-        ticks++;
-        if (ticks > 12) {
-          clearInterval(interval);
-          document.getElementById('s1').textContent = '💎';
-          document.getElementById('s2').textContent = '💎';
-          document.getElementById('s3').textContent = '💎';
-          document.getElementById('slotResultBar').innerHTML = `🎉 Match: <strong>💎 💎 💎</strong>!`;
-          burstConfetti();
-        }
-      }, 80);
     });
 
     // Demo Duck Race
