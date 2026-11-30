@@ -25,16 +25,16 @@ jobs:
         run: |
           mkdir -p _site/assets/img _site/assets/css _site/assets/js _site/assets/mp3
           # Landing hub + trick page + legacy .html redirects (spin.html, etc → /spin/)
-          cp -v index.html trick.html spin.html number.html range.html roller.html duck.html _site/ 2>/dev/null || true
-          # Per-mode pages served at clean URLs: /spin/, /number/, /range/, /roller/, /duck/
-          for m in spin number range roller duck; do
+          cp -v index.html trick.html spin.html duck.html _site/ 2>/dev/null || true
+          # Per-mode pages served at clean URLs: /spin/, /duck/
+          for m in spin duck; do
             mkdir -p "_site/$m"
             cp -v "$m/index.html" "_site/$m/index.html"
           done
           # English mirror: /en/ hub + /en/<mode>/ for every mode page.
           mkdir -p _site/en
           cp -v en/index.html _site/en/index.html
-          for m in spin number range roller duck; do
+          for m in spin duck; do
             mkdir -p "_site/en/$m"
             cp -v "en/$m/index.html" "_site/en/$m/index.html"
           done
