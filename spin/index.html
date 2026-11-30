@@ -181,7 +181,7 @@
       <button class="tbtn" onclick="app.addWheel()"><span class="ic ui-icon-slot" data-icon="plus" aria-hidden="true"></span>Vòng quay</button>
       <button class="tbtn" onclick="app.addNumWheel()"><span class="ic ui-icon-slot" data-icon="hash" aria-hidden="true"></span>Quay số</button>
       <button class="tbtn" onclick="app.addRangeWheel()"><span class="ic ui-icon-slot" data-icon="target" aria-hidden="true"></span>Quay dải</button>
-      <button class="tbtn" onclick="app.addRollerWheel()"><span class="ic ui-icon-slot" data-icon="slot-machine" aria-hidden="true"></span>Con lăn</button>
+      <button class="tbtn" onclick="app.addRollerWheel()"><span class="ic ui-icon-slot" data-icon="reel" aria-hidden="true"></span>Con lăn</button>
       <button class="tbtn" onclick="app.openTemplates()"><span class="ic ui-icon-slot" data-icon="library" aria-hidden="true"></span>Mẫu</button>
       <button class="tbtn" onclick="app.openTeamSplit()"><span class="ic ui-icon-slot" data-icon="users-round" aria-hidden="true"></span>Chia đội</button>
       <a class="tbtn" href="/duck/" title="Đua vịt ngẫu nhiên"><span class="ic ui-icon-slot" data-icon="bird" aria-hidden="true"></span>Đua vịt</a>
@@ -234,7 +234,7 @@
       </div>
       <div class="seo-summary-extended">
         <h2>Vòng quay tên là gì?</h2>
-        <p>Vòng quay tên là công cụ chọn ngẫu nhiên một mục từ danh sách được hiển thị dưới dạng vòng quay tròn. Bạn nhập danh sách tên hoặc lựa chọn, bấm quay, và mũi tên sẽ dừng lại ở một mục bất kỳ với xác suất bằng nhau giữa các mục. Khác với con lăn slot machine hay công cụ chọn số trong khoảng, vòng quay tên phù hợp nhất khi mục cần chọn là tên người, tên đội hoặc lựa chọn có nhãn text ngắn.</p>
+        <p>Vòng quay tên là công cụ chọn ngẫu nhiên một mục từ danh sách được hiển thị dưới dạng vòng quay tròn. Bạn nhập danh sách tên hoặc lựa chọn, bấm quay, và mũi tên sẽ dừng lại ở một mục bất kỳ với xác suất bằng nhau giữa các mục. Khác với con lăn ngẫu nhiên hay công cụ chọn số trong khoảng, vòng quay tên phù hợp nhất khi mục cần chọn là tên người, tên đội hoặc lựa chọn có nhãn text ngắn.</p>
         <h2>Ai nên dùng vòng quay tên?</h2>
         <p>Giáo viên dùng vòng quay để bốc học sinh trả bài, phát biểu hoặc chia nhóm mà không thiên vị. Streamer và MC dùng để chọn người thắng minigame, giveaway trên livestream với overlay nền trong suốt trong OBS hoặc Streamlabs. Nhân sự, team lead và người tổ chức sự kiện dùng để chia team building, bốc thăm quà tất niên hoặc chọn người phát biểu trong họp. Trong lớp học online, giáo viên có thể chia sẻ mã QR để cả lớp cùng xem kết quả trên điện thoại.</p>
         <h2>Câu hỏi thường gặp về vòng quay tên</h2>
@@ -247,7 +247,7 @@
         <h3>Có tự động loại bỏ người đã trúng để không lặp lại không?</h3>
         <p>Có. Bạn có thể chọn xoá mục đã trúng khỏi danh sách sau mỗi lần quay hoặc giữ lại toàn bộ để quay tiếp.</p>
       </div>
-      <p class="seo-summary-note" data-i18n="seo.note">Spin &amp; Win là công cụ hỗ trợ giải trí và tổ chức hoạt động hợp pháp, không dành cho cá cược hoặc cờ bạc.</p>
+      <p class="seo-summary-note" data-i18n="seo.note">Spin &amp; Win là công cụ hỗ trợ giải trí và tổ chức hoạt động hợp pháp.</p>
     </section>
   </section>
 
@@ -305,7 +305,7 @@
     </div>
     <div class="policy-section">
       <h4 data-i18n="policy.prohibitedTitle">2. Hành vi không được phép</h4>
-      <p data-i18n="policy.prohibitedText">Không sử dụng web cho hành vi vi phạm pháp luật, cá cược, đặt cược ăn tiền, đổi thưởng, xổ số hoặc cờ bạc trá hình; không gian lận, lừa đảo hoặc giả mạo kết quả.</p>
+      <p data-i18n="policy.prohibitedText">Không sử dụng web cho hành vi vi phạm pháp luật; không gian lận, lừa đảo hoặc giả mạo kết quả.</p>
     </div>
     <div class="policy-section">
       <h4 data-i18n="policy.responsibilityTitle">3. Trách nhiệm của người dùng</h4>
@@ -390,7 +390,7 @@
         <div style="display:flex;gap:6px;flex-wrap:wrap">
           <button class="sbtn" onclick="app.setWinSound('fanfare')"><span class="ui-icon-slot" data-icon="megaphone" aria-hidden="true"></span>Fanfare</button>
           <button class="sbtn" onclick="app.setWinSound('applause')"><span class="ui-icon-slot" data-icon="clap" aria-hidden="true"></span>Vỗ tay</button>
-          <button class="sbtn" onclick="app.setWinSound('casino')"><span class="ui-icon-slot" data-icon="slot-machine" aria-hidden="true"></span>Casino</button>
+          <button class="sbtn" onclick="app.setWinSound('arcade')"><span class="ui-icon-slot" data-icon="reel" aria-hidden="true"></span>Arcade</button>
           <button class="sbtn" onclick="app.setWinSound('ding')"><span class="ui-icon-slot" data-icon="bell" aria-hidden="true"></span>Ding</button>
           <button class="sbtn" onclick="app.setWinSound('coin')"><span class="ui-icon-slot" data-icon="coins" aria-hidden="true"></span>Coin</button>
           <button class="sbtn" onclick="app.setWinSound('laser')"><span class="ui-icon-slot" data-icon="sparkles" aria-hidden="true"></span>Laser</button>

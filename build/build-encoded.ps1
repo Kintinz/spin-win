@@ -62,7 +62,7 @@ $seoBlock = @'
 <h2>Tính năng chính</h2>
 <ul>
 <li><strong>Vòng quay tên ngẫu nhiên</strong> — nhập danh sách tên, quay để chọn ngẫu nhiên người thắng.</li>
-<li><strong>Quay số ngẫu nhiên</strong> — chọn số trong khoảng bất kỳ, dùng cho xổ số nội bộ, bốc thăm giải thưởng.</li>
+<li><strong>Quay số ngẫu nhiên</strong> — chọn số trong khoảng bất kỳ, dùng cho chọn số nội bộ, bốc thăm giải thưởng.</li>
 <li><strong>Chia đội tự động</strong> — nhập danh sách và số đội, hệ thống chia đều ngẫu nhiên.</li>
 <li><strong>Nhiều vòng quay đồng thời</strong> — chạy 2–4 vòng cạnh nhau trên cùng màn hình.</li>
 <li><strong>Text-to-speech đọc tên</strong> — đọc to kết quả bằng tiếng Việt / tiếng Anh.</li>
@@ -82,7 +82,7 @@ $seoBlock = @'
 <p>Có. Nhập danh sách và chọn số đội, hệ thống chia đều ngẫu nhiên.</p>
 <h2>Dùng cho mục đích nào?</h2>
 <p>Vòng quay may mắn dùng cho tiệc công ty, team building, quiz học sinh, livestream giveaway, chọn người thắng cuộc, bốc thăm giải thưởng, phân công công việc, chia nhóm học tập, chọn nhà hàng ăn trưa và mọi quyết định ngẫu nhiên cần công bằng minh bạch.</p>
-<p><em>Lưu ý: Spin &amp; Win là công cụ giải trí, không dành cho cá cược.</em></p>
+<p><em>Lưu ý: Spin &amp; Win là công cụ giải trí.</em></p>
 </div>
 <script>(function(){var el=document.getElementById('seo-content');if(el)el.style.display='none';})();</script>
 '@

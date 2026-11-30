@@ -4,7 +4,7 @@
 >
 > **Live:** [spinwin.io.vn](https://spinwin.io.vn/)
 
-Vòng quay may mắn, bốc thăm, chọn số, con lăn slot machine và một đường đua ngẫu nhiên (6 loại nhân vật) — tất cả trong một trang, hai ngôn ngữ VI/EN, sẵn overlay cho OBS livestream.
+Vòng quay may mắn, bốc thăm, chọn số, con lăn ngẫu nhiên và một đường đua ngẫu nhiên (6 loại nhân vật) — tất cả trong một trang, hai ngôn ngữ VI/EN, sẵn overlay cho OBS livestream.
 
 ---
 
@@ -16,7 +16,7 @@ Vòng quay may mắn, bốc thăm, chọn số, con lăn slot machine và một 
 | [`/spin/`](https://spinwin.io.vn/spin/) | Vòng quay tên (Random Name Picker) |
 | [`/number/`](https://spinwin.io.vn/number/) | Quay số ngẫu nhiên nhiều chữ số |
 | [`/range/`](https://spinwin.io.vn/range/) | Chọn 1 số trong khoảng bất kỳ |
-| [`/roller/`](https://spinwin.io.vn/roller/) | Con lăn slot machine đa cột |
+| [`/roller/`](https://spinwin.io.vn/roller/) | Con lăn ngẫu nhiên đa cột |
 | [`/duck/`](https://spinwin.io.vn/duck/) | Đường đua ngẫu nhiên — tối đa 3.000 người, 6 skin |
 
 Các URL `.html` cũ (`spin.html`, `duck.html`, …) redirect 200ms sang path clean tương ứng, canonical đã cập nhật để Google index đúng.
@@ -39,7 +39,7 @@ lucky-wheel/
 ├── spin/index.html           mode: name wheel
 ├── number/index.html         mode: number picker
 ├── range/index.html          mode: single-number range
-├── roller/index.html         mode: slot machine roller
+├── roller/index.html         mode: reel roller
 ├── duck/index.html           mode: random race track
 ├── {spin,number,...}.html    stub redirect từ URL cũ sang path clean
 ├── trick.html                utility page
@@ -109,4 +109,4 @@ Mỗi mode page có `<title>`, `<meta description>`, canonical, hreflang, Open G
 
 © 2026 Spin &amp; Win. Mã nguồn hiển thị công khai để phục vụ mục đích SEO và tham khảo. Không được sao chép, tái phân phối hoặc bán lại toàn bộ hoặc một phần cho mục đích thương mại mà không có sự đồng ý bằng văn bản.
 
-Công cụ này chỉ dành cho mục đích **giải trí**, **không sử dụng cho cá cược** dưới bất kỳ hình thức nào.
+Công cụ này chỉ dành cho mục đích **giải trí**, dưới bất kỳ hình thức nào cũng không dùng cho mục đích vi phạm pháp luật.

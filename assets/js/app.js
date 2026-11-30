@@ -51,7 +51,7 @@ const ICON_PATHS = Object.freeze({
   'music-2':'<circle cx="8" cy="18" r="3"/><path d="M11 18V5l10-2v13"/><circle cx="18" cy="16" r="3"/>',
   megaphone:'<path d="m3 11 18-5v12L3 14Z"/><path d="M11.6 15.5 13 21H8l-1.6-6.5"/><path d="M5 11v3"/>',
   clap:'<path d="m12 13 3.2-3.2a2.1 2.1 0 0 1 3 3L14 17a6 6 0 0 1-8.5 0l-2-2a2.1 2.1 0 0 1 3-3l1 1"/><path d="m8 7 2 2"/><path d="m12 5 2 2"/><path d="m16 5 1 1"/>',
-  'slot-machine':'<rect width="18" height="16" x="3" y="5" rx="2"/><path d="M7 9h2v4H7zM11 9h2v4h-2zM15 9h2v4h-2z"/><path d="M12 2v3M8 2h8"/>',
+  'reel':'<rect width="18" height="16" x="3" y="5" rx="2"/><path d="M7 9h2v4H7zM11 9h2v4h-2zM15 9h2v4h-2z"/><path d="M12 2v3M8 2h8"/>',
   coins:'<circle cx="8" cy="8" r="5"/><path d="M8 5v6M5.5 8h5"/><path d="M13 12a5 5 0 0 0 5-5"/><path d="M13 12a5 5 0 0 0 5 5"/><path d="M18 7v10"/>',
   sparkles:'<path d="m12 3-1.5 4.5L6 9l4.5 1.5L12 15l1.5-4.5L18 9l-4.5-1.5Z"/><path d="m19 15-.8 2.2L16 18l2.2.8L19 21l.8-2.2L22 18l-2.2-.8Z"/><path d="m5 3-.6 1.4L3 5l1.4.6L5 7l.6-1.4L7 5l-1.4-.6Z"/>',
   timer:'<line x1="10" x2="14" y1="2" y2="2"/><line x1="12" x2="12" y1="14" y2="8"/><circle cx="12" cy="14" r="8"/>',
@@ -158,9 +158,9 @@ const TEMPLATES = [
   {icon:'users-round', name:'Chia 4 đội', cat:'Chia đội', entries:['Đội Đỏ','Đội Xanh','Đội Vàng','Đội Tím']},
   {icon:'palette', name:'Màu sắc', cat:'Khác', entries:['Đỏ','Cam','Vàng','Xanh lá','Xanh dương','Chàm','Tím','Hồng']},
   {icon:'globe-2', name:'Châu lục', cat:'Địa lý', entries:['Châu Á','Châu Âu','Châu Phi','Bắc Mỹ','Nam Mỹ','Châu Đại Dương','Nam Cực']},
-  {icon:'banknote', name:'Xổ số 3 số', cat:'Số', type:'numbers', digitCount:3, count:1},
-  {icon:'slot-machine', name:'Xổ số 6 số', cat:'Số', type:'numbers', digitCount:6, count:1},
-  {icon:'dice-5', name:'Lô 5 giải × 2 số', cat:'Số', type:'numbers', digitCount:2, count:5},
+  {icon:'banknote', name:'Bốc số 3 chữ số', cat:'Số', type:'numbers', digitCount:3, count:1},
+  {icon:'reel', name:'Bốc số 6 chữ số', cat:'Số', type:'numbers', digitCount:6, count:1},
+  {icon:'dice-5', name:'5 giải × 2 chữ số', cat:'Số', type:'numbers', digitCount:2, count:5},
 ];
 const TEMPLATE_LABELS = [
   {name:{vi:'Có / Không',en:'Yes / No'},cat:{vi:'Quyết định',en:'Decision'}}, {name:{vi:'Có / Không / Có thể',en:'Yes / No / Maybe'},cat:{vi:'Quyết định',en:'Decision'}},
@@ -169,7 +169,7 @@ const TEMPLATE_LABELS = [
   {name:{vi:'Ăn gì hôm nay',en:'What to eat'},cat:{vi:'Ẩm thực',en:'Food'}}, {name:{vi:'Uống gì',en:'What to drink'},cat:{vi:'Ẩm thực',en:'Food'}}, {name:{vi:'Thể loại phim',en:'Movie genres'},cat:{vi:'Giải trí',en:'Entertainment'}},
   {name:{vi:'Bài tập thể dục',en:'Workout'},cat:{vi:'Sức khỏe',en:'Health'}}, {name:{vi:'Cảm xúc',en:'Feelings'},cat:{vi:'Khác',en:'Other'}}, {name:{vi:'Giải thưởng',en:'Prizes'},cat:{vi:'Sự kiện',en:'Events'}},
   {name:{vi:'Chia 2 đội',en:'Split into 2 teams'},cat:{vi:'Chia đội',en:'Team split'}}, {name:{vi:'Chia 4 đội',en:'Split into 4 teams'},cat:{vi:'Chia đội',en:'Team split'}}, {name:{vi:'Màu sắc',en:'Colors'},cat:{vi:'Khác',en:'Other'}},
-  {name:{vi:'Châu lục',en:'Continents'},cat:{vi:'Địa lý',en:'Geography'}}, {name:{vi:'Xổ số 3 số',en:'3-digit lottery'},cat:{vi:'Số',en:'Numbers'}}, {name:{vi:'Xổ số 6 số',en:'6-digit lottery'},cat:{vi:'Số',en:'Numbers'}}, {name:{vi:'Lô 5 giải × 2 số',en:'5 prizes × 2 digits'},cat:{vi:'Số',en:'Numbers'}}
+  {name:{vi:'Châu lục',en:'Continents'},cat:{vi:'Địa lý',en:'Geography'}}, {name:{vi:'Bốc số 3 chữ số',en:'3-digit draw'},cat:{vi:'Số',en:'Numbers'}}, {name:{vi:'Bốc số 6 chữ số',en:'6-digit draw'},cat:{vi:'Số',en:'Numbers'}}, {name:{vi:'5 giải × 2 chữ số',en:'5 prizes × 2 digits'},cat:{vi:'Số',en:'Numbers'}}
 ];
 const TEMPLATE_ENTRIES = [
   {vi:['Có','Không'],en:['Yes','No']}, {vi:['Có','Không','Có thể'],en:['Yes','No','Maybe']}, null, null, null, null,
@@ -229,8 +229,8 @@ const I18N = {
     'tabs.entries':'Mục', 'tabs.results':'Kết quả', 'toolbar.shuffle':'Xáo trộn', 'toolbar.sort':'Sắp xếp', 'toolbar.open':'Mở', 'toolbar.save':'Lưu', 'toolbar.clear':'Xoá',
     'num.configure':'Cấu hình chi tiết', 'entries.placeholder':'Nhập tên vào đây, mỗi dòng một tên...\n\nThêm ảnh:  Tên | https://link-anh.png',
     'results.undo':'Undo', 'results.stats':'Thống kê', 'results.clear':'Xoá', 'results.export':'Export', 'results.count':'{count} kết quả', 'warning.share':'PHÁT HIỆN CHIA SẺ MÀN HÌNH — Panel điều khiển đã bị tắt',
-    'seo.title':'Vòng quay may mắn và bốc thăm ngẫu nhiên miễn phí', 'seo.lead':'Spin & Win là công cụ trực tuyến giúp bạn tạo vòng quay từ danh sách tên hoặc lựa chọn, quay số ngẫu nhiên, chia đội và đọc tên bằng TTS. Không cần đăng ký, phù hợp cho giải trí, lớp học, team building và các sự kiện hợp pháp.', 'seo.whatTitle':'Bạn có thể làm gì với Spin & Win?', 'seo.whatText':'Tạo nhiều vòng quay, nhập dữ liệu nhanh, xáo trộn danh sách, lưu kịch bản, chia sẻ bằng QR và mở overlay riêng cho trình chiếu hoặc OBS.', 'seo.featuresTitle':'Tính năng chính', 'seo.featureWheel':'Vòng quay tên và hình ảnh ngẫu nhiên', 'seo.featureNumber':'Quay số theo cấu hình hoặc danh sách có sẵn', 'seo.featureTeams':'Chia đội tự động và cân bằng', 'seo.featureExtras':'Âm thanh, TTS, giao diện sáng/tối và chia sẻ QR', 'seo.note':'Spin & Win chỉ là công cụ hỗ trợ giải trí và tổ chức hoạt động hợp pháp. Không sử dụng cho cá cược, cờ bạc, đổi thưởng, gian lận hoặc mục đích vi phạm pháp luật.',
-    'policy.open':'Đọc quy định sử dụng', 'policy.title':'Quy định sử dụng Spin & Win', 'policy.lead':'Vui lòng đọc các nguyên tắc sử dụng dưới đây. Bạn vẫn có thể sử dụng web dù đồng ý hay không đồng ý với nội dung này.', 'policy.purposeTitle':'1. Mục đích sử dụng', 'policy.purposeText':'Spin & Win được cung cấp cho mục đích giải trí, random picker, bốc thăm, chia đội và các hoạt động hợp pháp.', 'policy.prohibitedTitle':'2. Hành vi không được phép', 'policy.prohibitedText':'Không sử dụng web cho hành vi vi phạm pháp luật, cá cược, đặt cược ăn tiền, đổi thưởng, xổ số hoặc cờ bạc trá hình; không gian lận, lừa đảo hoặc giả mạo kết quả.', 'policy.responsibilityTitle':'3. Trách nhiệm của người dùng', 'policy.responsibilityText':'Người dùng tự chịu trách nhiệm về mục đích sử dụng, nội dung nhập vào và quyền sử dụng tên, hình ảnh, âm thanh hoặc dữ liệu của bên thứ ba.', 'policy.resultTitle':'4. Kết quả và quyết định', 'policy.resultText':'Kết quả ngẫu nhiên chỉ hỗ trợ giải trí và vận hành sự kiện. Hãy tự kiểm tra và chịu trách nhiệm trước khi dùng kết quả cho quyết định quan trọng.', 'policy.ownerTitle':'5. Quyền của chủ web', 'policy.ownerText':'Chủ web có quyền thay đổi quy định, từ chối hỗ trợ, hạn chế hoặc ngừng quyền truy cập và gỡ nội dung có dấu hiệu vi phạm hoặc lạm dụng.', 'policy.disclaimerTitle':'6. Giới hạn trách nhiệm', 'policy.disclaimerText':'Trong phạm vi pháp luật cho phép, chủ web không chịu trách nhiệm về việc sử dụng sai mục đích, tranh chấp giữa các bên, nội dung do người dùng nhập hoặc gián đoạn do thiết bị, trình duyệt, mạng và dịch vụ bên ngoài.', 'policy.dataTitle':'7. Dữ liệu trên trình duyệt', 'policy.dataText':'Cấu hình và dữ liệu vận hành có thể được lưu cục bộ trong trình duyệt. Người dùng tự chịu trách nhiệm khi dùng thiết bị chung, xóa dữ liệu trình duyệt hoặc mất dữ liệu cục bộ.', 'policy.updateTitle':'8. Cập nhật quy định', 'policy.updateText':'Quy định có thể được cập nhật khi cần. Nội dung mới sẽ được hiển thị tại popup này để người dùng tiện theo dõi.', 'policy.footer':'Quy định này là thông báo sử dụng trên giao diện và không thay thế việc rà soát pháp lý chuyên nghiệp.', 'policy.close':'Đã hiểu, đóng',
+    'seo.title':'Vòng quay may mắn và bốc thăm ngẫu nhiên miễn phí', 'seo.lead':'Spin & Win là công cụ trực tuyến giúp bạn tạo vòng quay từ danh sách tên hoặc lựa chọn, quay số ngẫu nhiên, chia đội và đọc tên bằng TTS. Không cần đăng ký, phù hợp cho giải trí, lớp học, team building và các sự kiện hợp pháp.', 'seo.whatTitle':'Bạn có thể làm gì với Spin & Win?', 'seo.whatText':'Tạo nhiều vòng quay, nhập dữ liệu nhanh, xáo trộn danh sách, lưu kịch bản, chia sẻ bằng QR và mở overlay riêng cho trình chiếu hoặc OBS.', 'seo.featuresTitle':'Tính năng chính', 'seo.featureWheel':'Vòng quay tên và hình ảnh ngẫu nhiên', 'seo.featureNumber':'Quay số theo cấu hình hoặc danh sách có sẵn', 'seo.featureTeams':'Chia đội tự động và cân bằng', 'seo.featureExtras':'Âm thanh, TTS, giao diện sáng/tối và chia sẻ QR', 'seo.note':'Spin & Win chỉ là công cụ hỗ trợ giải trí và tổ chức hoạt động hợp pháp. Không sử dụng cho gian lận hoặc mục đích vi phạm pháp luật.',
+    'policy.open':'Đọc quy định sử dụng', 'policy.title':'Quy định sử dụng Spin & Win', 'policy.lead':'Vui lòng đọc các nguyên tắc sử dụng dưới đây. Bạn vẫn có thể sử dụng web dù đồng ý hay không đồng ý với nội dung này.', 'policy.purposeTitle':'1. Mục đích sử dụng', 'policy.purposeText':'Spin & Win được cung cấp cho mục đích giải trí, random picker, bốc thăm, chia đội và các hoạt động hợp pháp.', 'policy.prohibitedTitle':'2. Hành vi không được phép', 'policy.prohibitedText':'Không sử dụng web cho hành vi vi phạm pháp luật; không gian lận, lừa đảo hoặc giả mạo kết quả.', 'policy.responsibilityTitle':'3. Trách nhiệm của người dùng', 'policy.responsibilityText':'Người dùng tự chịu trách nhiệm về mục đích sử dụng, nội dung nhập vào và quyền sử dụng tên, hình ảnh, âm thanh hoặc dữ liệu của bên thứ ba.', 'policy.resultTitle':'4. Kết quả và quyết định', 'policy.resultText':'Kết quả ngẫu nhiên chỉ hỗ trợ giải trí và vận hành sự kiện. Hãy tự kiểm tra và chịu trách nhiệm trước khi dùng kết quả cho quyết định quan trọng.', 'policy.ownerTitle':'5. Quyền của chủ web', 'policy.ownerText':'Chủ web có quyền thay đổi quy định, từ chối hỗ trợ, hạn chế hoặc ngừng quyền truy cập và gỡ nội dung có dấu hiệu vi phạm hoặc lạm dụng.', 'policy.disclaimerTitle':'6. Giới hạn trách nhiệm', 'policy.disclaimerText':'Trong phạm vi pháp luật cho phép, chủ web không chịu trách nhiệm về việc sử dụng sai mục đích, tranh chấp giữa các bên, nội dung do người dùng nhập hoặc gián đoạn do thiết bị, trình duyệt, mạng và dịch vụ bên ngoài.', 'policy.dataTitle':'7. Dữ liệu trên trình duyệt', 'policy.dataText':'Cấu hình và dữ liệu vận hành có thể được lưu cục bộ trong trình duyệt. Người dùng tự chịu trách nhiệm khi dùng thiết bị chung, xóa dữ liệu trình duyệt hoặc mất dữ liệu cục bộ.', 'policy.updateTitle':'8. Cập nhật quy định', 'policy.updateText':'Quy định có thể được cập nhật khi cần. Nội dung mới sẽ được hiển thị tại popup này để người dùng tiện theo dõi.', 'policy.footer':'Quy định này là thông báo sử dụng trên giao diện và không thay thế việc rà soát pháp lý chuyên nghiệp.', 'policy.close':'Đã hiểu, đóng',
     'nav.home':'Trang chủ', 'nav.deviceInfo':'Thông tin máy', 'common.saved':'Đã lưu', 'nav.duckLink':'Đua vịt', 'nav.duckTitle':'Đua vịt ngẫu nhiên', 'common.ok':'OK', 'common.cancel':'Huỷ', 'common.close':'Đóng', 'common.copy':'Copy', 'common.delete':'Xoá', 'common.apply':'Áp dụng', 'common.test':'Test', 'common.random':'Random',
     'result.title':'Kết quả', 'result.remove':'Xoá tên này', 'result.winnersCount':'{count} người thắng cuộc', 'suspense.default':'Người thắng là...',
     'customize.title':'Tùy chỉnh', 'customize.spinTab':'Trong khi quay', 'customize.afterTab':'Sau khi quay', 'customize.lookTab':'Giao diện',
@@ -240,7 +240,7 @@ const I18N = {
     'settings.message':'Tin nhắn', 'settings.suspense':'Suspense: pause với "Winner is..." trước khi hiện tên', 'settings.suspenseSeconds':'Suspense (giây)', 'settings.suspenseText':'Text suspense',
     'settings.removeWinner':'Tự xoá người thắng khỏi vòng', 'settings.autoClose':'Tự đóng popup sau 5s', 'settings.tts':'Đọc tên người thắng (Text-to-Speech)', 'settings.voice':'Giọng đọc', 'settings.readSpeed':'Tốc độ đọc',
     'settings.autoSpin':'Tự động quay lại sau khi trúng', 'settings.autoSpinDelay':'Khoảng cách (giây)', 'settings.tick':'Tick tắc', 'settings.woosh':'Woosh', 'settings.race':'Race', 'settings.roulette':'Roulette',
-    'settings.drumRoll':'Drum roll', 'settings.bell':'Bell', 'settings.custom':'Custom', 'settings.fanfare':'Fanfare', 'settings.applause':'Vỗ tay', 'settings.casino':'Casino', 'settings.ding':'Ding', 'settings.coin':'Coin', 'settings.laser':'Laser',
+    'settings.drumRoll':'Drum roll', 'settings.bell':'Bell', 'settings.custom':'Custom', 'settings.fanfare':'Fanfare', 'settings.applause':'Vỗ tay', 'settings.arcade':'Arcade', 'settings.ding':'Ding', 'settings.coin':'Coin', 'settings.laser':'Laser',
     'look.palette':'Bảng màu vòng', 'look.google':'Google', 'look.rainbow':'Cầu vồng', 'look.pastel':'Pastel', 'look.neon':'Neon', 'look.mono':'Mono', 'look.brand':'Brand',
     'look.showLabel':'Hiển thị tên trên vòng quay', 'look.showBorder':'Đường viền giữa các phần', 'numbers.using':'Đang dùng loại', 'numbers.type':'Quay số', 'numbers.hint':'— bấm cấu hình trên card vòng để tuỳ chỉnh bảng màu, background, style riêng cho mỗi vòng số.',
     'admin.title':'Bảo mật admin (dev)', 'admin.password':'Mật khẩu admin', 'admin.passwordPlaceholder':'Để trống = không khoá', 'admin.save':'Lưu',
@@ -271,8 +271,8 @@ const I18N = {
     'tabs.entries':'Entries', 'tabs.results':'Results', 'toolbar.shuffle':'Shuffle', 'toolbar.sort':'Sort', 'toolbar.open':'Open', 'toolbar.save':'Save', 'toolbar.clear':'Clear',
     'num.configure':'Detailed settings', 'entries.placeholder':'Enter names here, one name per line...\n\nAdd an image:  Name | https://image-link.png',
     'results.undo':'Undo', 'results.stats':'Statistics', 'results.clear':'Clear', 'results.export':'Export', 'results.count':'{count} results', 'warning.share':'SCREEN SHARING DETECTED — Control panel disabled',
-    'seo.title':'Free lucky wheel and random picker', 'seo.lead':'Spin & Win is an online tool for creating wheels from names or choices, picking random numbers, splitting teams and reading names with TTS. No registration is required; it is suitable for entertainment, classrooms, team building and lawful events.', 'seo.whatTitle':'What can you do with Spin & Win?', 'seo.whatText':'Create multiple wheels, enter data quickly, shuffle lists, save scenarios, share by QR and open a separate overlay for presentations or OBS.', 'seo.featuresTitle':'Key features', 'seo.featureWheel':'Random name and image wheel', 'seo.featureNumber':'Number picker from settings or a prepared list', 'seo.featureTeams':'Automatic, balanced team split', 'seo.featureExtras':'Sound, TTS, light/dark themes and QR sharing', 'seo.note':'Spin & Win is a tool for entertainment and lawful activities only. Do not use it for betting, gambling, prize exchange, fraud or unlawful purposes.',
-    'policy.open':'Read usage rules', 'policy.title':'Spin & Win usage rules', 'policy.lead':'Please read the principles below. You can continue using the website whether you agree or disagree with this content.', 'policy.purposeTitle':'1. Purpose of use', 'policy.purposeText':'Spin & Win is provided for entertainment, random picker, drawing, team splitting and other lawful activities.', 'policy.prohibitedTitle':'2. Prohibited use', 'policy.prohibitedText':'Do not use the website for unlawful conduct, gambling, cash betting, prize exchange, disguised lottery or gambling; do not cheat, defraud or falsify results.', 'policy.responsibilityTitle':'3. User responsibility', 'policy.responsibilityText':'Users are responsible for their purpose of use, submitted content and the right to use names, images, audio or data belonging to third parties.', 'policy.resultTitle':'4. Results and decisions', 'policy.resultText':'Random results only support entertainment and event operations. Verify the result yourself and take responsibility before using it for an important decision.', 'policy.ownerTitle':'5. Website owner rights', 'policy.ownerText':'The website owner may change these rules, refuse support, restrict or stop access, and remove content that appears to violate the rules or abuse the service.', 'policy.disclaimerTitle':'6. Liability limits', 'policy.disclaimerText':'To the extent permitted by law, the website owner is not responsible for misuse, disputes between parties, user-submitted content, or interruptions caused by devices, browsers, networks or external services.', 'policy.dataTitle':'7. Browser data', 'policy.dataText':'Configuration and operational data may be stored locally in the browser. Users are responsible for shared devices, clearing browser data or losing local data.', 'policy.updateTitle':'8. Rule updates', 'policy.updateText':'These rules may be updated when needed. New content will be shown in this popup for users to review.', 'policy.footer':'These rules are an on-screen usage notice and do not replace professional legal review.', 'policy.close':'Understood, close',
+    'seo.title':'Free lucky wheel and random picker', 'seo.lead':'Spin & Win is an online tool for creating wheels from names or choices, picking random numbers, splitting teams and reading names with TTS. No registration is required; it is suitable for entertainment, classrooms, team building and lawful events.', 'seo.whatTitle':'What can you do with Spin & Win?', 'seo.whatText':'Create multiple wheels, enter data quickly, shuffle lists, save scenarios, share by QR and open a separate overlay for presentations or OBS.', 'seo.featuresTitle':'Key features', 'seo.featureWheel':'Random name and image wheel', 'seo.featureNumber':'Number picker from settings or a prepared list', 'seo.featureTeams':'Automatic, balanced team split', 'seo.featureExtras':'Sound, TTS, light/dark themes and QR sharing', 'seo.note':'Spin & Win is a tool for entertainment and lawful activities only. Do not use it for fraud or unlawful purposes.',
+    'policy.open':'Read usage rules', 'policy.title':'Spin & Win usage rules', 'policy.lead':'Please read the principles below. You can continue using the website whether you agree or disagree with this content.', 'policy.purposeTitle':'1. Purpose of use', 'policy.purposeText':'Spin & Win is provided for entertainment, random picker, drawing, team splitting and other lawful activities.', 'policy.prohibitedTitle':'2. Prohibited use', 'policy.prohibitedText':'Do not use the website for unlawful conduct; do not cheat, defraud or falsify results.', 'policy.responsibilityTitle':'3. User responsibility', 'policy.responsibilityText':'Users are responsible for their purpose of use, submitted content and the right to use names, images, audio or data belonging to third parties.', 'policy.resultTitle':'4. Results and decisions', 'policy.resultText':'Random results only support entertainment and event operations. Verify the result yourself and take responsibility before using it for an important decision.', 'policy.ownerTitle':'5. Website owner rights', 'policy.ownerText':'The website owner may change these rules, refuse support, restrict or stop access, and remove content that appears to violate the rules or abuse the service.', 'policy.disclaimerTitle':'6. Liability limits', 'policy.disclaimerText':'To the extent permitted by law, the website owner is not responsible for misuse, disputes between parties, user-submitted content, or interruptions caused by devices, browsers, networks or external services.', 'policy.dataTitle':'7. Browser data', 'policy.dataText':'Configuration and operational data may be stored locally in the browser. Users are responsible for shared devices, clearing browser data or losing local data.', 'policy.updateTitle':'8. Rule updates', 'policy.updateText':'These rules may be updated when needed. New content will be shown in this popup for users to review.', 'policy.footer':'These rules are an on-screen usage notice and do not replace professional legal review.', 'policy.close':'Understood, close',
     'nav.home':'Home', 'nav.deviceInfo':'Device info', 'common.saved':'Saved', 'nav.duckLink':'Duck race', 'nav.duckTitle':'Random duck race', 'common.ok':'OK', 'common.cancel':'Cancel', 'common.close':'Close', 'common.copy':'Copy', 'common.delete':'Delete', 'common.apply':'Apply', 'common.test':'Test', 'common.random':'Random',
     'result.title':'Result', 'result.remove':'Remove this name', 'result.winnersCount':'{count} winners', 'suspense.default':'The winner is...',
     'customize.title':'Customize', 'customize.spinTab':'While spinning', 'customize.afterTab':'After spinning', 'customize.lookTab':'Appearance',
@@ -282,7 +282,7 @@ const I18N = {
     'settings.message':'Message', 'settings.suspense':'Suspense: pause with "Winner is..." before showing the name', 'settings.suspenseSeconds':'Suspense (seconds)', 'settings.suspenseText':'Suspense text',
     'settings.removeWinner':'Remove winner from the wheel', 'settings.autoClose':'Close popup automatically after 5s', 'settings.tts':'Read winner aloud (Text-to-Speech)', 'settings.voice':'Voice', 'settings.readSpeed':'Speech rate',
     'settings.autoSpin':'Spin again automatically after a winner', 'settings.autoSpinDelay':'Delay (seconds)', 'settings.tick':'Tick', 'settings.woosh':'Woosh', 'settings.race':'Race', 'settings.roulette':'Roulette',
-    'settings.drumRoll':'Drum roll', 'settings.bell':'Bell', 'settings.custom':'Custom', 'settings.fanfare':'Fanfare', 'settings.applause':'Applause', 'settings.casino':'Casino', 'settings.ding':'Ding', 'settings.coin':'Coin', 'settings.laser':'Laser',
+    'settings.drumRoll':'Drum roll', 'settings.bell':'Bell', 'settings.custom':'Custom', 'settings.fanfare':'Fanfare', 'settings.applause':'Applause', 'settings.arcade':'Arcade', 'settings.ding':'Ding', 'settings.coin':'Coin', 'settings.laser':'Laser',
     'look.palette':'Wheel palette', 'look.google':'Google', 'look.rainbow':'Rainbow', 'look.pastel':'Pastel', 'look.neon':'Neon', 'look.mono':'Mono', 'look.brand':'Brand',
     'look.showLabel':'Show names on the wheel', 'look.showBorder':'Show dividers between sections', 'numbers.using':'Using', 'numbers.type':'Number wheel', 'numbers.hint':'— use the settings on the wheel card to customize its palette, background and style.',
     'admin.title':'Admin security (dev)', 'admin.password':'Admin password', 'admin.passwordPlaceholder':'Leave empty = unlocked', 'admin.save':'Save',
@@ -323,7 +323,7 @@ const PAGE_SEO_COPY = Object.freeze({
       featureNumber: 'Đọc tên người thắng bằng Text-to-Speech',
       featureTeams: 'Xóa người đã trúng hoặc giữ lại danh sách',
       featureExtras: 'Chia sẻ QR và mở overlay nền trong suốt cho OBS',
-      note: 'Spin & Win là công cụ hỗ trợ giải trí và tổ chức hoạt động hợp pháp, không dành cho cá cược hoặc cờ bạc.'
+      note: 'Spin & Win là công cụ hỗ trợ giải trí và tổ chức hoạt động hợp pháp.'
     },
     en: {
       metaTitle: 'Random Name Picker — Free Online Wheel | Spin & Win',
@@ -339,7 +339,7 @@ const PAGE_SEO_COPY = Object.freeze({
       featureNumber: 'Read the winner aloud with text-to-speech',
       featureTeams: 'Remove a winner or keep the list for another spin',
       featureExtras: 'Share by QR and open a transparent OBS overlay',
-      note: 'Spin & Win is a tool for entertainment and lawful activities, not betting or gambling.'
+      note: 'Spin & Win is a tool for entertainment and lawful activities.'
     }
   },
   numbers: {
@@ -357,7 +357,7 @@ const PAGE_SEO_COPY = Object.freeze({
       featureNumber: 'Hỗ trợ mã có chữ, số và ký hiệu',
       featureTeams: 'Điều chỉnh tốc độ quay và cách hiển thị kết quả',
       featureExtras: 'Dùng trực tiếp trên trình duyệt, không cần đăng ký',
-      note: 'Spin & Win là công cụ hỗ trợ giải trí và tổ chức hoạt động hợp pháp, không dành cho cá cược hoặc cờ bạc.'
+      note: 'Spin & Win là công cụ hỗ trợ giải trí và tổ chức hoạt động hợp pháp.'
     },
     en: {
       metaTitle: 'Random Number Generator — Free Online | Spin & Win',
@@ -373,7 +373,7 @@ const PAGE_SEO_COPY = Object.freeze({
       featureNumber: 'Support codes with letters, numbers and symbols',
       featureTeams: 'Adjust spin speed and result presentation',
       featureExtras: 'Run directly in the browser with no registration',
-      note: 'Spin & Win is a tool for entertainment and lawful activities, not betting or gambling.'
+      note: 'Spin & Win is a tool for entertainment and lawful activities.'
     }
   },
   range: {
@@ -391,7 +391,7 @@ const PAGE_SEO_COPY = Object.freeze({
       featureNumber: 'Hỗ trợ bước nhảy và số thập phân',
       featureTeams: 'Thêm tiền tố hoặc hậu tố cho kết quả',
       featureExtras: 'Dùng miễn phí, không cần đăng ký tài khoản',
-      note: 'Spin & Win là công cụ hỗ trợ giải trí và tổ chức hoạt động hợp pháp, không dành cho cá cược hoặc cờ bạc.'
+      note: 'Spin & Win là công cụ hỗ trợ giải trí và tổ chức hoạt động hợp pháp.'
     },
     en: {
       metaTitle: 'Random Number Range — Free Online Picker | Spin & Win',
@@ -407,41 +407,41 @@ const PAGE_SEO_COPY = Object.freeze({
       featureNumber: 'Support steps and decimal numbers',
       featureTeams: 'Add a prefix or suffix to the result',
       featureExtras: 'Free to use with no account required',
-      note: 'Spin & Win is a tool for entertainment and lawful activities, not betting or gambling.'
+      note: 'Spin & Win is a tool for entertainment and lawful activities.'
     }
   },
   roller: {
     vi: {
-      metaTitle: 'Con Lăn Ngẫu Nhiên — Slot Machine Picker | Spin & Win',
-      description: 'Con lăn ngẫu nhiên online miễn phí: nhập danh sách, quay kiểu slot machine để chọn một kết quả trực quan cho trò chơi, lớp học hoặc sự kiện.',
+      metaTitle: 'Con Lăn Ngẫu Nhiên — Reel Picker | Spin & Win',
+      description: 'Con lăn ngẫu nhiên online miễn phí: nhập danh sách, quay dạng cuộn cột để chọn một kết quả trực quan cho trò chơi, lớp học hoặc sự kiện.',
       ogTitle: 'Con Lăn Ngẫu Nhiên Online | Spin & Win',
-      ogDescription: 'Chọn kết quả ngẫu nhiên bằng con lăn kiểu slot machine miễn phí.',
+      ogDescription: 'Chọn kết quả ngẫu nhiên bằng con lăn ngẫu nhiên miễn phí.',
       title: 'Con lăn ngẫu nhiên online',
-      lead: 'Nhập danh sách lựa chọn và quay con lăn kiểu slot machine để tạo kết quả trực quan, nhanh và vui mắt.',
+      lead: 'Nhập danh sách lựa chọn và quay con lăn ngẫu nhiên để tạo kết quả trực quan, nhanh và vui mắt.',
       whatTitle: 'Cách dùng con lăn ngẫu nhiên',
-      whatText: 'Dán mỗi lựa chọn trên một dòng, chọn hướng con lăn và bấm quay. Kết quả được hiển thị bằng hiệu ứng slot machine.',
+      whatText: 'Dán mỗi lựa chọn trên một dòng, chọn hướng con lăn và bấm quay. Kết quả được hiển thị bằng hiệu ứng cuộn cột.',
       featuresTitle: 'Tính năng con lăn',
       featureWheel: 'Chọn ngẫu nhiên một kết quả từ danh sách',
       featureNumber: 'Hiệu ứng con lăn ngang hoặc dọc',
       featureTeams: 'Tùy chỉnh màu sắc và tốc độ quay',
       featureExtras: 'Phù hợp cho trò chơi, lớp học, sự kiện và livestream',
-      note: 'Spin & Win là công cụ hỗ trợ giải trí và tổ chức hoạt động hợp pháp, không dành cho cá cược hoặc cờ bạc.'
+      note: 'Spin & Win là công cụ hỗ trợ giải trí và tổ chức hoạt động hợp pháp.'
     },
     en: {
-      metaTitle: 'Random Roller — Free Slot Machine Picker | Spin & Win',
-      description: 'Free online random roller: enter a list and spin a slot-machine style picker for a visual result in games, classrooms or events.',
-      ogTitle: 'Free Random Slot Machine Picker | Spin & Win',
-      ogDescription: 'Choose a random result with a free slot-machine style roller.',
+      metaTitle: 'Random Roller — Free Reel Picker | Spin & Win',
+      description: 'Free online random roller: enter a list and spin a reel style picker for a visual result in games, classrooms or events.',
+      ogTitle: 'Free Random Reel Picker | Spin & Win',
+      ogDescription: 'Choose a random result with a free reel style roller.',
       title: 'Free online random roller',
-      lead: 'Enter a list of choices and spin a slot-machine style roller for a fast, visual and fun result.',
+      lead: 'Enter a list of choices and spin a reel style roller for a fast, visual and fun result.',
       whatTitle: 'How to use the random roller',
-      whatText: 'Paste one choice per line, choose the roller direction, and spin. The result appears with a slot-machine animation.',
+      whatText: 'Paste one choice per line, choose the roller direction, and spin. The result appears with a reel animation.',
       featuresTitle: 'Random roller features',
       featureWheel: 'Choose one random result from a list',
       featureNumber: 'Horizontal or vertical roller animation',
       featureTeams: 'Customize colors and spin speed',
       featureExtras: 'Useful for games, classrooms, events and livestreams',
-      note: 'Spin & Win is a tool for entertainment and lawful activities, not betting or gambling.'
+      note: 'Spin & Win is a tool for entertainment and lawful activities.'
     }
   }
 });
@@ -459,7 +459,7 @@ const STATIC_I18N = Object.freeze({
   '#qrModal h3':'qr.title', '#qrModal .sbtn.primary':'common.copy', '#qrDescription':'qr.description', '#teamSplitModal h3':'teams.title', '#teamSplitModal p':'teams.description', '#teamSplitModal .mbtn.primary':'teams.randomize', '#teamSplitModal .mbtn.ghost':'teams.copy', '#numConfigModal h3':'number.configTitle', '#templatesModal h3':'templates.title', '#templatesModal p':'templates.description', '#statsModal h3':'stats.title',
   '#adminTitle':'admin.title', '#imageTitle':'image.title', '#overlayTitle':'overlay.title', '#backgroundTitle':'background.title', '#tickTypeLabel':'settings.tickType', '#winTypeLabel':'settings.winType', '#uploadWinLabel':'settings.uploadWin', '#bgPresetLabel':'background.preset', '#teamMethodLabel':'teams.method', '#tsNumLabel':'teams.count', '#customizeModal button[onclick="app.resetBg()"]':'background.reset', '#customizeModal .box > div:last-child .mbtn':'common.close', '#shareWarn':'warning.share',
   '#customizeModal button[onclick="app.setTickSound(\'tick\')"]':'settings.tick', '#customizeModal button[onclick="app.setTickSound(\'woosh\')"]':'settings.woosh', '#customizeModal button[onclick="app.setTickSound(\'race\')"]':'settings.race', '#customizeModal button[onclick="app.setTickSound(\'roulette\')"]':'settings.roulette', '#customizeModal button[onclick="app.setTickSound(\'drum\')"]':'settings.drumRoll', '#customizeModal button[onclick="app.setTickSound(\'bell\')"]':'settings.bell', '#customizeModal button[onclick="app.setTickSound(\'custom\')"]':'settings.custom', '#customizeModal [data-cpanel="spin"] button[onclick="app.previewTickSound()"]':'common.test',
-  '#customizeModal button[onclick="app.setWinSound(\'fanfare\')"]':'settings.fanfare', '#customizeModal button[onclick="app.setWinSound(\'applause\')"]':'settings.applause', '#customizeModal button[onclick="app.setWinSound(\'casino\')"]':'settings.casino', '#customizeModal button[onclick="app.setWinSound(\'ding\')"]':'settings.ding', '#customizeModal button[onclick="app.setWinSound(\'coin\')"]':'settings.coin', '#customizeModal button[onclick="app.setWinSound(\'laser\')"]':'settings.laser', '#customizeModal button[onclick="app.setWinSound(\'custom\')"]':'settings.custom', '#customizeModal [data-cpanel="after"] button[onclick="app.previewWinSound()"]':'common.test',
+  '#customizeModal button[onclick="app.setWinSound(\'fanfare\')"]':'settings.fanfare', '#customizeModal button[onclick="app.setWinSound(\'applause\')"]':'settings.applause', '#customizeModal button[onclick="app.setWinSound(\'casino\')"]':'settings.arcade', '#customizeModal button[onclick="app.setWinSound(\'ding\')"]':'settings.ding', '#customizeModal button[onclick="app.setWinSound(\'coin\')"]':'settings.coin', '#customizeModal button[onclick="app.setWinSound(\'laser\')"]':'settings.laser', '#customizeModal button[onclick="app.setWinSound(\'custom\')"]':'settings.custom', '#customizeModal [data-cpanel="after"] button[onclick="app.previewWinSound()"]':'common.test',
   '#customizeModal button[onclick="app.setPalette(\'google\')"]':'look.google', '#customizeModal button[onclick="app.setPalette(\'rainbow\')"]':'look.rainbow', '#customizeModal button[onclick="app.setPalette(\'pastel\')"]':'look.pastel', '#customizeModal button[onclick="app.setPalette(\'neon\')"]':'look.neon', '#customizeModal button[onclick="app.setPalette(\'mono\')"]':'look.mono', '#customizeModal button[onclick="app.setPalette(\'brand\')"]':'look.brand',
   '#customizeModal button[onclick="app.exportWheelImage(\'png\')"]':'image.png', '#customizeModal button[onclick="app.exportWheelImage(\'jpg\')"]':'image.jpg', '#customizeModal button[onclick="app.copyWheelImage()"]':'image.copy', '#customizeModal button[onclick="app.openOverlay()"]':'overlay.open', '#customizeModal button[onclick="app.copyOverlayURL()"]':'overlay.copy'
 });
@@ -1418,7 +1418,7 @@ const app = {
           <div style="font-size:10px;color:var(--muted);margin-top:2px">mục</div>
         </div>
         <div style="background:linear-gradient(135deg,rgba(234,67,53,.15),rgba(234,67,53,.05));padding:12px;border-radius:8px;border:1px solid rgba(234,67,53,.3)">
-          <div style="font-size:11px;color:var(--muted);margin-bottom:2px">${this.icon('slot-machine',13)} Con lăn</div>
+          <div style="font-size:11px;color:var(--muted);margin-bottom:2px">${this.icon('reel',13)} Con lăn</div>
           <div style="font-size:18px;font-weight:700;color:#EA4335">${rec.roller.toLocaleString()}</div>
           <div style="font-size:10px;color:var(--muted);margin-top:2px">mục</div>
         </div>
@@ -1444,7 +1444,7 @@ const app = {
           <span>Tên</span><span>Loại</span><span style="text-align:right">Items</span><span style="text-align:right">Size</span>
         </div>`;
       info.wheelStats.forEach(w=>{
-        const icon = this.icon(w.type==='numbers'?'hash':w.type==='range'?'target':w.type==='roller'?'slot-machine':'circle-dashed',13);
+        const icon = this.icon(w.type==='numbers'?'hash':w.type==='range'?'target':w.type==='roller'?'reel':'circle-dashed',13);
         html += `<div style="display:grid;grid-template-columns:1fr 60px 80px 70px;padding:6px 12px;border-top:1px solid var(--border)">
           <span>${this.esc(w.name)}</span>
           <span>${icon}</span>
@@ -2173,7 +2173,7 @@ const app = {
           src.connect(g).connect(ctx.destination); src.start(now);
           break;
         }
-        case 'casino': // slot machine jingle
+        case 'arcade': // arcade jingle
           [660,880,1100,880,660,880,1320].forEach((f,i)=> tone(f, now+i*.09, .12, vol, 'square'));
           break;
         case 'ding':
@@ -2722,7 +2722,7 @@ const app = {
             <button class="sbtn" onclick="app.applyDigitSet('ABCDEFGHIJKLMNOPQRSTUVWXYZ')">${this.t('number.alphabet')}</button>
             <button class="sbtn" onclick="app.applyDigitSet('⚀⚁⚂⚃⚄⚅')">${this.icon('dice-5',15)} ${this.t('number.dice')}</button>
             <button class="sbtn" onclick="app.applyDigitSet('❤️♦️♣️♠️')">${this.icon('heart',15)} ${this.t('number.cards')}</button>
-            <button class="sbtn" onclick="app.applyDigitSet('🍒🍋🍊🍇🔔⭐7️⃣')">${this.icon('slot-machine',15)} ${this.t('number.slot')}</button>
+            <button class="sbtn" onclick="app.applyDigitSet('🍒🍋🍊🍇🔔⭐7️⃣')">${this.icon('reel',15)} ${this.t('number.slot')}</button>
           </div>
         </div>
       </div>
