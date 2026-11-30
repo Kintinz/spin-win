@@ -32,7 +32,6 @@ $warning = @"
 <!--
   CAM XEM MA NGUON - SOURCE CODE VIEWING PROHIBITED
   Fortuna (c) 2026 - All rights reserved
-  Contact: datduongnvty@gmail.com
 -->
 "@
 
