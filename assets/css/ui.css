@@ -1,9 +1,9 @@
-/* Font KPZ (cùng bộ chữ với festival-web); chỉ có độ đậm 300/400/700 nên 500 dùng 400, 600-900 dùng 700 */
+
 @font-face{font-family:'KPZ';src:url('../fonts/kpz/KPZ-Light.woff2') format('woff2');font-weight:300;font-style:normal;font-display:swap}
 @font-face{font-family:'KPZ';src:url('../fonts/kpz/KPZ-Regular.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:'KPZ';src:url('../fonts/kpz/KPZ-Bold.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
 html,body,button,input,select,textarea{font-family:'KPZ',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
-/* Shared presentation for the home, picker tools and race. Gameplay stays in the existing engines. */
+
 body.site-home{--paper:#f5f6f3;--paper-deep:#ecefe9;--blue:#14685f;--blue-glow:rgba(20,104,95,.12);--coral:#cf644b;--ink:#172f32;--ink-soft:#3c5355;--muted:#566a69;--line:#dce3de;--surface:#fff;--radius-lg:18px;--shadow-lg:0 16px 42px rgba(23,47,50,.07)}
 html[data-theme=dark] body.site-home{--paper:#101b20;--paper-deep:#15252b;--surface:#192b31;--surface-solid:#192b31;--ink:#eef5f3;--ink-soft:#c4d5d1;--muted:#a0b7b1;--line:#2d444a;--blue:#56b5a3}
 .site-home .ambient-bg,.site-home::before{display:none}

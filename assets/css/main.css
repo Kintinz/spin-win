@@ -96,7 +96,6 @@
   .tbtn.primary{background:var(--brand);color:#fff;font-weight:600}
   .tbtn.primary:hover{background:var(--brand2)}
 
-  /* mode selector */
   .mode-sel{display:flex;background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:3px;gap:2px}
   .mode-sel button{background:transparent;border:none;color:var(--muted);padding:7px 12px;border-radius:6px;cursor:pointer;font:inherit;font-size:12px;font-weight:500;display:inline-flex;align-items:center;justify-content:center;gap:7px;transition:background var(--motion-fast) var(--motion-ease),color var(--motion-fast) var(--motion-ease),transform var(--motion-fast) var(--motion-ease),box-shadow var(--motion-fast) var(--motion-ease)}
   .mode-sel button:hover{color:var(--text)}
@@ -107,7 +106,6 @@
 
   main{flex:1;display:grid;grid-template-columns:1fr 380px;gap:0;min-height:0}
 
-  /* wheel area */
   .wheel-area{position:relative;overflow-y:auto;overflow-x:hidden;padding:28px}
   .wheel-area::before{content:"";position:fixed;left:0;right:380px;top:0;bottom:0;background:radial-gradient(circle at 30% 30%,rgba(93,135,176,.08),transparent 58%);pointer-events:none;z-index:0}
   .wheel-grid{display:grid;gap:20px;position:relative;z-index:1;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));max-width:1500px;margin:0 auto;justify-items:center;justify-content:center;align-content:start;min-height:calc(100vh - 130px)}
@@ -167,7 +165,6 @@
   .spin-btn:disabled{opacity:.4;cursor:not-allowed;transform:none;filter:none}
   .wheel-info{color:var(--muted);font-size:11px;white-space:nowrap}
 
-  /* ==== NUMBER SPINNER (reel) ==== */
   .slot-container{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;padding:16px;background:var(--slot-bg-color);border:1px solid var(--stage-border);border-radius:10px;min-height:120px;box-shadow:inset 0 0 24px var(--stage-inset);max-width:100%;width:100%;overflow:hidden;box-sizing:border-box}
   .slot-group{display:flex;gap:4px;padding:8px;background:var(--bg2);border-radius:8px;box-shadow:inset 0 1px 5px var(--stage-shadow),0 3px 8px var(--stage-shadow);flex-shrink:0}
   .slot-column{width:var(--slot-w,44px);height:var(--slot-h,58px);overflow:hidden;border-radius:5px;background:#fff;position:relative;box-shadow:inset 0 0 0 2px rgba(0,0,0,.2),inset 0 2px 4px rgba(0,0,0,.1);flex-shrink:0}
@@ -188,7 +185,6 @@
   .slot-result{text-align:center;font-size:18px;font-weight:800;color:var(--brand);margin-top:8px;letter-spacing:3px;min-height:26px;font-family:ui-monospace,SFMono-Regular,monospace;transition:color var(--motion-base) var(--motion-ease),text-shadow var(--motion-base) var(--motion-ease),transform var(--motion-base) var(--motion-ease)}
   .slot-column.spinning{animation:slotShake .1s ease-in-out infinite}
 
-  /* ==== SHARED FEATURE CONTROLS ==== */
   .feature-config{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:10px;background:var(--panel2);border:1px solid var(--border);border-radius:8px;margin-bottom:8px;font-size:12px;transition:background var(--motion-base) var(--motion-ease),border-color var(--motion-base) var(--motion-ease),opacity var(--motion-base) var(--motion-ease),transform var(--motion-base) var(--motion-ease)}
   .feature-config label{color:var(--muted);display:flex;align-items:center;gap:5px;min-width:0}
   .feature-config input[type=number],.feature-config select{background:var(--input-bg);border:1px solid var(--border);color:var(--text);border-radius:5px;padding:5px 7px;font:inherit;font-size:12px;outline:none;min-height:28px;transition:background var(--motion-fast) var(--motion-ease),border-color var(--motion-fast) var(--motion-ease),color var(--motion-fast) var(--motion-ease)}
@@ -198,7 +194,6 @@
   .feature-config input[type=color]{width:28px;height:28px;padding:2px;border:1px solid var(--border);border-radius:5px;cursor:pointer;background:var(--bg)}
   .feature-config .config-count{margin-left:auto;color:var(--muted);font-size:11px;white-space:nowrap}
 
-  /* ==== RANGE SPINNER — 1 số to duy nhất ==== */
   .range-container{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;background:var(--slot-bg-color);border:1px solid var(--stage-border);border-radius:10px;min-height:220px;position:relative;overflow:hidden;box-shadow:inset 0 0 28px var(--stage-inset);transition:background var(--motion-slow) var(--motion-ease),border-color var(--motion-slow) var(--motion-ease),box-shadow var(--motion-slow) var(--motion-ease)}
   .range-container::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at center,var(--range-glow,rgba(79,109,245,.15)),transparent 70%);pointer-events:none;transition:opacity .3s;opacity:.6}
   .range-container.spinning::before{opacity:1;animation:rangePulse 1s ease-in-out infinite}
@@ -209,7 +204,6 @@
   .range-meta{color:var(--muted);font-size:12px;margin-top:8px;letter-spacing:.5px;position:relative;z-index:2}
   .range-config,.roller-config{align-items:stretch}
 
-  /* ==== ROLLER (horizontal/vertical strip picker) ==== */
   .roller-container{position:relative;width:100%;padding:16px;background:var(--slot-bg-color);border:1px solid var(--stage-border);border-radius:10px;box-shadow:inset 0 0 28px var(--stage-inset);overflow:hidden;transition:background var(--motion-slow) var(--motion-ease),border-color var(--motion-slow) var(--motion-ease),box-shadow var(--motion-slow) var(--motion-ease)}
   .roller-viewport{position:relative;overflow:hidden;border:1px solid var(--stage-border);border-radius:8px;background:var(--bg);box-shadow:inset 0 2px 12px var(--stage-shadow)}
   .roller-viewport.horizontal{height:110px;width:100%}
@@ -228,19 +222,19 @@
   .roller-strip.vertical .roller-item{border-right:none;border-bottom:2px solid rgba(0,0,0,.15)}
   .roller-item span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
   .roller-pointer{position:absolute;z-index:5;pointer-events:none;filter:drop-shadow(0 3px 6px rgba(0,0,0,.6))}
-  /* Horizontal: 2 mũi tên trên+dưới chỉ vào cột giữa */
+
   .roller-viewport.horizontal .roller-pointer{top:0;bottom:0;left:50%;width:0;transform:translateX(-50%)}
   .roller-viewport.horizontal .roller-pointer::before,
   .roller-viewport.horizontal .roller-pointer::after{content:"";position:absolute;left:50%;transform:translateX(-50%);width:0;height:0;border-left:14px solid transparent;border-right:14px solid transparent}
   .roller-viewport.horizontal .roller-pointer::before{top:0;border-top:20px solid var(--roller-brand,var(--brand));filter:drop-shadow(0 2px 3px rgba(0,0,0,.5))}
   .roller-viewport.horizontal .roller-pointer::after{bottom:0;border-bottom:20px solid var(--roller-brand,var(--brand));filter:drop-shadow(0 -2px 3px rgba(0,0,0,.5))}
-  /* Vertical: 2 mũi tên trái+phải chỉ vào hàng giữa */
+
   .roller-viewport.vertical .roller-pointer{left:0;right:0;top:50%;height:0;transform:translateY(-50%)}
   .roller-viewport.vertical .roller-pointer::before,
   .roller-viewport.vertical .roller-pointer::after{content:"";position:absolute;top:50%;transform:translateY(-50%);width:0;height:0;border-top:14px solid transparent;border-bottom:14px solid transparent}
   .roller-viewport.vertical .roller-pointer::before{left:0;border-left:20px solid var(--roller-brand,var(--brand));filter:drop-shadow(2px 0 3px rgba(0,0,0,.5))}
   .roller-viewport.vertical .roller-pointer::after{right:0;border-right:20px solid var(--roller-brand,var(--brand));filter:drop-shadow(-2px 0 3px rgba(0,0,0,.5))}
-  /* Center highlight — khung vàng viền cột đang trúng */
+
   .roller-center-line{position:absolute;z-index:2;pointer-events:none;border:3px solid var(--roller-brand,var(--brand));border-radius:8px;box-shadow:0 0 20px var(--roller-brand,var(--brand)),inset 0 0 12px var(--surface-wash);background:var(--surface-wash)}
   .roller-viewport.horizontal .roller-center-line{top:4px;bottom:4px;left:33.33%;width:33.33%;transform:none}
   .roller-viewport.vertical .roller-center-line{left:4px;right:4px;top:33.33%;height:33.33%;transform:none}
@@ -256,16 +250,15 @@
   }
   .last-winner .winner-cup-image{width:20px;height:20px;flex:0 0 20px;display:block;object-fit:contain;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))}
   @keyframes winPop{from{transform:translateX(-50%) scale(.5) translateY(-10px);opacity:0}to{transform:translateX(-50%) scale(1) translateY(0);opacity:1}}
-  /* combined results modal */
+
   .winners-list{display:flex;flex-direction:column;gap:12px;text-align:left;max-height:60vh;overflow:auto;margin:16px 0}
   .winner-row{display:flex;align-items:center;gap:12px;padding:12px 14px;background:rgba(93,135,176,.08);border:1px solid rgba(93,135,176,.20);border-radius:8px;animation:listEnter var(--motion-base) var(--motion-ease) both}
   .winner-row .wname{color:var(--muted);font-size:12px;font-weight:500;min-width:100px}
   .winner-row .wprize{flex:1;font-size:22px;font-weight:700;color:var(--text)}
-  /* results grouped by wheel */
+
   .res-group{margin-bottom:10px}
   .res-group-title{padding:8px 14px;font-size:11px;font-weight:700;color:var(--brand);text-transform:uppercase;letter-spacing:1px;background:rgba(93,135,176,.08);border-radius:6px;margin:0 6px 4px}
 
-  /* aside */
   aside{background:var(--bg2);border-left:1px solid var(--border);display:flex;flex-direction:column;min-height:0}
   .aside-header{padding:12px 16px;border-bottom:1px solid var(--border);display:flex;gap:10px;align-items:center}
   .wheel-picker{flex:1;background:var(--panel);border:1px solid var(--border);color:var(--text);padding:8px 10px;border-radius:7px;font:inherit;font-size:13px;outline:none}
@@ -301,7 +294,6 @@
   .result-item .t{color:var(--muted);font-size:11px}
   .empty{text-align:center;color:var(--muted);padding:48px 20px;font-size:13px}
 
-  /* modal */
   .modal{position:fixed;inset:0;background:var(--backdrop);display:flex;visibility:hidden;opacity:0;pointer-events:none;align-items:center;justify-content:center;z-index:1000;padding:20px;transition:opacity var(--motion-base) var(--motion-ease),visibility 0s linear var(--motion-base)}
   .modal.on{visibility:visible;opacity:1;pointer-events:auto;transition-delay:0s}
   .modal .box{background:var(--panel);border-radius:12px;padding:28px 32px;max-width:min(680px,96vw);width:100%;text-align:center;opacity:0;transform:translateY(8px) scale(.98);transition:opacity var(--motion-base) var(--motion-ease),transform var(--motion-base) var(--motion-pop),background var(--motion-slow) var(--motion-ease),border-color var(--motion-slow) var(--motion-ease),color var(--motion-slow) var(--motion-ease);box-shadow:0 18px 50px var(--stage-shadow);border:1px solid var(--border)}
@@ -338,7 +330,7 @@
   .dlg-sep{height:1px;background:var(--border);margin:12px 0}
 
   body:not(.admin) .admin-only{display:none!important}
-  /* Overlay mode (OBS / streaming) — chỉ hiển thị wheel, background trong suốt */
+
   body.overlay{background:transparent!important}
   body.overlay header,body.overlay aside,body.overlay .wheel-card-header,body.overlay .wheel-card-footer,body.overlay .slot-config,body.overlay .wheel-card-actions{display:none!important}
   body.overlay main{grid-template-columns:1fr;padding:0}
@@ -349,7 +341,7 @@
   body.overlay body::after{display:none}
   body.overlay body{background:transparent!important}
   html.overlay,html.overlay body{background:transparent!important}
-  /* Ẩn/hiện theo loại vòng active */
+
   body.mode-numbers .wheel-only{display:none!important}
   body.mode-wheels .numbers-only{display:none!important}
   body.display header,body.display aside{display:none!important}
@@ -498,7 +490,6 @@
     .seo-summary-grid{grid-template-columns:1fr;gap:15px}
   }
 
-  /* Compact module picker shared by the wheel pages. */
   .header-tools{display:none}
   #mobileToolsButton{display:inline-flex!important}
   .module-picker-trigger-label{display:inline}
@@ -523,7 +514,6 @@
     body.mobile-tools-open .header-tools .tbtn{min-height:72px;padding:11px 8px}
   }
 
-  /* ==== LIGHT THEME COMPONENT OVERRIDES ==== */
   body.light .brand-name, html[data-theme="light"] .brand-name { text-shadow: none; }
   body.light .roller-viewport, html[data-theme="light"] .roller-viewport { border-color: var(--stage-border); box-shadow: inset 0 2px 8px var(--stage-inset); }
   body.light .roller-item, html[data-theme="light"] .roller-item { color: var(--text); text-shadow: 0 1px 2px rgba(0,0,0,.08); }

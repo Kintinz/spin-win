@@ -5,8 +5,8 @@
 <base href="/">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Đường Đua Ngẫu Nhiên Miễn Phí | Spin &amp; Win</title>
-<meta name="description" content="Đường đua ngẫu nhiên cho tới 3.000 người: chọn vịt, ngựa, xe, rùa hoặc tàu vũ trụ. Bốc thăm ngẫu nhiên công bằng, xem đủ kết quả.">
-<meta name="keywords" content="đường đua, đường đua ngẫu nhiên, race track, bốc thăm ngẫu nhiên, random name picker, chọn ngẫu nhiên, vòng quay may mắn, spin win">
+<meta name="description" content="Đường đua ngẫu nhiên cho tới 3.000 người: chọn vịt, xe, rùa hoặc tàu vũ trụ. Bốc thăm ngẫu nhiên công bằng, xem đủ kết quả.">
+<meta name="keywords" content="đường đua, đường đua ngẫu nhiên, race track, bốc thăm ngẫu nhiên, random name picker, chọn ngẫu nhiên, vòng quay tên, spin win">
 <meta name="author" content="Spin &amp; Win">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <meta name="googlebot" content="index, follow">
@@ -24,11 +24,11 @@
     document.querySelectorAll('meta[name="robots"],meta[name="googlebot"]').forEach(meta => meta.setAttribute('content','noindex, nofollow, noarchive'));
   }
 </script>
-<!-- Open Graph -->
+
 <meta property="og:site_name" content="Spin &amp; Win">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Đường Đua Ngẫu Nhiên Miễn Phí | Spin &amp; Win">
-<meta property="og:description" content="Đường đua ngẫu nhiên cho tới 3.000 người: chọn vịt, ngựa, xe, rùa hoặc tàu vũ trụ. Bốc thăm ngẫu nhiên công bằng, xem đủ kết quả.">
+<meta property="og:description" content="Đường đua ngẫu nhiên cho tới 3.000 người: chọn vịt, xe, rùa hoặc tàu vũ trụ. Bốc thăm ngẫu nhiên công bằng, xem đủ kết quả.">
 <meta property="og:url" content="https://spinwin.io.vn/duck/">
 <meta property="og:image" content="https://spinwin.io.vn/assets/img/og-image.png">
 <meta property="og:image:type" content="image/png">
@@ -38,14 +38,12 @@
 <meta property="og:locale" content="vi_VN">
 <meta property="og:locale:alternate" content="en_US">
 
-<!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Đường Đua Ngẫu Nhiên Miễn Phí | Spin &amp; Win">
-<meta name="twitter:description" content="Đường đua ngẫu nhiên cho tới 3.000 người: chọn vịt, ngựa, xe, rùa hoặc tàu vũ trụ. Bốc thăm ngẫu nhiên công bằng, xem đủ kết quả.">
+<meta name="twitter:description" content="Đường đua ngẫu nhiên cho tới 3.000 người: chọn vịt, xe, rùa hoặc tàu vũ trụ. Bốc thăm ngẫu nhiên công bằng, xem đủ kết quả.">
 <meta name="twitter:image" content="https://spinwin.io.vn/assets/img/og-image.png">
 <meta name="twitter:image:alt" content="Đường Đua trên Spin &amp; Win">
 
-<!-- JSON-LD -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -190,7 +188,6 @@
     html,body{overflow:auto}
   }
 
-  /* ===== Arena (single pool, no lanes) ===== */
   .arena-wrap{padding:16px 18px 14px;display:flex;flex-direction:column;gap:10px;min-height:0;min-width:0;overflow:hidden}
   .seo-summary-extended{grid-column:1/-1;grid-row:2;min-width:0}
   @media(max-width:960px){.seo-summary-extended{grid-column:1;grid-row:3}}
@@ -207,10 +204,8 @@
   .stage{position:absolute;inset:0;overflow:hidden}
   .lane-guides{display:none}
 
-  /* Dynamic Racer Drop Shadow */
   .racer-shadow{position:absolute;bottom:-3px;left:50%;transform:translateX(-50%);width:78%;height:9px;background:radial-gradient(ellipse at center,rgba(0,0,0,.48) 0%,transparent 72%);border-radius:50%;pointer-events:none;z-index:-1;transition:transform .2s}
 
-  /* SKIN 1: DUCK — Realistic Water Surface, Bank Reeds, Lily Pads & Water Caustics */
   .arena.skin-duck .stage{
     background:
       radial-gradient(ellipse 35% 22% at 75% 20%,rgba(238,252,255,.32),transparent 70%),
@@ -235,7 +230,6 @@
     animation:waterDrift 10s linear infinite;mix-blend-mode:screen}
   @keyframes waterDrift{from{background-position:center top,center 23%,0 0}to{background-position:center top,center 23%,360px 0}}
 
-  /* SKIN 2: HORSE / DIRT TRACK — Professional Equestrian Arena, Fences & Grandstand */
   .arena.skin-horse .stage{background:
     radial-gradient(ellipse 26% 20% at 80% 12%,rgba(255,245,203,.55),transparent 72%),
     linear-gradient(180deg,#7ec0da 0%,#b5ded6 10%,#79aa5d 10%,#46713a 19.5%,
@@ -248,7 +242,6 @@
     background-size:320px 180px;background-repeat:repeat;background-position:0 0;animation:trackDrift 14s linear infinite;mix-blend-mode:screen}
   @keyframes trackDrift{from{background-position:0 0}to{background-position:320px 0}}
 
-  /* SKIN 3: CAR / F1 ASPHALT CIRCUIT — Night City Skylines, Floodlights & Rumble Strips */
   .arena.skin-car .stage{background:
     linear-gradient(180deg,#1a2636 0%,#283b52 12%,#4a5c6e 12%,#2c3742 22.5%,
     #333a42 22.5%,#22272e 55%,#14181f 100%);box-shadow:inset 0 -35px 70px rgba(0,0,0,.45)}
@@ -263,7 +256,6 @@
     background-size:100% 100%,100% 100%,360px 190px;background-repeat:repeat,no-repeat,repeat;background-position:0 0,0 0,0 0;animation:roadDrift 3.6s linear infinite;mix-blend-mode:screen}
   @keyframes roadDrift{from{background-position:0 0,0 0,0 0}to{background-position:0 0,0 0,360px 0}}
 
-  /* SKIN 4: TURTLE / MEADOW — Vibrant Grassland, Flowers, Mushrooms & Sunbeams */
   .arena.skin-turtle .stage{background:
     radial-gradient(ellipse 32% 22% at 75% 18%,rgba(255,248,185,.35),transparent 70%),
     linear-gradient(180deg,#8fd4eb 0%,#c9edd2 13%,#6eb754 13%,#458f41 24.5%,
@@ -279,7 +271,6 @@
     background-size:auto,auto,340px 210px;background-repeat:no-repeat,no-repeat,repeat;background-position:center 14%,center 62%,0 0;animation:fieldDrift 18s linear infinite;mix-blend-mode:screen}
   @keyframes fieldDrift{from{background-position:center 14%,center 62%,0 0}to{background-position:center 14%,center 62%,340px 0}}
 
-  /* SKIN 5: SNAIL / SAND DUNES — Sunset Desert, Cacti & Slime Glow */
   .arena.skin-snail .stage{background:
     radial-gradient(ellipse 25% 22% at 78% 12%,rgba(255,232,163,.65),transparent 72%),
     linear-gradient(180deg,#f2bc80 0%,#f5d393 13%,#d9ab6a 13%,#b88a53 26.5%,
@@ -292,7 +283,6 @@
     background-size:360px 210px;background-repeat:repeat;background-position:0 0;animation:sandDrift 16s linear infinite;mix-blend-mode:screen}
   @keyframes sandDrift{from{background-position:0 0}to{background-position:360px 0}}
 
-  /* SKIN 6: SPACE / COSMIC RACE — Nebula Clouds, Asteroids & Laser Grid */
   .arena.skin-space .stage{background:
     radial-gradient(ellipse 45% 52% at 28% 25%,rgba(110,55,210,.7),transparent 75%),
     radial-gradient(ellipse 35% 32% at 84% 72%,rgba(35,140,215,.4),transparent 75%),
@@ -308,7 +298,6 @@
   @keyframes spaceDrift{from{background-position:0 0}to{background-position:800px 0}}
   @keyframes spaceFly{from{background-position:0 0,0 0}to{background-position:0 0,360px 0}}
 
-  /* Start Gate & Finish Arch Markings */
   .start-line,.finish{position:absolute;pointer-events:none;z-index:2}
   .start-line{width:6px;will-change:transform}
   .finish{width:28px;box-shadow:0 0 24px rgba(255,255,255,.3);transform:skewY(-13deg);transform-origin:bottom center;will-change:transform}
@@ -341,12 +330,10 @@
   .podium-place .racer-art{display:block;width:86px;height:60px;margin:auto}
   .arena:not([data-phase="running"]) .stage::before,.arena:not([data-phase="running"]) .stage::after{animation-play-state:paused}
 
-  /* countdown */
   .countdown{position:absolute;inset:0;display:none;align-items:center;justify-content:center;z-index:10;background:rgba(0,0,0,.35);backdrop-filter:blur(2px);font:900 140px/1 -apple-system,sans-serif;color:#fff;text-shadow:0 8px 32px rgba(0,0,0,.6);pointer-events:none}
   .countdown.on{display:flex}
   @keyframes cdPop{0%{transform:scale(2);opacity:0}40%{transform:scale(1);opacity:1}80%{transform:scale(1);opacity:1}100%{transform:scale(.5);opacity:0}}
 
-  /* aside */
   aside{background:var(--panel);border-left:1px solid var(--border);padding:16px;display:flex;flex-direction:column;gap:14px;overflow:auto;max-height:calc(100vh - 60px)}
   aside h3{margin:0;font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:1px;display:flex;align-items:center;gap:6px}
   aside h3::before{content:"";width:3px;height:12px;background:var(--brand2);border-radius:2px}
@@ -392,7 +379,6 @@
   .lb-pct{color:var(--muted);font-family:ui-monospace,monospace;font-size:11px;font-weight:700;text-align:right}
   .lb-bar{height:3px;width:100%;background:linear-gradient(90deg,var(--brand),var(--brand2));position:absolute;bottom:0;left:0;transform-origin:left;transition:transform .2s linear}
 
-  /* modal */
   .modal{position:fixed;inset:0;background:var(--overlay);display:none;align-items:center;justify-content:center;z-index:100;padding:20px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
   .modal.on{display:flex;animation:fadeIn .3s ease}
   @keyframes fadeIn{from{opacity:0}to{opacity:1}}
@@ -593,7 +579,6 @@
   .results-toolbar .segmented button:hover{color:var(--text)}
   .results-toolbar .segmented button.on{background:var(--brand);color:#fff;box-shadow:0 2px 6px rgba(45,75,105,.28)}
 
-  /* ===== Setup screen (fullscreen lobby before race) — 1B/2A/3A/4A UX ===== */
   #setupScreen{
     position:fixed;inset:0;z-index:80;overflow-y:auto;
     background:var(--setup-bg);
@@ -660,16 +645,14 @@
   .setup-cta button:hover{transform:translateY(-1px);box-shadow:0 10px 26px rgba(93,135,176,.5)}
   .setup-cta button:disabled{opacity:.5;cursor:not-allowed;transform:none;box-shadow:none}
 
-  /* When arena stage active: hide setup screen */
   body[data-stage="arena"] #setupScreen{display:none}
-  /* When setup stage active: hide arena UI so nothing shows behind the blur */
+
   body[data-stage="setup"] main,
   body[data-stage="setup"] .seo-summary-extended,
   body[data-stage="setup"] #confetti,
   body[data-stage="setup"] .fab-share,
   body[data-stage="setup"] #policyFab{display:none}
 
-  /* Arena stage: hide config/participant sections from the aside — they only live in setup */
   body[data-stage="arena"] aside > .race-config,
   body[data-stage="arena"] aside > .divider:first-of-type,
   body[data-stage="arena"] aside > .participant-block{display:none}
@@ -680,7 +663,6 @@
     .setup-card h2{font-size:22px}
   }
 
-  /* ===== Fancy custom select for skin picker ===== */
   .fancy-select{position:relative;width:100%;font-family:inherit}
   .fs-trigger{
     display:flex;align-items:center;gap:10px;width:100%;
@@ -792,12 +774,11 @@
   </div>
 </header>
 
-<!-- Setup lobby — user configures race here before entering the arena. -->
 <div id="setupScreen" role="dialog" aria-modal="true" aria-labelledby="setupTitle">
   <div class="setup-card">
     <h2 id="setupTitle">Cấu hình đường đua</h2>
     <p class="setup-sub">Chọn loại đường đua, nhập danh sách người thi đấu và tuỳ chỉnh cuộc đua. Bấm <b>Bắt đầu</b> để vào arena. Nếu cần sửa, dùng nút <b><span class="ui-icon ui-icon-inline" data-icon="settings"></span>Cấu hình lại</b> trong arena khi chưa đua hoặc đã đua xong.</p>
-    <!-- .race-config and .participant-block get moved here by JS on load -->
+
     <div class="setup-cta">
       <span class="setup-cta-hint" id="setupHint">Nhập ít nhất 2 người tham gia.</span>
       <button type="button" id="enterArenaBtn" disabled><span class="ui-icon" data-icon="play"></span><span>Bắt đầu</span></button>
@@ -904,7 +885,7 @@
       <label for="musicPicker"><span class="ui-icon" data-icon="music"></span><span id="musicPickerLabel">Nhạc nền</span></label>
       <div class="music-row">
         <select id="musicPicker" aria-label="Chọn nhạc nền cuộc đua">
-          <!-- options được inject bởi JS từ mảng RACE_MUSIC -->
+
         </select>
         <button id="musicPreviewBtn" type="button" class="preview-btn" aria-label="Nghe thử" title="Nghe thử">
           <span class="ui-icon" data-icon="play"></span>
@@ -946,13 +927,13 @@
 
 <section class="seo-summary-extended" aria-label="Thông tin về Đường đua">
   <h2>Đường đua ngẫu nhiên là gì?</h2>
-  <p>Đường đua ngẫu nhiên là công cụ bốc thăm dạng cuộc đua: mỗi người tham gia được gắn một nhân vật (vịt, ngựa, xe, rùa, ốc sên hoặc tàu vũ trụ) và tất cả cùng chạy đến đích với tốc độ ngẫu nhiên. Người về đích trước là người thắng. Khác với vòng quay tên chỉ chọn 1 người mỗi lần, đường đua thi ngẫu nhiên đồng thời tối đa 3.000 người và trả về đầy đủ thứ hạng của toàn bộ danh sách.</p>
+  <p>Đường đua ngẫu nhiên là công cụ bốc thăm dạng cuộc đua: mỗi người tham gia được gắn một nhân vật (vịt, xe, rùa, ốc sên hoặc tàu vũ trụ) và tất cả cùng chạy đến đích với tốc độ ngẫu nhiên. Người về đích trước là người thắng. Khác với vòng quay tên chỉ chọn 1 người mỗi lần, đường đua thi ngẫu nhiên đồng thời tối đa 3.000 người và trả về đầy đủ thứ hạng của toàn bộ danh sách.</p>
   <h2>Ai nên dùng đường đua ngẫu nhiên?</h2>
   <p>Người tổ chức giveaway lớn dùng để bốc thăm 1 hoặc nhiều người thắng từ hàng ngàn khán giả, với hiệu ứng trực quan hấp dẫn hơn vòng quay hay danh sách phẳng. Doanh nghiệp dùng cho lễ trao thưởng nội bộ, roadshow, tiệc cuối năm khi số lượng người tham gia lớn. Streamer và MC dùng cho minigame trên livestream: thay vì hiển thị 1 kết quả, khán giả xem cả cuộc đua và ăn mừng khi tên mình vượt lên. Giáo viên dùng để chia đội hoặc chọn nhiều học sinh cùng lúc theo thứ tự về đích.</p>
   <h2>Câu hỏi thường gặp về đường đua ngẫu nhiên</h2>
   <h3>Đường đua hỗ trợ tối đa bao nhiêu người?</h3>
   <p>Tối đa 3.000 người tham gia trong một cuộc đua. Với số lượng lớn, công cụ tự hiển thị đại diện và giữ cả danh sách kết quả đầy đủ ở bảng xếp hạng.</p>
-  <h3>Có thể chọn nhiều loại skin (vịt, ngựa, xe...) trong cùng cuộc đua không?</h3>
+  <h3>Có thể chọn nhiều loại skin (vịt, xe...) trong cùng cuộc đua không?</h3>
   <p>Có. Bạn có thể chọn nhân vật đồng bộ hoặc trộn nhiều loại skin trong cùng một cuộc đua.</p>
   <h3>Kết quả có công bằng không?</h3>
   <p>Có. Tốc độ mỗi người được sinh ngẫu nhiên bằng Math.random của trình duyệt, không có gian lận, không thiên vị và không lưu dữ liệu lên máy chủ.</p>
@@ -960,8 +941,6 @@
   <p>Có. Công cụ đi kèm nhiều track nhạc đua ngẫu nhiên, có thể tắt hoặc chọn track khác trong bộ chọn nhạc.</p>
 </section>
 
-<!-- Race BGM: looped background music that plays only while the race is running.
-     Volume is capped low so it doesn't drown out the TTS winner announcement. -->
 <audio id="raceMusic" src="assets/mp3/nhacdua.mp3" preload="none" loop></audio>
 <canvas id="confetti"></canvas>
 
@@ -1087,8 +1066,7 @@
     {body:'#74b9df', head:'#a8daf1', wing:'#4388bd', beak:'#ef9546', accent:'#2e679d', accessory:'<path d="M47 8c4-4 11-4 15 0-5 0-10 2-15 3z" fill="#2e679d"/>'},
     {body:'#f4c98b', head:'#ffe0aa', wing:'#c18a51', beak:'#e77b34', accent:'#8f5f3a', accessory:'<path d="M49 8c4-4 10-3 14 1-5 0-9 1-14 3z" fill="#8f5f3a"/>'}
   ];
-  // Photo-based racer artwork. Each skin renders the same PNG for every racer
-  // and just rotates the hue per index so a race of N runners feels colourful.
+
   const PHOTO_HUES = [0, 25, -20, 60, 140, 210, 300, -60];
   function photoRacer(src, index, w='3.8em', h='2.72em'){
     const hue = PHOTO_HUES[index % PHOTO_HUES.length];
@@ -1239,7 +1217,7 @@
 
   const MAX_RACERS = 3000, MAX_FULL_RACERS = 50, MAX_NAME_LENGTH = 120, MAX_INPUT_LENGTH = 400000;
   const TRACK_TOP = {duck:.21, horse:.24, car:.26, turtle:.28, snail:.29, space:.12};
-  // Right edge of the actual nose, including its outline, in the 76-unit artwork.
+
   const NOSE_X = {duck:72.9, horse:69, car:72.65, turtle:70.75, snail:71.75, space:68.65};
   const state = {
     names:['Aaron','George','Rory','Ilia','Rozalyn'],
@@ -1294,7 +1272,7 @@
     if(text!==undefined) el.textContent=text;
     return el;
   }
-  // Only bundled, whitelisted SVG artwork is parsed as markup. User text uses textContent.
+
   function artwork(skin,index){
     const el=element('span','art-holder');
     el.innerHTML=racerSVG(own(SKINS,skin)?skin:'duck',validInt(index,0,MAX_RACERS-1)?index:0);
@@ -1302,8 +1280,7 @@
   }
 
   let ac=null;
-  // Cache the browser's voice list. It's populated asynchronously on some browsers
-  // (Chrome), so we listen for the voiceschanged event and refresh the cache.
+
   let _voices = [];
   function _refreshVoices(){
     try{ _voices = speechSynthesis.getVoices() || []; }catch{ _voices = []; }
@@ -1313,12 +1290,10 @@
     speechSynthesis.onvoiceschanged = _refreshVoices;
   }
   function _pickVoice(langPrefix){
-    // Prefer an exact-language voice, then any that starts with the language code
-    // (e.g. "vi" covers "vi-VN", "en" covers "en-US"/"en-GB"). Google voices sound
-    // most natural on Chrome, so bias toward them when several match.
+
     const matches = _voices.filter(v => (v.lang||'').toLowerCase().startsWith(langPrefix));
     if(!matches.length) return null;
-    // Sort: Google > Microsoft > local default > others
+
     matches.sort((a,b) => {
       const score = v => (/google/i.test(v.name) ? 3 : /microsoft/i.test(v.name) ? 2 : v.default ? 1 : 0);
       return score(b) - score(a);
@@ -1336,9 +1311,7 @@
         u.voice = voice;
         u.lang = voice.lang;
       } else if(isVi){
-        // No Vietnamese voice installed on this system — read the text with an
-        // English voice as a fallback (pronounces VN names phonetically) and warn
-        // the user once so they can install a Vietnamese voice pack if they want.
+
         const en = _pickVoice('en');
         if(en){ u.voice = en; u.lang = en.lang; }
         else u.lang = 'en-US';
@@ -1362,11 +1335,7 @@
       o.connect(g); g.connect(ac.destination); o.start(at); o.stop(at+d);
     }catch{}
   }
-  // Race BGM helpers. Respects the same sound/mute toggles as beep() and TTS.
-  // Autoplay is user-initiated (the Start button), so the browser policy allows it.
-  // Add a new track: drop the mp3 into assets/mp3/ and append an entry here.
-  // The file/label is the ONLY thing to change; the picker + audio switching
-  // wire up automatically.
+
   const RACE_MUSIC = [
     {id:'nhacdua',  label:{vi:'Nhạc đua (mặc định)',       en:'Race beat (default)'},   file:'assets/mp3/nhacdua.mp3'},
     {id:'clumsy',   label:{vi:'Vụng về mà đáng yêu',       en:'Clumsy but caring'},     file:'assets/mp3/aberrantrealities-clumsy-but-caring-ultra-remaster-569314.mp3'},
@@ -1388,7 +1357,7 @@
     const file = _currentMusicFile();
     if(!file){ try{ raceMusic.pause(); }catch{} return; }
     try{
-      // Swap the source if the user picked a different track since last play.
+
       if(!raceMusic.src.endsWith(file)) raceMusic.src = file;
       raceMusic.volume = .35;
       raceMusic.currentTime = 0;
@@ -1460,7 +1429,7 @@
     poolY0=arenaH*TRACK_TOP[state.skin]+22; poolY1=arenaH-24;
     const small=arenaW<640;
     capacity=Math.max(1,Math.min(small?6:12,Math.floor((poolY1-poolY0)/(small?70:68))));
-    // Duck size scales down as racer count grows so all N stay visible.
+
     const n = (typeof racers!=='undefined' && racers) ? racers.length : (state.names?.length||0);
     const base = small?30:32;
     let scale = 1;
@@ -1471,7 +1440,7 @@
     else if(n>80)   scale = 0.8;
     emojiSize = Math.max(10, Math.round(base*scale));
     startX=Math.max(90,arenaW*.115);
-    // World is wider than viewport: camera pans right to reveal the finish naturally.
+
     panRange=Math.max(0,arenaW*.55);
     finishX=arenaW-Math.max(64,arenaW*.085)+panRange;
     a.style.setProperty('--pool-top',poolY0+'px');
@@ -1552,7 +1521,7 @@
     if(followedId) add(racers[followedId-1]);
     const leading=(phase==='finished'?winners:topRacers);
     for(const r of leading.slice(0,Math.max(1,slots.length-2))) add(r);
-    // Preserve a few runners so the whole stage does not change identity on each update.
+
     for(const slot of slots) add(slot.racer);
     for(const r of leading) add(r);
     for(let i=0;selected.length<slots.length && i<racers.length;i++) add(racers[i]);
@@ -1571,22 +1540,16 @@
   }
   function progressAt(r,seconds){
     if(!Number.isFinite(r.finishAt)) return 0;
-    // Linear motion — position grows at a CONSTANT speed of 1 relative to finishAt.
-    // No shaping, no ease-in or ease-out, so no racer ever slows or stalls near the
-    // tape and none of them sprint at the last second. Reaches p=1 exactly at t=1
-    // (finishAt) and keeps advancing past the tape naturally at the same speed.
+
     const t = Math.max(0, seconds/r.finishAt);
-    // Gentle sinusoidal wander for mid-race overtakes only. sin(π*t) envelope means
-    // the noise is zero at start AND at the finish tape → no visible pause or burst
-    // when crossing. Applies only while t≤1 so the drift past the finish is also linear.
+
     let noise = 0;
     if(t <= 1){
       const a = (raceConfig?.chaos||0) * .09;
       noise = a * Math.sin(Math.PI*t) * Math.sin(2*Math.PI*t + r.phase);
     }
     let p = t + noise;
-    // Forward-only: never go below the max already reached. Racers only move forward,
-    // both during the race (noise can't drag them backward) and after they cross the line.
+
     if(p < (r._maxP||0)) p = r._maxP;
     else r._maxP = p;
     return Math.max(p, 0);
@@ -1595,9 +1558,7 @@
     const fieldHeight=poolY1-poolY0;
     const artW=emojiSize*1.92, noseOffset=(NOSE_X[state.skin]-38)*artW/76;
     const motionTime=phase==='idle'||phase==='countdown'?0:seconds;
-    // Camera: keep the leading racer around 62% of the viewport as the pack advances.
-    // After the race finishes we switch to tracking the CENTER of the winner pack so
-    // that every top-N racer stays visible while losers slide off the left edge.
+
     let leadPos=0;
     if(phase==='finished' && winners && winners.length){
       let sumX=0, maxX=0;
@@ -1606,22 +1567,17 @@
         sumX += x; if(x>maxX) maxX=x;
       }
       const avgX = sumX / winners.length;
-      // Bias slightly toward the fastest winner (55/45 blend) so the pack is centered
-      // but the front-runner never crowds the right edge.
+
       leadPos = avgX*.55 + maxX*.45;
     } else if(phase!=='idle' && phase!=='countdown'){
       const candidates = (topRacers && topRacers.length) ? topRacers : (racers.length <= 50 ? racers : racers.slice(0, 50));
       for(const r of candidates){ const p=progressAt(r,seconds); const x=startX+(finishX-startX)*p; if(x>leadPos) leadPos=x; }
     } else leadPos=startX;
     const targetOnScreen=arenaW*.62;
-    // Camera has NO upper cap while a race is running or finishing — as soon as any
-    // winner starts to cross the tape, the pan follows them immediately so the finish
-    // line and the pack behind slide off the left edge in real time (no "waiting").
+
     const camMax = (phase==='running'||phase==='finished') ? Infinity : panRange;
     cameraTarget=clamp(leadPos-targetOnScreen,0,camMax);
-    // Smooth chase — camera eases toward the target instead of snapping frame-to-frame.
-    // We keep the pan responsive so the pack always looks like it's leading the frame:
-    // fast enough that winners crossing the tape immediately drag the view along.
+
     const easing = phase==='running' ? .14 : phase==='finished' ? .22 : 1;
     cameraX+=(cameraTarget-cameraX)*easing;
     const cam=cameraX;
@@ -1631,14 +1587,14 @@
       const r=slot.racer; if(!r) continue;
       const p=phase==='idle'||phase==='countdown'?0:progressAt(r,seconds);
       const x=startX-noseOffset+(finishX-startX)*p-cam;
-      // Vertical motion belongs to the racer, not to the pooled slot: everyone shares one field.
+
       const seed=(r.id*.61803398875)%1;
       const drift=.14*Math.sin(motionTime*(.6+(r.id%7)*.035)+r.phase+seed*6.28)
         +.12*Math.sin(motionTime*.37+seed*12.5+r.phase*1.7);
       const yRatio=clamp(.1+seed*.8+drift,.04,.96);
       const y=poolY0+fieldHeight*yRatio;
       slot.el.style.transform='translate('+x.toFixed(2)+'px,'+y.toFixed(2)+'px) translate(-50%,-50%)';
-      // The name is always anchored to this racer's visual center, never pushed to another lane.
+
       const isWinner=phase==='finished' && raceOrder[0] && r.id===raceOrder[0].id;
       slot.el.classList.toggle('leader',!isWinner && topRacers[0]===r && phase!=='idle');
       slot.el.classList.toggle('winner',isWinner);
@@ -1658,7 +1614,7 @@
     countdownTimer=0; winnerTimer=0; racing=false;
     $('#countdown').classList.remove('on'); stopConfetti();
     if('speechSynthesis' in window) speechSynthesis.cancel();
-    stopMusic(false); // instant stop on cancel/reset
+    stopMusic(false); 
   }
   function reset(){
     cancelRace(); phase='idle'; closeResults();
@@ -1667,7 +1623,7 @@
     lockSettings(false);
   }
   function randomUnits(count){
-    // crypto values are generated once per race, outside the rendering loop.
+
     const words=new Uint32Array(count*2);
     for(let i=0;i<words.length;i+=16384) crypto.getRandomValues(words.subarray(i,i+16384));
     return Array.from({length:count},(_,i)=>(words[i*2]*2097152+(words[i*2+1]>>>11))/9007199254740992);
@@ -1679,57 +1635,54 @@
       const r=racers[i];
       r.finishAt=raceConfig.len*(.7+values[i*2]*.3);
       r.phase=values[i*2+1]*Math.PI*2;
-      // Gentle surge — enough variance for organic overtakes without visible bursts.
+
       r.surge=(values[i*2]-.5)*.35;
-      r._maxP=0; // reset forward-only progress cache for this fresh race
+      r._maxP=0; 
     }
     raceOrder.sort((a,b)=>a.finishAt-b.finishAt || a.phase-b.phase);
-    // Last selected winner reaches the line at the requested duration.
+
     const factor=raceConfig.len/raceOrder[raceConfig.topN-1].finishAt;
     for(const r of racers) r.finishAt*=factor;
     raceOrder[raceConfig.topN-1].finishAt=raceConfig.len;
-    // Mark winners up-front so non-winners can NEVER overtake them during the race —
-    // once you're outside the top-N pack, the noise/surge dynamics can't push you past.
+
     for(const r of raceOrder) r.isWinner=false;
     for(let i=0;i<Math.min(raceConfig.topN,raceOrder.length);i++) raceOrder[i].isWinner=true;
     winners = raceOrder.slice(0, raceConfig.topN);
 
-    // --- Random finish scenario: dramatic top-of-field spacing ---
     const rndTail=values.slice(-8), pick=rndTail[0];
     const L=raceConfig.len, top=raceOrder;
     if(top.length>=2){
       if(pick<.22){
-        // PHOTO FINISH: top-1 pips top-2 by a whisker (~0.4-1% of race).
+
         top[0].finishAt=L-L*(.004+rndTail[1]*.006);
         if(top[1]) top[1].finishAt=L;
-        // Force the winner into a late surge and #2 into a fade for visible drama.
+
         top[0].surge=.32+rndTail[2]*.12;
         top[1] && (top[1].surge=-(.18+rndTail[3]*.1));
       } else if(pick<.42){
-        // BLOWOUT: winner clearly ahead, gap 8-14%.
+
         const gap=.08+rndTail[1]*.06;
         top[0].finishAt=L*(1-gap);
         top[0].surge=-.05+rndTail[2]*.1;
       } else if(pick<.62){
-        // TIGHT PACK: top 3-5 within ~2.5%.
+
         const n=Math.min(top.length,3+Math.floor(rndTail[1]*3));
         for(let i=0;i<n;i++) top[i].finishAt=L-L*(.025*(n-1-i)/(n-1||1))-L*.003*rndTail[2+i%5];
       } else if(pick<.80){
-        // COMEBACK: winner starts far behind, surges hard at the end.
+
         top[0].surge=.55+rndTail[1]*.15;
-        // #2 leads early then fades — creates a visible overtake late in the race.
+
         if(top[1]){ top[1].surge=-(.28+rndTail[2]*.12); top[1].finishAt=L-L*(.01+rndTail[3]*.02); }
       } else if(pick<.92){
-        // NAIL-BITER: top 2 trade the lead, finish within ~1%.
+
         top[0].finishAt=L-L*(.006+rndTail[1]*.008);
         if(top[1]) top[1].finishAt=L;
         top[0].surge=.22+rndTail[2]*.15;
         top[1] && (top[1].surge=-(.22+rndTail[3]*.15));
       }
-      // else NORMAL — keep computed spacing untouched.
+
     }
 
-    // Re-sort in case scenario reshuffled finish times, then re-anchor to raceConfig.len.
     raceOrder.sort((a,b)=>a.finishAt-b.finishAt);
     const anchor=raceOrder[Math.min(raceConfig.topN,raceOrder.length)-1].finishAt;
     if(anchor && Math.abs(anchor-L)>.001){
@@ -1777,7 +1730,7 @@
     topRacers=leadingRacers(elapsed); renderLeaderboard(topRacers);
     const leader=topRacers[0]; $('#chipLeader').hidden=!leader;
     $('#leaderName').textContent=leader?leader.name:'—'; $('#leaderName').title=leader?leader.name:'';
-    // Overtake flash: leader identity changed mid-race
+
     if(leader && prevLeaderId!==null && leader.id!==prevLeaderId && phase==='running'){
       const slot=slots.find(s=>s.racer && s.racer.id===leader.id);
       if(slot){ slot.el.classList.remove('overtake'); void slot.el.offsetWidth; slot.el.classList.add('overtake');
@@ -1808,40 +1761,31 @@
   function finishRace(token){
     racing=false; phase='finished'; raceAF=0; elapsed=raceConfig.len;
     winners=raceOrder.slice(0,raceConfig.topN);
-    // Mark winners so the post-race drift loop keeps only them moving forward
-    // (losers freeze on the track behind).
+
     for(const r of racers) r.isWinner=false;
     for(const r of winners) r.isWinner=true;
     $('#finish').classList.add('winning');
-    // Persist FULL ranking (not just top N) so viewers can switch between
-    // "winners only" and "all racers" in the results modal.
+
     state.lastResults=raceOrder.map(r=>({id:r.id,name:r.name,place:r.finalPlace,skin:r.skin,artIndex:r.artIndex}));
     state.lastWinnerCount=raceConfig.topN;
-    // Post-race victory drift: keep animating winners past the finish line for
-    // ~1.6s so every top-N racer visibly runs through the tape, then freeze.
+
     startVictoryDrift(token);
-    // Fade out the BGM as the winners run off, so it ends alongside the drift.
+
     stopMusic(true);
     persist(); updateStandings(); updateRepresentatives(); paint(elapsed); lockSettings(false); updateSummary();
     $('#resultCount').textContent=winners.length.toLocaleString(); $('#showResultsBtn').hidden=false;
-    // Modal opens after the victory drift so users can watch the winners run
-    // through the tape (with the camera panning right and losers sliding off left)
-    // before the results overlay covers the scene.
+
     winnerTimer=setTimeout(()=>{if(token===raceToken){openResults(); beep(1100,.2); fireConfetti(); speak(L().speak1.replace('{name}',winners[0].name));}}, VICTORY_DRIFT_MS + 200);
   }
 
-  // Post-race victory drift: winners keep advancing forward while the camera pans
-  // to follow them — the finish tape and frozen losers slide off the left edge, and
-  // only the top-N stay on screen. Runs for VICTORY_DRIFT_MS then freezes.
   const VICTORY_DRIFT_MS = 3500;
   function startVictoryDrift(token){
     const startTs=performance.now();
     function tick(now){
       if(token!==raceToken || phase!=='finished') return;
       const dt=Math.min(now-startTs, VICTORY_DRIFT_MS);
-      // Feed a growing "clock" past raceConfig.len — progressAt() will keep advancing
-      // winners via its post-finish drift term, while non-winners freeze on r._maxP.
-      const virtualElapsed = raceConfig.len + (dt/1000)*2.2; // 2.2x fresh speed
+
+      const virtualElapsed = raceConfig.len + (dt/1000)*2.2; 
       paint(virtualElapsed);
       if(dt < VICTORY_DRIFT_MS) requestAnimationFrame(tick);
     }
@@ -1902,7 +1846,7 @@
     box.appendChild(element('p','small-note',tr(count+' kết quả · hiển thị tối đa 8',count+' matches · showing up to 8')));
   }
 
-  let resultView='winners'; // 'winners' | 'all'
+  let resultView='winners'; 
   function resultRecords(){
     const all=state.lastResults||[];
     if(resultView==='all') return all;
@@ -1943,7 +1887,7 @@
     }
     $('#winTitle').textContent=tr('Chúc mừng người chiến thắng!','Congratulations!');
     $('#winSub').textContent=tr('Kết quả của toàn bộ lượt đua','Results from the full participant list');
-    // Default view = winners; sync toggle UI.
+
     resultView='winners';
     $('#resultsView')?.querySelectorAll('button').forEach(x=>x.classList.toggle('on', x.dataset.v==='winners'));
     renderResultPage(); modalReturn=document.activeElement; $('#winnerModal').classList.add('on'); $('#closeWinBtn').focus();
@@ -1965,7 +1909,7 @@
     const base=path.replace(/^\/en(?=\/|$)/,'')||'/';
     return lang==='en'?('/en'+base).replace(/\/+$/,'')+'/':base;
   }
-  // URL, canonical và link nội bộ đi theo ngôn ngữ đang hiển thị (/duck/ <-> /en/duck/)
+
   function syncLanguageUrl(){
     const url=new URL(location.href);
     url.searchParams.delete('lang');
@@ -1979,7 +1923,7 @@
       a.setAttribute('href',langPath(m[1],state.lang)+m[2]);
     });
   }
-  // Bảng dịch cho chữ tĩnh trong HTML (hai chiều vi <-> en). Chữ động đã dùng tr() riêng.
+
   const UI_DICT=[
     ['Đường Đua','Random Race'],['Vòng quay','Wheel'],['Cấu hình đường đua','Race setup'],
     ['Chọn loại đường đua, nhập danh sách người thi đấu và tuỳ chỉnh cuộc đua. Bấm','Choose a race type, enter the participants and customize the race. Press'],
@@ -2009,7 +1953,7 @@
   const UI_TO_EN=new Map(UI_DICT), UI_TO_VI=new Map(UI_DICT.map(([vi,en])=>[en,vi]));
   function translateStatic(){
     const map=state.lang==='en'?UI_TO_EN:UI_TO_VI;
-    // Bỏ qua vùng chứa tên người chơi / kết quả để không dịch nhầm dữ liệu người dùng
+
     const skip=el=>el.closest('script,style,textarea,#arena,#lbList,#searchResults,#winnerList,#musicPicker');
     const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
     for(let n=walker.nextNode();n;n=walker.nextNode()){
@@ -2024,7 +1968,7 @@
       }
     });
   }
-  // Khối SEO dài là HTML tĩnh theo ngôn ngữ; đổi ngôn ngữ tại chỗ thì lấy bản của trang tương ứng
+
   const STATIC_PAGE_LANG=document.documentElement.lang==='en'?'en':'vi';
   let extSeo=null;
   async function syncExtendedSeo(lang){
@@ -2052,12 +1996,12 @@
     const english=state.lang==='en';
     const seo=english ? {
       title:'Free Online Random Race — Random Race | Spin & Win',
-      description:'Free online race track for up to 3,000 racers: choose ducks, horses, cars, turtles, snails or spaceships and draw a random winner without registration.',
+      description:'Free online race track for up to 3,000 racers: choose ducks, cars, turtles, snails or spaceships and draw a random winner without registration.',
       ogTitle:'Free Online Random Race | Spin & Win',
       ogDescription:'Run a free random race track for up to 3,000 participants and view the full results.'
     } : {
       title:'Đường Đua Ngẫu Nhiên Miễn Phí | Spin & Win',
-      description:'Đường đua ngẫu nhiên miễn phí cho tối đa 3.000 người: chọn vịt, ngựa, xe, rùa, ốc sên hoặc tàu vũ trụ. Bốc thăm ngẫu nhiên công bằng, theo dõi từng người và xem đủ kết quả.',
+      description:'Đường đua ngẫu nhiên miễn phí cho tối đa 3.000 người: chọn vịt, xe, rùa, ốc sên hoặc tàu vũ trụ. Bốc thăm ngẫu nhiên công bằng, theo dõi từng người và xem đủ kết quả.',
       ogTitle:'Đường Đua Ngẫu Nhiên | Spin & Win',
       ogDescription:'Đường đua ngẫu nhiên miễn phí cho tối đa 3.000 người. Bốc thăm ngẫu nhiên công bằng và xem đủ kết quả.'
     };
@@ -2097,7 +2041,7 @@
     $('#'+id).checked=state[key]; $('#'+id).onchange=e=>{
       state[key]=e.target.checked;
       $('#arena').classList.toggle('labels-off',!state.showLabels);
-      // Live-update BGM: pause if user turned sound off mid-race, resume if on.
+
       if(key==='sound'){
         if(!state[key]) stopMusic(false);
         else if(phase==='running') playMusic();
@@ -2105,14 +2049,14 @@
       save();
     };
   }
-  // Music picker — populate from RACE_MUSIC, honour saved state, swap track mid-race.
+
   function renderMusicPicker(){
     const sel = $('#musicPicker'); if(!sel) return;
     sel.innerHTML = RACE_MUSIC.map(m => `<option value="${m.id}">${tr(m.label.vi, m.label.en)}</option>`).join('');
     sel.value = RACE_MUSIC.some(m=>m.id===state.musicTrack) ? state.musicTrack : RACE_MUSIC[0].id;
     updatePreviewBtn();
   }
-  // Preview: dùng chính raceMusic để nghe thử track được chọn trước khi đua.
+
   let _previewOn = false;
   function updatePreviewBtn(){
     const btn = $('#musicPreviewBtn'); if(!btn) return;
@@ -2152,9 +2096,9 @@
     sel.onchange = e => {
       state.musicTrack = e.target.value;
       save();
-      // Swap track mid-race — stop the current one, start the new one from 0.
+
       if(phase==='running'){ stopMusic(false); playMusic(); }
-      // Đổi track khi đang nghe thử: khởi động lại preview với track mới.
+
       else if(_previewOn){ stopPreview(); togglePreview(); }
       else updatePreviewBtn();
     };
@@ -2178,7 +2122,7 @@
   $('#raceAgainBtn').onclick=startRace; $('#closeWinBtn').onclick=closeResults;
   $('#showResultsBtn').onclick=openResults;
   $('#prevResults').onclick=()=>{resultPage--;renderResultPage();}; $('#nextResults').onclick=()=>{resultPage++;renderResultPage();};
-  // Winners / All ranking toggle in results modal.
+
   $('#resultsView')?.querySelectorAll('button').forEach(b=>{
     b.onclick=()=>{
       const v=b.dataset.v; if(!v || v===resultView) return;
@@ -2272,9 +2216,6 @@
   applyTheme(); applySkin(); parseNames(); build(); applyLang(); lockSettings(false);
   if(storageNotice)toast(storageNotice);
 
-  // ===== Two-stage flow: setup lobby → arena =====
-  // Always enter at setup on page load (per 4A). Reset keeps config (per 2A).
-  // No "edit config" during race (per 1B) — only route back to setup is F5.
   (function initStageFlow(){
     const screen = $('#setupScreen'), enterBtn = $('#enterArenaBtn'), hint = $('#setupHint');
     const cardBody = screen?.querySelector('.setup-card');
@@ -2282,12 +2223,10 @@
     const partBlock = document.querySelector('aside > .participant-block');
     if(!screen || !cardBody) return;
 
-    // Move config + participant sections into the setup card (they only exist in setup).
-    // The CTA row stays at the end.
     const cta = cardBody.querySelector('.setup-cta');
     if(raceConfig) cardBody.insertBefore(raceConfig, cta);
     if(partBlock)  cardBody.insertBefore(partBlock, cta);
-    // Open both details by default in the lobby so everything is visible.
+
     raceConfig?.setAttribute('open','');
     partBlock?.setAttribute('open','');
 
@@ -2299,7 +2238,7 @@
         ? tr(`Sẵn sàng đua với ${n.toLocaleString()} người.`, `Ready to race ${n.toLocaleString()} people.`)
         : tr('Nhập ít nhất 2 người tham gia.', 'Enter at least 2 participants.');
     };
-    // Poll on any input/change inside setup
+
     screen.addEventListener('input', updateEnter);
     screen.addEventListener('change', updateEnter);
     updateEnter();
@@ -2307,13 +2246,11 @@
     enterBtn.onclick = () => {
       if(enterBtn.disabled) return;
       document.body.dataset.stage = 'arena';
-      build(); // rebuild racers with current config
-      // Scroll arena into view on mobile
+      build(); 
+
       setTimeout(()=> $('#arena')?.scrollIntoView({block:'start', behavior:'smooth'}), 100);
     };
 
-    // "Cấu hình lại" — return to the lobby. Blocked while a race is running
-    // (countdown / running) so the user cannot break an in-flight race by mistake.
     const editBtn = $('#editConfigBtn');
     if(editBtn){
       editBtn.onclick = () => {
@@ -2327,11 +2264,9 @@
       };
     }
 
-    // Start at setup stage every page load (per 4A).
     document.body.dataset.stage = 'setup';
   })();
 
-  // ===== Race config: keep settings in a modal instead of pushing the sidebar down =====
   (function initRaceConfigPopup(){
     const details = $('#raceConfig');
     if(!details) return;
@@ -2358,7 +2293,6 @@
     });
   })();
 
-  // ===== Fancy select: wire the custom skin dropdown to the hidden native <select> =====
   (function initFancySelect(){
     const nativeSel = $('#skinSel'), wrap = $('#skinSelWrap');
     if(!nativeSel || !wrap) return;
@@ -2399,10 +2333,10 @@
     });
     document.addEventListener('click', e=>{ if(!wrap.contains(e.target)) close(); });
     document.addEventListener('keydown', e=>{ if(e.key==='Escape' && !menu.hidden) close(); });
-    // Sync trigger whenever native select changes (from JS elsewhere)
+
     nativeSel.addEventListener('change', syncTrigger);
     syncTrigger();
-    // Reflect disabled state via lockSettings on nativeSel
+
     new MutationObserver(()=>{ trigger.disabled = nativeSel.disabled; wrap.style.opacity = nativeSel.disabled ? '.5' : '1'; })
       .observe(nativeSel, {attributes:true, attributeFilter:['disabled']});
   })();

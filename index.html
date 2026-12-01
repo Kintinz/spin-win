@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Spin &amp; Win — Vòng Quay May Mắn &amp; Bốc Thăm Ngẫu Nhiên Miễn Phí</title>
+<title>Spin &amp; Win — Vòng Quay Tên &amp; Bốc Thăm Ngẫu Nhiên Miễn Phí</title>
 
 <meta name="description" content="Bộ công cụ ngẫu nhiên miễn phí: vòng quay tên và đường đua ngẫu nhiên. Không cần đăng ký, dùng ngay trên trình duyệt.">
-<meta name="keywords" content="vòng quay may mắn, bốc thăm ngẫu nhiên, random name picker, wheel of names, spin win, chọn ngẫu nhiên miễn phí, đường đua ngẫu nhiên, race track">
+<meta name="keywords" content="vòng quay tên, bốc thăm ngẫu nhiên, random name picker, wheel of names, spin win, chọn ngẫu nhiên miễn phí, đường đua ngẫu nhiên, race track">
 <meta name="author" content="Spin &amp; Win">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <meta name="theme-color" content="#2273b5">
@@ -22,7 +22,7 @@
 
 <meta property="og:site_name" content="Spin &amp; Win">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Spin &amp; Win — Vòng Quay May Mắn &amp; Bốc Thăm Ngẫu Nhiên Miễn Phí">
+<meta property="og:title" content="Spin &amp; Win — Vòng Quay Tên &amp; Bốc Thăm Ngẫu Nhiên Miễn Phí">
 <meta property="og:description" content="Bộ công cụ ngẫu nhiên miễn phí: vòng quay tên và đường đua ngẫu nhiên. Không cần đăng ký, dùng ngay trên trình duyệt.">
 <meta property="og:url" content="https://spinwin.io.vn/">
 <meta property="og:image" content="https://spinwin.io.vn/assets/img/og-image.png">
@@ -33,12 +33,12 @@
 <meta property="og:locale:alternate" content="en_US">
 
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Spin &amp; Win — Vòng Quay May Mắn &amp; Bốc Thăm Ngẫu Nhiên Miễn Phí">
+<meta name="twitter:title" content="Spin &amp; Win — Vòng Quay Tên &amp; Bốc Thăm Ngẫu Nhiên Miễn Phí">
 <meta name="twitter:description" content="Bộ công cụ ngẫu nhiên miễn phí: vòng quay tên và đường đua ngẫu nhiên. Không cần đăng ký, dùng ngay trên trình duyệt.">
 <meta name="twitter:image" content="https://spinwin.io.vn/assets/img/og-image.png">
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebSite","name":"Spin & Win","url":"https://spinwin.io.vn/","inLanguage":["vi","en"],"description":"Bộ công cụ vòng quay may mắn và bốc thăm ngẫu nhiên miễn phí."}
+{"@context":"https://schema.org","@type":"WebSite","name":"Spin & Win","url":"https://spinwin.io.vn/","inLanguage":["vi","en"],"description":"Bộ công cụ vòng quay tên và bốc thăm ngẫu nhiên miễn phí."}
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ItemList","itemListElement":[
@@ -113,7 +113,6 @@
     overflow-x: hidden;
   }
 
-  /* Ambient Mesh Background */
   .ambient-bg {
     position: fixed;
     inset: 0;
@@ -175,7 +174,6 @@
 
   .page-shell { max-width: 1220px; margin: 0 auto; padding: 20px 24px 60px; }
 
-  /* Header */
   .site-header {
     display: flex;
     align-items: center;
@@ -235,7 +233,6 @@
 
   .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
 
-  /* Hero */
   .hero {
     display: grid;
     grid-template-columns: 1.05fr 0.95fr;
@@ -341,7 +338,6 @@
   }
   .hero-badge-item svg { width: 15px; height: 15px; color: var(--green); }
 
-  /* Interactive Hero Playground Card */
   .hero-playground-wrapper { position: relative; }
   .playground-card {
     position: relative;
@@ -381,7 +377,6 @@
   .live-badge-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--coral); animation: pulse 1.5s infinite; }
   .playground-title-text { color: var(--ink); font-size: 13px; font-weight: 800; }
 
-  /* Demo Tabs */
   .playground-tabs { display: flex; gap: 4px; background: rgba(15, 35, 51, 0.05); padding: 3px; border-radius: 10px; }
   html[data-theme="dark"] .playground-tabs { background: rgba(255, 255, 255, 0.06); }
   .playground-tab {
@@ -401,12 +396,10 @@
     box-shadow: 0 2px 8px rgba(0,0,0,0.08);
   }
 
-  /* Playground Views */
   .playground-body { min-height: 250px; display: flex; flex-direction: column; justify-content: center; align-items: center; position: relative; }
   .playground-view { width: 100%; display: none; flex-direction: column; align-items: center; text-align: center; }
   .playground-view.active { display: flex; }
 
-  /* View 1: Wheel */
   .wheel-stage { position: relative; width: 200px; height: 200px; margin: 10px 0 16px; }
   #heroWheelCanvas { width: 100%; height: 100%; border-radius: 50%; box-shadow: 0 10px 25px rgba(0,0,0,0.15); transition: transform 3s cubic-bezier(0.15, 0.9, 0.2, 1); }
   .wheel-pointer {
@@ -446,7 +439,6 @@
   .wheel-spin-hub:hover { transform: translate(-50%, -50%) scale(1.08); }
   .wheel-spin-hub:active { transform: translate(-50%, -50%) scale(0.94); }
 
-  /* View 2: Duck Race */
   .duck-stage { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 10px 0; }
   .duck-track { width: 100%; display: flex; flex-direction: column; gap: 8px; background: rgba(0,0,0,0.04); padding: 12px; border-radius: 14px; position: relative; }
   html[data-theme="dark"] .duck-track { background: rgba(255,255,255,0.04); }
@@ -455,7 +447,6 @@
   .duck-name { font-size: 11px; font-weight: 700; color: var(--muted); }
   .finish-line { position: absolute; right: 8px; top: 0; bottom: 0; width: 4px; background: repeating-linear-gradient(to bottom, #000, #000 6px, #fff 6px, #fff 12px); border-radius: 2px; }
 
-  /* Demo Action Button & Result Bar */
   .demo-action-btn { min-height: 40px; padding: 0 18px; font-size: 12px; }
   .demo-result-bar {
     width: 100%;
@@ -472,11 +463,6 @@
 
   .confetti-canvas { position: absolute; inset: 0; pointer-events: none; z-index: 10; width: 100%; height: 100%; }
 
-  /* ===================================================
-     CUSTOM RICH ICON BADGES & ILLUSTRATION CONTAINERS
-     (Designed to look 100% custom, non-AI template)
-     =================================================== */
-
   .icon-badge {
     position: relative;
     display: inline-grid;
@@ -490,7 +476,6 @@
     transform: scale(1.08) rotate(3deg);
   }
 
-  /* Trust Strip Rich Icon Badges */
   .trust-badge-ready {
     width: 48px;
     height: 48px;
@@ -520,7 +505,6 @@
     box-shadow: 0 8px 18px -4px rgba(139, 92, 246, 0.4);
   }
 
-  /* Tool Card Rich Illustration Badges */
   .tool-illustration-badge {
     width: 54px;
     height: 54px;
@@ -543,7 +527,6 @@
     color: #ffffff;
   }
 
-  /* Feature Grid Custom Icon Badges */
   .feature-badge-tts {
     width: 44px;
     height: 44px;
@@ -587,7 +570,6 @@
     box-shadow: 0 6px 16px -4px rgba(245, 158, 11, 0.35);
   }
 
-  /* Trust Strip */
   .trust-strip {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -604,7 +586,6 @@
   .trust-info strong { display: block; color: var(--ink); font-size: 14px; font-weight: 800; }
   .trust-info span { display: block; color: var(--muted); font-size: 12px; }
 
-  /* Core Tools Section */
   .tools-section { margin-bottom: 72px; }
   .section-header { text-align: center; max-width: 600px; margin: 0 auto 40px; }
   .section-kicker {
@@ -687,7 +668,6 @@
   .tool-card:hover .tool-card-cta { gap: 10px; }
   .tool-card-cta svg { width: 14px; height: 14px; }
 
-  /* Feature Matrix Section */
   .features-section {
     padding: 64px 0;
     border-top: 1px solid var(--line);
@@ -706,7 +686,6 @@
   .feature-content h3 { margin: 0 0 4px; font-size: 15px; font-weight: 800; color: var(--ink); }
   .feature-content p { margin: 0; font-size: 12px; color: var(--muted); line-height: 1.5; }
 
-  /* FAQ Accordion */
   .faq-section { margin-bottom: 72px; }
   .faq-list { display: flex; flex-direction: column; gap: 12px; max-width: 800px; margin: 0 auto; }
   .faq-item {
@@ -738,7 +717,6 @@
   .faq-item[open] .faq-icon { transform: rotate(180deg); }
   .faq-answer { padding: 0 22px 20px; color: var(--muted); font-size: 13.5px; line-height: 1.65; }
 
-  /* Public usage policy */
   .policy-public-section { margin-bottom: 72px; scroll-margin-top: 24px; }
   .policy-public-card {
     max-width: 960px;
@@ -775,7 +753,6 @@
   .policy-public-item p { margin: 0; color: var(--muted); font-size: 12.5px; line-height: 1.65; }
   .policy-public-footer { margin: 24px 0 0; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12.5px; line-height: 1.65; }
 
-  /* Footer */
   footer {
     display: flex;
     align-items: center;
@@ -789,7 +766,6 @@
   footer a { color: var(--ink-soft); font-weight: 600; }
   footer a:hover { color: var(--blue); }
 
-  /* Responsive */
   @media (max-width: 992px) {
     .hero { grid-template-columns: 1fr; gap: 40px; text-align: center; }
     .hero-copy { max-width: 100%; margin: 0 auto; }
@@ -826,7 +802,6 @@
 
 <div class="page-shell">
 
-  <!-- Header -->
   <header class="site-header">
     <a class="brand" href="/" aria-label="Spin &amp; Win — Trang chủ">
       <img src="assets/img/logo-wordmark.png" alt="Spin &amp; Win Logo" width="164" height="51" decoding="async">
@@ -850,7 +825,7 @@
   </header>
 
   <main>
-    <!-- Hero Section -->
+
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-copy">
         <div class="eyebrow">
@@ -892,7 +867,6 @@
         </div>
       </div>
 
-      <!-- Hero Interactive Playground Widget -->
       <div class="hero-playground-wrapper">
         <div class="playground-card">
           <canvas id="confettiCanvas" class="confetti-canvas"></canvas>
@@ -910,7 +884,7 @@
           </div>
 
           <div class="playground-body">
-            <!-- Tab 1: Wheel -->
+
             <div class="playground-view active" id="demoViewWheel">
               <div class="wheel-stage">
                 <div class="wheel-pointer"></div>
@@ -922,7 +896,6 @@
               </div>
             </div>
 
-            <!-- Tab 2: Duck -->
             <div class="playground-view" id="demoViewDuck">
               <div class="duck-stage">
                 <div class="duck-track">
@@ -942,7 +915,6 @@
       </div>
     </section>
 
-    <!-- Trust Strip with Custom Gradient Squircle Badges -->
     <section class="trust-strip" aria-label="Điểm nổi bật">
       <div class="trust-card">
         <div class="icon-badge trust-badge-ready">
@@ -996,7 +968,6 @@
       </div>
     </section>
 
-    <!-- Core Tools Section with Custom Illustration Badges -->
     <section class="tools-section" id="tools" aria-labelledby="tools-title">
       <div class="section-header">
         <span class="section-kicker" data-i18n="tools.kicker">DANH SÁCH CÔNG CỤ</span>
@@ -1008,7 +979,7 @@
       </div>
 
       <div class="tools-grid">
-        <!-- Tool 1: Wheel -->
+
         <a class="tool-card tool-card-featured" href="/spin/">
           <div class="tool-card-top">
             <div class="tool-illustration-badge tool-badge-wheel">
@@ -1021,14 +992,13 @@
             <span class="tool-tag" data-i18n="card.spin.label">PHỔ BIẾN NHẤT</span>
           </div>
           <h3 data-i18n="card.spin.title">Vòng quay tên ngẫu nhiên</h3>
-          <p data-i18n="card.spin.description">Nhập danh sách tên, bấm quay và để may mắn chọn người chiến thắng. Hoàn hảo cho lớp học, giveaway, sự kiện và livestream.</p>
+          <p data-i18n="card.spin.description">Nhập danh sách tên, bấm quay và để chọn ngẫu nhiên một người. Hoàn hảo cho lớp học, giveaway, sự kiện và livestream.</p>
           <div class="tool-card-cta">
             <span data-i18n="card.spin.link">Mở vòng quay tên</span>
             <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
           </div>
         </a>
 
-        <!-- Tool 5: Duck Race -->
         <a class="tool-card" href="/duck/">
           <div class="tool-card-top">
             <div class="tool-illustration-badge tool-badge-duck">
@@ -1050,7 +1020,6 @@
       </div>
     </section>
 
-    <!-- Features Matrix with Rich Micro-Badges -->
     <section class="features-section" aria-labelledby="benefits-title">
       <div class="section-header">
         <span class="section-kicker" data-i18n="benefits.kicker">TÍNH NĂNG CHUYÊN NGHIỆP</span>
@@ -1148,7 +1117,6 @@
       </div>
     </section>
 
-    <!-- FAQ Section -->
     <section class="faq-section" aria-labelledby="faq-title">
       <div class="section-header">
         <span class="section-kicker" data-i18n="faq.kicker">CÂU HỎI THƯỜNG GẶP</span>
@@ -1211,7 +1179,6 @@
       </div>
     </section>
 
-    <!-- Public Usage Policy -->
     <section class="policy-public-section" id="usage-policy" aria-labelledby="usage-policy-title">
       <div class="section-header">
         <span class="section-kicker" data-i18n="policy.kicker">QUY ĐỊNH SỬ DỤNG</span>
@@ -1259,7 +1226,6 @@
     </section>
   </main>
 
-  <!-- Footer -->
   <footer>
     <div>
       <p data-i18n="footer.disclaimer">© 2026 Spin &amp; Win — Bộ công cụ ngẫu nhiên &amp; giải trí miễn phí.</p>
@@ -1274,14 +1240,13 @@
 
 </div>
 
-<!-- Scripts -->
 <script>
   (() => {
-    // 1. Language & Theme Engine
+
     const HOME_PREFS_KEY = 'spinwin-home-preferences-v1';
     const HOME_I18N = {
       vi: {
-        'meta.title':'Spin & Win — Vòng Quay May Mắn & Bốc Thăm Ngẫu Nhiên Miễn Phí',
+        'meta.title':'Spin & Win — Vòng Quay Tên & Bốc Thăm Ngẫu Nhiên Miễn Phí',
         'meta.description':'Bộ công cụ ngẫu nhiên miễn phí: vòng quay tên và đường đua ngẫu nhiên.',
         'nav.wheel':'Vòng quay tên', 'nav.duck':'Đường đua', 'nav.cta':'Thử ngay',
         'hero.eyebrow':'Bộ công cụ ngẫu nhiên online', 'hero.title':'Bộ công cụ', 'hero.titleAccent':'ngẫu nhiên miễn phí',
@@ -1289,7 +1254,7 @@
         'hero.primary':'Mở vòng quay tên', 'hero.secondary':'Xem tất cả công cụ', 'hero.free':'Miễn phí 100%', 'hero.private':'Bảo mật trên máy bạn',
         'preview.live':'Trải nghiệm trực tiếp',
         'tools.kicker':'DANH SÁCH CÔNG CỤ', 'tools.title':'Mỗi tình huống,', 'tools.titleAccent':'một cách quay chuyên nghiệp.', 'tools.description':'Chọn đúng công cụ bạn đang cần để tạo bầu không khí hồi hộp, công bằng nhất.',
-        'card.spin.label':'PHỔ BIẾN NHẤT', 'card.spin.title':'Vòng quay tên ngẫu nhiên', 'card.spin.description':'Nhập danh sách tên, bấm quay và để may mắn chọn người chiến thắng. Hoàn hảo cho lớp học, giveaway, sự kiện và livestream.', 'card.spin.link':'Mở vòng quay tên',
+        'card.spin.label':'PHỔ BIẾN NHẤT', 'card.spin.title':'Vòng quay tên ngẫu nhiên', 'card.spin.description':'Nhập danh sách tên, bấm quay và để chọn ngẫu nhiên một người. Hoàn hảo cho lớp học, giveaway, sự kiện và livestream.', 'card.spin.link':'Mở vòng quay tên',
         'card.duck.label':'CHO SỰ KIỆN', 'card.duck.title':'Đường đua Vịt ngẫu nhiên', 'card.duck.description':'Giải đua online sôi động hỗ trợ tới 3.000 người tham gia cùng lúc. Phù hợp cho event công ty, trường học.', 'card.duck.link':'Mở đường đua vịt',
         'trust.ready':'Dùng ngay tức thì', 'trust.readyText':'Không cần tạo tài khoản', 'trust.private':'Bảo mật tuyệt đối', 'trust.privateText':'Dữ liệu nằm trên máy bạn', 'trust.free':'Miễn phí 100%', 'trust.freeText':'Không có quảng cáo chen ngang', 'trust.obs':'Hỗ trợ Streamer & OBS', 'trust.obsText':'Background trong suốt 1-click',
         'benefits.kicker':'TÍNH NĂNG CHUYÊN NGHIỆP', 'benefits.title':'Tối ưu cho người dùng thật.', 'benefits.titleAccent':'Dễ dùng, mượt mà & linh hoạt.',
@@ -1309,7 +1274,7 @@
         'footer.disclaimer':'© 2026 Spin & Win — Bộ công cụ ngẫu nhiên & giải trí miễn phí.', 'footer.tagline':'Quay một vòng. Chọn một niềm vui.', 'footer.policy':'Quy định sử dụng'
       },
       en: {
-        'meta.title':'Spin & Win — Free Lucky Wheel & Random Race Track',
+        'meta.title':'Spin & Win — Free Name Wheel & Random Race Track',
         'meta.description':'Free online random tools: name wheel and random race track.',
         'nav.wheel':'Name wheel', 'nav.duck':'Race track', 'nav.cta':'Try now',
         'hero.eyebrow':'Free Online Random Suite', 'hero.title':'Random Tools', 'hero.titleAccent':'free for everyone',
@@ -1356,7 +1321,7 @@
       const base = path.replace(/^\/en(?=\/|$)/, '') || '/';
       return lang === 'en' ? ('/en' + base).replace(/\/+$/, '') + '/' : base;
     };
-    // URL, canonical và link nội bộ luôn đi theo ngôn ngữ đang hiển thị (/ <-> /en/, /spin/ <-> /en/spin/)
+
     const syncLanguageUrl = () => {
       const url = new URL(location.href);
       url.searchParams.delete('lang');
@@ -1398,7 +1363,6 @@
     languageSelect.addEventListener('change', () => { language = languageSelect.value; applyLanguage(); savePrefs(); });
     themeToggle.addEventListener('click', () => { theme = theme === 'dark' ? 'light' : 'dark'; applyTheme(); savePrefs(); });
 
-    // 2. Interactive Hero Playground Engine
     const tabs = document.querySelectorAll('.playground-tab');
     const views = document.querySelectorAll('.playground-view');
     tabs.forEach((tab) => {
@@ -1414,7 +1378,6 @@
       });
     });
 
-    // Confetti Engine
     const confettiCanvas = document.getElementById('confettiCanvas');
     const ctx = confettiCanvas.getContext('2d');
     let particles = [];
@@ -1471,7 +1434,6 @@
       if (particles.length) confettiFrame = requestAnimationFrame(renderConfetti);
     };
 
-    // Wheel Canvas Drawing & Spin Logic
     const wheelCanvas = document.getElementById('heroWheelCanvas');
     const wCtx = wheelCanvas.getContext('2d');
     const wheelPixelRatio = Math.min(window.devicePixelRatio || 1, 2);
@@ -1540,7 +1502,6 @@
       requestAnimationFrame(animateSpin);
     });
 
-    // Demo Duck Race
     document.getElementById('heroDuckBtn').addEventListener('click', () => {
       const ducks = [document.getElementById('duck1'), document.getElementById('duck2'), document.getElementById('duck3')];
       ducks.forEach(d => d.style.transform = 'translateX(0)');

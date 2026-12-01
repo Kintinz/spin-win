@@ -2,16 +2,11 @@ const $ = s => document.querySelector(s);
 const $$ = s => document.querySelectorAll(s);
 const uid = () => Math.random().toString(36).slice(2,10);
 
-// Per-page mode restriction. Each landing page (spin.html, number.html, range.html,
-// roller.html) sets <body data-mode="wheel|numbers|range|roller"> to lock the app
-// to a single wheel type — powers unique URLs / SEO metadata per mode.
-// The hub index.html leaves it unset ⇒ all types available.
 const PAGE_MODE = (document.body?.dataset?.mode) || null;
 const STATIC_PAGE_LANG = document.documentElement.lang === 'en' ? 'en' : 'vi';
 const PAGE_MODE_LABELS = {wheel:'Vòng quay tên', numbers:'Quay số ngẫu nhiên', range:'Quay 1 số trong khoảng', roller:'Con lăn'};
 document.documentElement.dataset.pageMode = PAGE_MODE || 'all';
 
-// Lucide-inspired inline SVG paths: no CDN/dependency is required at runtime.
 const ICON_PATHS = Object.freeze({
   hand:'<path d="M18 11V6a2 2 0 0 0-4 0v4"/><path d="M14 10V4a2 2 0 0 0-4 0v6"/><path d="M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 0 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-5.4-1.4-7-3.7L2.7 14a2 2 0 0 1 3.4-2.1L8 14"/>',
   bird:'<path d="M3.5 6.5c1.7 0 3.2 1.1 3.8 2.7A7.5 7.5 0 0 0 12 7c1.2 0 2.4.3 3.4.8L21 5l-2.5 5.2A7 7 0 0 1 12 17H8.5a4.5 4.5 0 0 1-4.5-4.5c0-.5.1-1 .2-1.5"/><path d="M12 17v4M9 21h6M16 7h.01"/>',
@@ -153,7 +148,7 @@ const TEMPLATES = [
   {icon:'clapperboard', name:'Thể loại phim', cat:'Giải trí', entries:['Hành động','Hài','Tình cảm','Kinh dị','Khoa học viễn tưởng','Hoạt hình','Tài liệu','Trinh thám','Fantasy']},
   {icon:'dumbbell', name:'Bài tập thể dục', cat:'Sức khỏe', entries:['Push-up','Squat','Plank','Lunges','Burpee','Jumping jacks','Sit-up','Mountain climber']},
   {icon:'smile', name:'Cảm xúc', cat:'Khác', entries:['😀 Vui','😢 Buồn','😡 Giận','😨 Sợ','😲 Ngạc nhiên','😍 Yêu','😴 Buồn ngủ','🤔 Suy nghĩ']},
-  {icon:'trophy', name:'Giải thưởng', cat:'Sự kiện', entries:['🥇 Giải nhất','🥈 Giải nhì','🥉 Giải ba','🎁 Giải khuyến khích','💫 Giải may mắn']},
+  {icon:'trophy', name:'Giải thưởng', cat:'Sự kiện', entries:['🥇 Giải nhất','🥈 Giải nhì','🥉 Giải ba','🎁 Giải khuyến khích','💫 Giải đặc biệt']},
   {icon:'users-round', name:'Chia 2 đội', cat:'Chia đội', entries:['Đội A','Đội B']},
   {icon:'users-round', name:'Chia 4 đội', cat:'Chia đội', entries:['Đội Đỏ','Đội Xanh','Đội Vàng','Đội Tím']},
   {icon:'palette', name:'Màu sắc', cat:'Khác', entries:['Đỏ','Cam','Vàng','Xanh lá','Xanh dương','Chàm','Tím','Hồng']},
@@ -180,7 +175,7 @@ const TEMPLATE_ENTRIES = [
   {vi:['Hành động','Hài','Tình cảm','Kinh dị','Khoa học viễn tưởng','Hoạt hình','Tài liệu','Trinh thám','Fantasy'],en:['Action','Comedy','Romance','Horror','Sci-fi','Animation','Documentary','Mystery','Fantasy']},
   null,
   {vi:['😀 Vui','😢 Buồn','😡 Giận','😨 Sợ','😲 Ngạc nhiên','😍 Yêu','😴 Buồn ngủ','🤔 Suy nghĩ'],en:['😀 Happy','😢 Sad','😡 Angry','😨 Fear','😲 Surprised','😍 Love','😴 Sleepy','🤔 Thinking']},
-  {vi:['🥇 Giải nhất','🥈 Giải nhì','🥉 Giải ba','🎁 Giải khuyến khích','💫 Giải may mắn'],en:['🥇 First prize','🥈 Second prize','🥉 Third prize','🎁 Consolation prize','💫 Lucky prize']},
+  {vi:['🥇 Giải nhất','🥈 Giải nhì','🥉 Giải ba','🎁 Giải khuyến khích','💫 Giải đặc biệt'],en:['🥇 First prize','🥈 Second prize','🥉 Third prize','🎁 Consolation prize','💫 Special prize']},
   {vi:['Đội A','Đội B'],en:['Team A','Team B']}, {vi:['Đội Đỏ','Đội Xanh','Đội Vàng','Đội Tím'],en:['Red team','Blue team','Yellow team','Purple team']},
   {vi:['Đỏ','Cam','Vàng','Xanh lá','Xanh dương','Chàm','Tím','Hồng'],en:['Red','Orange','Yellow','Green','Blue','Indigo','Purple','Pink']},
   {vi:['Châu Á','Châu Âu','Châu Phi','Bắc Mỹ','Nam Mỹ','Châu Đại Dương','Nam Cực'],en:['Asia','Europe','Africa','North America','South America','Oceania','Antarctica']},
@@ -190,35 +185,35 @@ const makeRollerWheel = (name='Con lăn 1') => ({
   id: uid(), name, type:'roller',
   entries: DEFAULT_NAMES.map(n=>({id:uid(),name:n,image:null})),
   palette:'google',
-  rollerDir:'horizontal', // 'horizontal' | 'vertical'
+  rollerDir:'horizontal', 
   results:[], spinNo:0,
 });
 const makeRangeWheel = (name='Quay dải 1') => ({
   id: uid(), name, type:'range',
   rangeMin:0, rangeMax:100, rangeStep:1,
-  rangeDecimals:0, // số chữ số thập phân
+  rangeDecimals:0, 
   rangePrefix:'', rangeSuffix:'',
   rangeColor:'#4f6df5',
-  rangePool:[], // nếu có → chỉ pick từ list
+  rangePool:[], 
   results:[], spinNo:0,
 });
 const makeNumWheel = (name='Quay số 1') => ({
   id: uid(), name, type:'numbers',
   digitCount:3, count:1, digitMin:0, digitMax:9,
   digitColors: DIGIT_COLORS.slice(0,3),
-  digitSet:'', // if empty → dùng digitMin..digitMax; nếu có → dùng ký tự tuỳ chỉnh
+  digitSet:'', 
   separator:' × ', prefix:'', suffix:'',
   bgColor:'#0a0c18', durMul:1,
-  spinStyle:'stagger', // 'stagger' | 'together' | 'sequential'
+  spinStyle:'stagger', 
   showResult:true, allowDup:true,
-  numPool:[], // danh sách kết quả cố định (VD ["NV001","NV042","ADMIN-01"])
+  numPool:[], 
   padChar:' ',
   results:[], spinNo:0,
 });
 
 const I18N = {
   vi: {
-    'meta.title':'Spin & Win — Vòng Quay May Mắn & Bốc Thăm Ngẫu Nhiên',
+    'meta.title':'Spin & Win — Vòng Quay Tên & Bốc Thăm Ngẫu Nhiên',
     'language.label':'Ngôn ngữ',
     'mode.manual':'Thủ công', 'mode.together':'Cùng lúc', 'mode.sequential':'Lần lượt', 'mode.spinAll':'Quay tất cả', 'mode.manualTitle':'Từng vòng bấm SPIN riêng', 'mode.togetherTitle':'Quay tất cả cùng lúc', 'mode.sequentialTitle':'Quay lần lượt, chờ vòng trước xong',
     'nav.wheel':'Vòng quay', 'nav.number':'Quay số', 'nav.range':'Quay dải', 'nav.roller':'Con lăn', 'nav.templates':'Mẫu', 'nav.teams':'Chia đội', 'nav.sessions':'Sessions', 'nav.qr':'QR', 'nav.customize':'Tùy chỉnh', 'nav.mobileTools':'Công cụ', 'nav.mobileConfig':'Cấu hình',
@@ -226,7 +221,7 @@ const I18N = {
     'tabs.entries':'Mục', 'tabs.results':'Kết quả', 'toolbar.shuffle':'Xáo trộn', 'toolbar.sort':'Sắp xếp', 'toolbar.open':'Mở', 'toolbar.save':'Lưu', 'toolbar.clear':'Xoá',
     'num.configure':'Cấu hình chi tiết', 'entries.placeholder':'Nhập tên vào đây, mỗi dòng một tên...\n\nThêm ảnh:  Tên | https://link-anh.png',
     'results.undo':'Undo', 'results.stats':'Thống kê', 'results.clear':'Xoá', 'results.export':'Export', 'results.count':'{count} kết quả', 'warning.share':'PHÁT HIỆN CHIA SẺ MÀN HÌNH — Panel điều khiển đã bị tắt',
-    'seo.title':'Vòng quay may mắn và bốc thăm ngẫu nhiên miễn phí', 'seo.lead':'Spin & Win là công cụ trực tuyến giúp bạn tạo vòng quay từ danh sách tên hoặc lựa chọn, quay số ngẫu nhiên, chia đội và đọc tên bằng TTS. Không cần đăng ký, phù hợp cho giải trí, lớp học, team building và các sự kiện hợp pháp.', 'seo.whatTitle':'Bạn có thể làm gì với Spin & Win?', 'seo.whatText':'Tạo nhiều vòng quay, nhập dữ liệu nhanh, xáo trộn danh sách, lưu kịch bản, chia sẻ bằng QR và mở overlay riêng cho trình chiếu hoặc OBS.', 'seo.featuresTitle':'Tính năng chính', 'seo.featureWheel':'Vòng quay tên và hình ảnh ngẫu nhiên', 'seo.featureNumber':'Quay số theo cấu hình hoặc danh sách có sẵn', 'seo.featureTeams':'Chia đội tự động và cân bằng', 'seo.featureExtras':'Âm thanh, TTS, giao diện sáng/tối và chia sẻ QR', 'seo.note':'Spin & Win chỉ là công cụ hỗ trợ giải trí và tổ chức hoạt động hợp pháp. Không sử dụng cho gian lận hoặc mục đích vi phạm pháp luật.',
+    'seo.title':'Vòng quay tên và bốc thăm ngẫu nhiên miễn phí', 'seo.lead':'Spin & Win là công cụ trực tuyến giúp bạn tạo vòng quay từ danh sách tên hoặc lựa chọn, quay số ngẫu nhiên, chia đội và đọc tên bằng TTS. Không cần đăng ký, phù hợp cho giải trí, lớp học, team building và các sự kiện hợp pháp.', 'seo.whatTitle':'Bạn có thể làm gì với Spin & Win?', 'seo.whatText':'Tạo nhiều vòng quay, nhập dữ liệu nhanh, xáo trộn danh sách, lưu kịch bản, chia sẻ bằng QR và mở overlay riêng cho trình chiếu hoặc OBS.', 'seo.featuresTitle':'Tính năng chính', 'seo.featureWheel':'Vòng quay tên và hình ảnh ngẫu nhiên', 'seo.featureNumber':'Quay số theo cấu hình hoặc danh sách có sẵn', 'seo.featureTeams':'Chia đội tự động và cân bằng', 'seo.featureExtras':'Âm thanh, TTS, giao diện sáng/tối và chia sẻ QR', 'seo.note':'Spin & Win chỉ là công cụ hỗ trợ giải trí và tổ chức hoạt động hợp pháp. Không sử dụng cho gian lận hoặc mục đích vi phạm pháp luật.',
     'policy.open':'Đọc quy định sử dụng', 'policy.title':'Quy định sử dụng Spin & Win', 'policy.lead':'Vui lòng đọc các nguyên tắc sử dụng dưới đây. Bạn vẫn có thể sử dụng web dù đồng ý hay không đồng ý với nội dung này.', 'policy.purposeTitle':'1. Mục đích sử dụng', 'policy.purposeText':'Spin & Win được cung cấp cho mục đích giải trí, random picker, bốc thăm, chia đội và các hoạt động hợp pháp.', 'policy.prohibitedTitle':'2. Hành vi không được phép', 'policy.prohibitedText':'Không sử dụng web cho hành vi vi phạm pháp luật; không gian lận, lừa đảo hoặc giả mạo kết quả.', 'policy.responsibilityTitle':'3. Trách nhiệm của người dùng', 'policy.responsibilityText':'Người dùng tự chịu trách nhiệm về mục đích sử dụng, nội dung nhập vào và quyền sử dụng tên, hình ảnh, âm thanh hoặc dữ liệu của bên thứ ba.', 'policy.resultTitle':'4. Kết quả và quyết định', 'policy.resultText':'Kết quả ngẫu nhiên chỉ hỗ trợ giải trí và vận hành sự kiện. Hãy tự kiểm tra và chịu trách nhiệm trước khi dùng kết quả cho quyết định quan trọng.', 'policy.ownerTitle':'5. Quyền của chủ web', 'policy.ownerText':'Chủ web có quyền thay đổi quy định, từ chối hỗ trợ, hạn chế hoặc ngừng quyền truy cập và gỡ nội dung có dấu hiệu vi phạm hoặc lạm dụng.', 'policy.disclaimerTitle':'6. Giới hạn trách nhiệm', 'policy.disclaimerText':'Trong phạm vi pháp luật cho phép, chủ web không chịu trách nhiệm về việc sử dụng sai mục đích, tranh chấp giữa các bên, nội dung do người dùng nhập hoặc gián đoạn do thiết bị, trình duyệt, mạng và dịch vụ bên ngoài.', 'policy.dataTitle':'7. Dữ liệu trên trình duyệt', 'policy.dataText':'Cấu hình và dữ liệu vận hành có thể được lưu cục bộ trong trình duyệt. Người dùng tự chịu trách nhiệm khi dùng thiết bị chung, xóa dữ liệu trình duyệt hoặc mất dữ liệu cục bộ.', 'policy.updateTitle':'8. Cập nhật quy định', 'policy.updateText':'Quy định có thể được cập nhật khi cần. Nội dung mới sẽ được hiển thị tại popup này để người dùng tiện theo dõi.', 'policy.footer':'Quy định này là thông báo sử dụng trên giao diện và không thay thế việc rà soát pháp lý chuyên nghiệp.', 'policy.close':'Đã hiểu, đóng',
     'nav.home':'Trang chủ', 'nav.deviceInfo':'Thông tin máy', 'common.saved':'Đã lưu', 'nav.duckLink':'Đua vịt', 'nav.duckTitle':'Đua vịt ngẫu nhiên', 'common.ok':'OK', 'common.cancel':'Huỷ', 'common.close':'Đóng', 'common.copy':'Copy', 'common.delete':'Xoá', 'common.apply':'Áp dụng', 'common.test':'Test', 'common.random':'Random',
     'result.title':'Kết quả', 'result.remove':'Xoá tên này', 'result.winnersCount':'{count} người thắng cuộc', 'suspense.default':'Người thắng là...',
@@ -261,14 +256,14 @@ const I18N = {
     'confirm.switchToNumber':'Đang có "Vòng quay tên".\n\nChỉ có thể dùng 1 loại vòng cùng lúc. Xoá tất cả vòng quay tên hiện có và tạo Vòng quay số mới?', 'confirm.switchToWheel':'Đang có vòng loại "Quay số".\n\nChỉ có thể dùng 1 loại vòng cùng lúc. Xoá tất cả vòng quay số hiện có và tạo Vòng quay mới?', 'confirm.deleteWheel':'Xoá vòng "{name}"?', 'confirm.clearEntries':'Xoá tất cả tên trong vòng này?', 'confirm.clearResults':'Xoá lịch sử kết quả của TẤT CẢ vòng?', 'confirm.clearStorage':'Xoá SẠCH localStorage và reload?', 'confirm.templateType':'Mẫu này là loại "{type}".\n\nĐang có vòng loại khác. Xoá tất cả và tạo mẫu mới?', 'confirm.loadSession':'Load session "{name}"? Sẽ ghi đè config hiện tại.', 'confirm.deleteSession':'Xoá session "{name}"?', 'confirm.importSession':'Import {count} vòng từ file? Sẽ ghi đè hiện tại?', 'prompt.rename':'Nhập tên vòng quay:', 'prompt.renameTitle':'Đổi tên vòng'
   },
   en: {
-    'meta.title':'Spin & Win — Free Lucky Wheel and Random Picker', 'language.label':'Language',
+    'meta.title':'Spin & Win — Free Name Wheel and Random Picker', 'language.label':'Language',
     'mode.manual':'Manual', 'mode.together':'Together', 'mode.sequential':'Sequential', 'mode.spinAll':'Spin all', 'mode.manualTitle':'Spin each wheel separately', 'mode.togetherTitle':'Spin all wheels together', 'mode.sequentialTitle':'Spin in sequence, waiting for the previous wheel',
     'nav.wheel':'Wheel', 'nav.number':'Number', 'nav.range':'Range', 'nav.roller':'Roller', 'nav.templates':'Templates', 'nav.teams':'Team split', 'nav.sessions':'Sessions', 'nav.qr':'QR', 'nav.customize':'Customize', 'nav.mobileTools':'Tools', 'nav.mobileConfig':'Configure',
     'nav.theme':'Light / Dark', 'nav.fullscreen':'Fullscreen', 'nav.sound':'Sound', 'aside.currentWheel':'Wheel being edited', 'aside.rename':'Rename',
     'tabs.entries':'Entries', 'tabs.results':'Results', 'toolbar.shuffle':'Shuffle', 'toolbar.sort':'Sort', 'toolbar.open':'Open', 'toolbar.save':'Save', 'toolbar.clear':'Clear',
     'num.configure':'Detailed settings', 'entries.placeholder':'Enter names here, one name per line...\n\nAdd an image:  Name | https://image-link.png',
     'results.undo':'Undo', 'results.stats':'Statistics', 'results.clear':'Clear', 'results.export':'Export', 'results.count':'{count} results', 'warning.share':'SCREEN SHARING DETECTED — Control panel disabled',
-    'seo.title':'Free lucky wheel and random picker', 'seo.lead':'Spin & Win is an online tool for creating wheels from names or choices, picking random numbers, splitting teams and reading names with TTS. No registration is required; it is suitable for entertainment, classrooms, team building and lawful events.', 'seo.whatTitle':'What can you do with Spin & Win?', 'seo.whatText':'Create multiple wheels, enter data quickly, shuffle lists, save scenarios, share by QR and open a separate overlay for presentations or OBS.', 'seo.featuresTitle':'Key features', 'seo.featureWheel':'Random name and image wheel', 'seo.featureNumber':'Number picker from settings or a prepared list', 'seo.featureTeams':'Automatic, balanced team split', 'seo.featureExtras':'Sound, TTS, light/dark themes and QR sharing', 'seo.note':'Spin & Win is a tool for entertainment and lawful activities only. Do not use it for fraud or unlawful purposes.',
+    'seo.title':'Free name wheel and random picker', 'seo.lead':'Spin & Win is an online tool for creating wheels from names or choices, picking random numbers, splitting teams and reading names with TTS. No registration is required; it is suitable for entertainment, classrooms, team building and lawful events.', 'seo.whatTitle':'What can you do with Spin & Win?', 'seo.whatText':'Create multiple wheels, enter data quickly, shuffle lists, save scenarios, share by QR and open a separate overlay for presentations or OBS.', 'seo.featuresTitle':'Key features', 'seo.featureWheel':'Random name and image wheel', 'seo.featureNumber':'Number picker from settings or a prepared list', 'seo.featureTeams':'Automatic, balanced team split', 'seo.featureExtras':'Sound, TTS, light/dark themes and QR sharing', 'seo.note':'Spin & Win is a tool for entertainment and lawful activities only. Do not use it for fraud or unlawful purposes.',
     'policy.open':'Read usage rules', 'policy.title':'Spin & Win usage rules', 'policy.lead':'Please read the principles below. You can continue using the website whether you agree or disagree with this content.', 'policy.purposeTitle':'1. Purpose of use', 'policy.purposeText':'Spin & Win is provided for entertainment, random picker, drawing, team splitting and other lawful activities.', 'policy.prohibitedTitle':'2. Prohibited use', 'policy.prohibitedText':'Do not use the website for unlawful conduct; do not cheat, defraud or falsify results.', 'policy.responsibilityTitle':'3. User responsibility', 'policy.responsibilityText':'Users are responsible for their purpose of use, submitted content and the right to use names, images, audio or data belonging to third parties.', 'policy.resultTitle':'4. Results and decisions', 'policy.resultText':'Random results only support entertainment and event operations. Verify the result yourself and take responsibility before using it for an important decision.', 'policy.ownerTitle':'5. Website owner rights', 'policy.ownerText':'The website owner may change these rules, refuse support, restrict or stop access, and remove content that appears to violate the rules or abuse the service.', 'policy.disclaimerTitle':'6. Liability limits', 'policy.disclaimerText':'To the extent permitted by law, the website owner is not responsible for misuse, disputes between parties, user-submitted content, or interruptions caused by devices, browsers, networks or external services.', 'policy.dataTitle':'7. Browser data', 'policy.dataText':'Configuration and operational data may be stored locally in the browser. Users are responsible for shared devices, clearing browser data or losing local data.', 'policy.updateTitle':'8. Rule updates', 'policy.updateText':'These rules may be updated when needed. New content will be shown in this popup for users to review.', 'policy.footer':'These rules are an on-screen usage notice and do not replace professional legal review.', 'policy.close':'Understood, close',
     'nav.home':'Home', 'nav.deviceInfo':'Device info', 'common.saved':'Saved', 'nav.duckLink':'Duck race', 'nav.duckTitle':'Random duck race', 'common.ok':'OK', 'common.cancel':'Cancel', 'common.close':'Close', 'common.copy':'Copy', 'common.delete':'Delete', 'common.apply':'Apply', 'common.test':'Test', 'common.random':'Random',
     'result.title':'Result', 'result.remove':'Remove this name', 'result.winnersCount':'{count} winners', 'suspense.default':'The winner is...',
@@ -342,11 +337,11 @@ const PAGE_SEO_COPY = Object.freeze({
   numbers: {
     vi: {
       metaTitle: 'Quay Số Ngẫu Nhiên — Random Number Generator | Spin & Win',
-      description: 'Quay số ngẫu nhiên online miễn phí: tạo dãy số, mã hoặc danh sách kết quả để bốc thăm, chọn số may mắn và dùng trong sự kiện.',
+      description: 'Quay số ngẫu nhiên online miễn phí: tạo dãy số, mã hoặc danh sách kết quả để bốc thăm, chọn số ngẫu nhiên và dùng trong sự kiện.',
       ogTitle: 'Quay Số Ngẫu Nhiên Online | Spin & Win',
       ogDescription: 'Tạo và quay số ngẫu nhiên miễn phí cho bốc thăm, sự kiện và lớp học.',
       title: 'Quay số ngẫu nhiên online',
-      lead: 'Tạo dãy số hoặc nhập danh sách kết quả có sẵn để bốc thăm, chọn số may mắn và tổ chức hoạt động nhanh hơn.',
+      lead: 'Tạo dãy số hoặc nhập danh sách kết quả có sẵn để bốc thăm, chọn số ngẫu nhiên và tổ chức hoạt động nhanh hơn.',
       whatTitle: 'Cách dùng công cụ quay số',
       whatText: 'Chọn số chữ số, số nhóm hoặc dán danh sách mã kết quả. Công cụ sẽ quay và hiển thị kết quả trực quan ngay trên trình duyệt.',
       featuresTitle: 'Tính năng quay số',
@@ -358,11 +353,11 @@ const PAGE_SEO_COPY = Object.freeze({
     },
     en: {
       metaTitle: 'Random Number Generator — Free Online | Spin & Win',
-      description: 'Free online random number generator: create numbers, codes or a result list for drawings, lucky numbers and events.',
+      description: 'Free online random number generator: create numbers, codes or a result list for drawings, random numbers and events.',
       ogTitle: 'Free Random Number Generator | Spin & Win',
       ogDescription: 'Create and spin random numbers for drawings, events and classrooms.',
       title: 'Free online random number generator',
-      lead: 'Create a number sequence or enter a prepared result list for drawings, lucky numbers and fast event activities.',
+      lead: 'Create a number sequence or enter a prepared result list for drawings, random numbers and fast event activities.',
       whatTitle: 'How to use the number generator',
       whatText: 'Choose the digit count, number of groups, or paste a list of result codes. The tool spins and shows the result in your browser.',
       featuresTitle: 'Number generator features',
@@ -488,7 +483,7 @@ const app = {
   state: {
     wheels: [],
     activeWheelId: '',
-    spinMode: 'manual', // manual | together | sequential
+    spinMode: 'manual', 
     cfg: {
       dur:6, vol:50, tick:true, countdown:false, seqDelay:true,
       confetti:true, winSound:true, popup:true, msg:'Kết quả',
@@ -503,13 +498,13 @@ const app = {
       suspense:false, suspenseDelay:3, suspenseText:'Người thắng là...',
       winSoundType:'fanfare',
       tickSoundType:'tick',
-      adminPwd:'', // nếu set → cần nhập mật khẩu để vào admin
+      adminPwd:'', 
     },
-    sessions:{}, // {name: {wheels, cfg snapshot}}
+    sessions:{}, 
   },
   imgCache: {},
   bc:null,
-  spinning: new Set(), // set of wheelId currently spinning
+  spinning: new Set(), 
 
   icon(name, size=16){
     return `<svg class="ui-icon" width="${size}" height="${size}" style="width:${size}px;height:${size}px" viewBox="0 0 24 24" fill="none" aria-hidden="true">${ICON_PATHS[name]||ICON_PATHS.sparkles}</svg>`;
@@ -640,8 +635,7 @@ const app = {
     this.applyLanguage();
     this.save();
   },
-  // Khối nội dung SEO dài là HTML tĩnh theo từng ngôn ngữ; khi đổi ngôn ngữ tại chỗ thì lấy bản
-  // tương ứng từ trang /en/... hoặc /... để không bị lệch ngôn ngữ với phần còn lại.
+
   async syncExtendedSeo(lang){
     const el = document.querySelector('.seo-summary-extended');
     if(!el) return;
@@ -689,7 +683,7 @@ const app = {
     this.bindTabs(); this.bindKeys(); this.bindEntries(); this.bindCustomize(); this.bindMode(); this.bindLanguage(); this.bindPolicy(); this.bindMobilePanels();
     this.setupBroadcast(); this.setupScreenShareDetect();
     if(new URL(location.href).searchParams.get('admin')==='1'){
-      // Nếu có password → hỏi trước khi bật admin
+
       if(this.state.cfg?.adminPwd){
         setTimeout(()=> this.checkAdminPwd().then(ok=>{ if(ok) document.body.classList.add('admin'); }), 300);
       } else document.body.classList.add('admin');
@@ -711,12 +705,11 @@ const app = {
   toggleTheme(){
     this.state.cfg.theme = (this.state.cfg.theme==='light') ? 'dark' : 'light';
     this.applyTheme();
-    this.applyBg(); // re-apply background if using default
+    this.applyBg(); 
     this.save();
     this.toast(this.state.cfg.theme==='light' ? this.t('status.light') : this.t('status.dark'));
   },
 
-  // ---- custom background
   applyBg(){
     const bg = this.state.cfg.bg || {};
     const light = this.state.cfg.theme==='light';
@@ -751,13 +744,11 @@ const app = {
     const lang = new URL(location.href).searchParams.get('lang');
     if(lang === 'en' || lang === 'vi') this.state.cfg.language = lang;
     else if(location.pathname.startsWith('/en/')) this.state.cfg.language = 'en';
-    // Đường dẫn là nguồn chuẩn của ngôn ngữ: /spin/ luôn là tiếng Việt, /en/spin/ luôn là tiếng Anh
+
     else if(PAGE_MODE) this.state.cfg.language = 'vi';
     if(PAGE_MODE) this.syncLanguageUrl(this.getLanguage());
   },
 
-  // Đưa URL về đúng trang của ngôn ngữ đang dùng (/spin/ <-> /en/spin/), bỏ tham số ?lang cũ
-  // để canonical và link chia sẻ luôn trỏ tới bản tĩnh tương ứng.
   langPath(path, lang){
     const base = path.replace(/^\/en(?=\/|$)/, '') || '/';
     return lang === 'en' ? ('/en' + base).replace(/\/+$/, '') + '/' : base;
@@ -768,7 +759,7 @@ const app = {
     url.pathname = this.langPath(url.pathname, lang);
     if(url.href !== location.href) history.replaceState(null, '', url.href);
   },
-  // Link nội bộ giữ nguyên ngôn ngữ đang chọn (không nhảy từ /en/ về bản tiếng Việt)
+
   localizeLinks(){
     const lang = this.getLanguage();
     document.querySelectorAll('a[href^="/"]').forEach(a=>{
@@ -779,12 +770,9 @@ const app = {
     });
   },
 
-  // Restrict the app to one wheel type when the page declares a data-mode. Drops
-  // wheels of other types from stored state, seeds a fresh default of the right
-  // type, and hides UI for template/wheel-type switching.
   applyPageMode(){
     if(!PAGE_MODE) return;
-    const KIND = PAGE_MODE; // 'wheel' | 'numbers' | 'range' | 'roller'
+    const KIND = PAGE_MODE; 
     const isKind = w => (w.type||'wheel') === KIND;
     this.state.wheels = (this.state.wheels||[]).filter(isKind);
     if(!this.state.wheels.length){
@@ -794,7 +782,7 @@ const app = {
       else if(KIND==='roller')  this.state.wheels = [makeRollerWheel('Con lăn 1')];
     }
     this.state.activeWheelId = this.state.wheels[0].id;
-    // Add CSS hook so main.css can hide the type-picker/template UI when locked.
+
     document.body.classList.add('page-mode', 'page-mode-'+KIND);
   },
 
@@ -846,7 +834,6 @@ const app = {
     this._siT = setTimeout(()=>el.classList.remove('on'), 1200);
   },
 
-  // ---- wheels
   async addWheel(){
     if(this.state.wheels.some(w=>w.type && w.type!=='wheel')){
       if(!await this.confirm(this.t('confirm.switchToWheel'))) return;
@@ -869,7 +856,7 @@ const app = {
     this.renderAll(); this.save();
   },
   async addRangeWheel(){
-    // enforce single type
+
     const hasOther = this.state.wheels.some(w => w.type!=='range');
     if(hasOther){
       if(!await this.confirm(this.t('confirm.switchToRange'))) return;
@@ -885,7 +872,7 @@ const app = {
       if(!await this.confirm(this.t('confirm.switchToNumber'))) return;
       this.state.wheels = this.state.wheels.filter(w=>w.type==='numbers');
     }
-    // trigger fresh — else block below
+
     const n = this.state.wheels.filter(w=>w.type==='numbers').length+1;
     const w = makeNumWheel((this.getLanguage()==='en'?'Number wheel ':'Quay số ')+n);
     this.state.wheels.push(w); this.state.activeWheelId = w.id;
@@ -922,7 +909,6 @@ const app = {
     w.name = n; this.renderAll(true); this.save();
   },
 
-  // ---- spin mode
   bindMode(){
     const syncSpinAllButton = () => {
       const button = $('#spinAllBtn');
@@ -946,7 +932,7 @@ const app = {
         this.save();
       };
     });
-    // apply initial
+
     const cur = document.querySelector(`#modeSel button[data-mode="${this.state.spinMode}"]`);
     if(cur){ $$('#modeSel button').forEach(x=>x.classList.remove('active')); cur.classList.add('active'); }
     syncSpinAllButton();
@@ -964,7 +950,7 @@ const app = {
       }
     }
     this._batchMode = false;
-    // hiển thị popup gộp tất cả winners
+
     if(this.state.cfg.popup && this._batchWinners.length){
       this.showCombinedResult(this._batchWinners);
     }
@@ -1000,7 +986,6 @@ const app = {
     const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='batch-results.csv'; a.click();
   },
 
-  // ---- entries (active wheel)
   bindEntries(){
     const ta = $('#entriesText');
     let t;
@@ -1029,7 +1014,7 @@ const app = {
     const isNum = w.type==='numbers';
     const isRange = w.type==='range';
     const isSpecial = isNum || isRange;
-    // toggle toolbars
+
     const wt = $('#wheelToolbar'), nt = $('#numToolbar');
     if(wt) wt.hidden = isSpecial;
     if(nt) nt.hidden = !isSpecial;
@@ -1050,7 +1035,7 @@ const app = {
       ta.style.opacity = '.6';
     } else {
       const nEntries = w.entries?.length || 0;
-      // Performance: nếu quá lớn, không đổ ra textarea (tránh treo browser)
+
       if(nEntries > 5000){
         ta.disabled = true;
         ta.style.opacity = '.7';
@@ -1070,7 +1055,7 @@ const app = {
     const isNum = w?.type==='numbers';
     document.body.classList.toggle('mode-numbers', !!isNum);
     document.body.classList.toggle('mode-wheels', !isNum);
-    // update tab label
+
     const entryTab = document.querySelector('.tab-bar button[data-tab="entries"]');
     if(entryTab){
       const cnt = entryTab.querySelector('.count');
@@ -1080,15 +1065,14 @@ const app = {
   },
   openActiveNumConfig(){ const w = this.activeWheel(); if(w?.type==='numbers') this.openNumConfig(w.id); },
 
-  // ==== Team Splitter ====
   openTeamSplit(){
     $('#teamSplitModal').classList.add('on');
-    // pre-fill từ active wheel nếu có
+
     const w = this.activeWheel();
     if(w?.type!=='numbers' && w?.entries?.length){
       $('#tsNames').value = w.entries.map(e=>e.name).join('\n');
     }
-    // bind mode toggle
+
     $$('input[name="tsMode"]').forEach(r=>{
       r.onchange = ()=>{ $('#tsNumLabel').textContent = this.t(r.value==='teams'?'teams.count':'teams.people'); };
     });
@@ -1104,17 +1088,17 @@ const app = {
     if(mode==='teams'){ teamCount = num; }
     else { teamCount = Math.ceil(names.length/num); }
     if(teamCount<1) teamCount=1;
-    // custom team names
+
     let teamNames = $('#tsTeamNames').value.split(/[,;]/).map(s=>s.trim()).filter(Boolean);
     while(teamNames.length < teamCount) teamNames.push(this.t('teams.teamNameDefault',{letter:String.fromCharCode(65+teamNames.length)}));
     teamNames = teamNames.slice(0, teamCount);
-    // shuffle names
+
     const arr = [...names];
     for(let i=arr.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [arr[i],arr[j]]=[arr[j],arr[i]]; }
-    // distribute round-robin
+
     const teams = Array.from({length:teamCount},()=>[]);
     arr.forEach((n,i)=> teams[i%teamCount].push(n));
-    // render
+
     const colors = ['#4f6df5','#EA4335','#FBBC04','#34A853','#7c3aed','#ec4899','#f97316','#06b6d4','#84cc16','#eab308'];
     this._tsLastResult = teams.map((t,i)=>`${teamNames[i]}: ${t.join(', ')}`).join('\n');
     $('#tsResult').style.display = 'block';
@@ -1133,13 +1117,12 @@ const app = {
     navigator.clipboard.writeText(this._tsLastResult).then(()=> this.toast(this.t('status.copied')));
   },
 
-  // ==== Drumroll audio for suspense ====
   playDrumroll(){
     if(this.state.cfg.mute) return;
     try{
       const ctx = this.audioCtx = this.audioCtx || new (window.AudioContext||window.webkitAudioContext)();
       const dur = (this.state.cfg.suspenseDelay||3);
-      // low freq bass roll via noise-like square waves
+
       const vol = (this.state.cfg.vol||50)/100 * .05;
       let t = ctx.currentTime;
       const end = t + dur;
@@ -1153,7 +1136,6 @@ const app = {
     }catch{}
   },
 
-  // ==== Sessions ====
   openSessions(){
     this.renderSessions();
     $('#sessionsModal').classList.add('on');
@@ -1234,11 +1216,10 @@ const app = {
     inp.click();
   },
 
-  // ==== QR Share ====
   openQR(){
     const url = this.buildShareURL();
     $('#qrUrl').value = url;
-    // draw QR using qr-generator library via API (google chart deprecated, use api.qrserver.com)
+
     const box = $('#qrBox');
     box.innerHTML = `<img src="https://api.qrserver.com/v1/create-qr-code/?size=280x280&data=${encodeURIComponent(url)}" alt="QR" style="max-width:100%;height:auto" onerror="this.parentElement.innerHTML='<div style=color:#EA4335;text-align:center>'+app.t('qr.error')+'</div>'">`;
     $('#qrModal').classList.add('on');
@@ -1246,14 +1227,13 @@ const app = {
   closeQR(){ $('#qrModal').classList.remove('on'); },
   copyQRUrl(){ navigator.clipboard.writeText($('#qrUrl').value).then(()=>this.toast(this.t('status.copiedQr'))); },
   buildShareURL(){
-    // encode current wheel entries as query param
+
     const w = this.activeWheel();
     if(!w || w.type==='numbers') return location.origin+location.pathname;
     const arr = w.entries.map(e=>e.name);
     return location.origin+location.pathname+'?d='+btoa(encodeURIComponent(JSON.stringify(arr)).replace(/%([0-9A-F]{2})/g,(m,p)=>String.fromCharCode('0x'+p)));
   },
 
-  // ==== DevTools detection heuristic (disabled to prevent false positives on window resize/sidebars) ====
   _startDevToolsDetection(){},
   showDevToolsWarning(){
     if(document.getElementById('devToolsBlock')) return;
@@ -1283,23 +1263,22 @@ const app = {
     try{ document.body.style.overflow=''; }catch{}
   },
 
-  // ==== Client Info & Benchmark ====
   getClientInfo(){
     const nav = navigator;
     const ua = nav.userAgent;
     const browser = /Firefox\/(\d+)/.exec(ua)?.[0] || /Edg\/(\d+)/.exec(ua)?.[0] || /Chrome\/(\d+)/.exec(ua)?.[0] || /Safari\/(\d+)/.exec(ua)?.[0] || 'Unknown';
     const os = /Windows NT ([\d.]+)/.exec(ua)?.[0] || /Mac OS X ([\d_.]+)/.exec(ua)?.[0] || /Android (\d+)/.exec(ua)?.[0] || /iPhone OS ([\d_]+)/.exec(ua)?.[0] || 'Unknown';
-    // Storage estimate
+
     let storageUsed = 0;
     try{
       for(let i=0;i<localStorage.length;i++){
         const k = localStorage.key(i);
-        storageUsed += (k.length + (localStorage.getItem(k)?.length||0)) * 2; // UTF-16
+        storageUsed += (k.length + (localStorage.getItem(k)?.length||0)) * 2; 
       }
     }catch{}
-    // Heuristic: browser localStorage cap ~5MB (Chrome/Edge/FF), 10MB (Safari desktop)
+
     const storageMax = /Safari/.test(ua) && !/Chrome/.test(ua) ? 10*1024*1024 : 5*1024*1024;
-    // Current wheels usage
+
     const wheelStats = this.state.wheels.map(w=>{
       const size = JSON.stringify(w).length * 2;
       let items = 0;
@@ -1317,7 +1296,7 @@ const app = {
       online: nav.onLine,
       storageUsed, storageMax,
       wheelStats,
-      // performance.memory (Chrome only)
+
       jsHeap: performance.memory ? {
         used: performance.memory.usedJSHeapSize,
         total: performance.memory.totalJSHeapSize,
@@ -1333,14 +1312,14 @@ const app = {
     return (b/1024/1024/1024).toFixed(2)+' GB';
   },
   recommendMax(info){
-    // RAM ước tính (GB) — mặc định 4 nếu không lấy được
+
     const ram = info.ram || 4;
     const cores = info.cores || 2;
-    // Base: 100k items/GB RAM cho wheel type (canvas downsample nên chịu tốt)
-    const wheelMax = Math.floor(ram * 250000); // downsample lên đến 500 slices, N tùy ý
-    const rollerMax = Math.floor(ram * 200000); // strip 60 items cố định
-    const numberMax = 11; // digitCount max cố định
-    const rangeMax = ram * 1000000; // range 0-N chỉ dùng random, không lưu N items
+
+    const wheelMax = Math.floor(ram * 250000); 
+    const rollerMax = Math.floor(ram * 200000); 
+    const numberMax = 11; 
+    const rangeMax = ram * 1000000; 
     return {wheel: wheelMax, roller: rollerMax, number: numberMax, range: rangeMax};
   },
   openClientInfo(){
@@ -1449,15 +1428,15 @@ const app = {
     const sizes = [1000, 10000, 100000, 1000000];
     const results = [];
     for(const n of sizes){
-      // Test 1: create array + winner pick
+
       const t0 = performance.now();
       const arr = new Array(n);
       for(let i=0;i<n;i++) arr[i] = {id:i, name:'Item '+i};
       const t1 = performance.now();
-      // Test 2: random pick 100 times
+
       for(let i=0;i<100;i++) Math.floor(Math.random()*n);
       const t2 = performance.now();
-      // Test 3: JSON stringify + parse
+
       let jsonMs = 0;
       try{
         const j0 = performance.now();
@@ -1468,7 +1447,7 @@ const app = {
       results.push({n, createMs:t1-t0, pickMs:t2-t1, jsonMs, jsonKB:JSON.stringify(arr[0]).length*n/1024});
       await new Promise(r=>setTimeout(r,10));
     }
-    // render
+
     let html = `<h4 style="margin:0 0 8px;font-size:14px">${this.icon('rocket',16)} Kết quả benchmark</h4>`;
     html += '<div style="background:var(--panel2);border-radius:8px;overflow:hidden;font-size:12px">';
     html += '<div style="display:grid;grid-template-columns:80px 1fr 1fr 1fr;padding:8px 12px;background:rgba(0,0,0,.2);font-weight:600;color:var(--muted)"><span>N items</span><span style="text-align:right">Create</span><span style="text-align:right">100 picks</span><span style="text-align:right">JSON r/w</span></div>';
@@ -1483,7 +1462,7 @@ const app = {
       </div>`;
     });
     html += '</div>';
-    // recommendation
+
     const best = results.filter(r=>r.createMs<500 && r.jsonMs<1000 && r.jsonMs>0).slice(-1)[0];
     if(best){
       html += `<div style="margin-top:10px;padding:10px 12px;background:linear-gradient(135deg,rgba(34,197,94,.15),rgba(34,197,94,.05));border:1px solid rgba(34,197,94,.35);border-radius:8px;font-size:12px;color:#22c55e"><b>${this.icon('circle-check',13)} Máy này chạy tốt tới ${best.n.toLocaleString()} items</b> — spin và save đều <1s.</div>`;
@@ -1493,12 +1472,10 @@ const app = {
     res.innerHTML = html;
   },
 
-  // ==== Overlay mode ====
   overlayURL(){ return location.origin+location.pathname+'?overlay=1'; },
   openOverlay(){ window.open(this.overlayURL(),'_blank','width=800,height=800'); this.toast(this.t('status.openedOverlay')); },
   copyOverlayURL(){ navigator.clipboard.writeText(this.overlayURL()).then(()=>this.toast(this.t('status.copiedOverlay'))); },
 
-  // ==== Screenshot wheel ====
   _wheelCanvas(){
     const w = this.activeWheel(); if(!w || w.type==='numbers'){ this.toast(this.t('status.onlyNameWheel')); return null; }
     return document.querySelector(`.wheel-canvas[data-w="${w.id}"]`);
@@ -1525,7 +1502,6 @@ const app = {
     }catch(e){ this.toast(this.t('status.error',{error:e.message})); }
   },
 
-  // ==== Admin password lock ====
   saveAdminPwd(){
     const inp = $('#cfg-adminPwd');
     this.state.cfg.adminPwd = inp.value;
@@ -1534,8 +1510,8 @@ const app = {
   },
   async checkAdminPwd(){
     const pwd = this.state.cfg?.adminPwd;
-    if(!pwd) return true; // không khoá
-    if(this._adminUnlocked) return true; // đã unlock trong session này
+    if(!pwd) return true; 
+    if(this._adminUnlocked) return true; 
     const entered = await this.prompt(this.t('admin.password'), '', this.t('dialog.adminAuth'));
     if(entered === pwd){ this._adminUnlocked = true; return true; }
     if(entered !== null) this.toast(this.t('status.wrongPassword'));
@@ -1614,13 +1590,11 @@ const app = {
     const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='all-results.csv'; a.click();
   },
 
-  // ---- winner picker
   pickWinnerIdx(w){
     const n = w.entries.length; if(!n) return -1;
     return Math.floor(Math.random()*n);
   },
 
-  // ---- spin (per wheel)
   async spin(wheelId){
     const w = wheelId ? this.findWheel(wheelId) : this.activeWheel();
     if(!w) return;
@@ -1648,7 +1622,7 @@ const app = {
     if(w.results.length>500) w.results.length=500;
     if(this.state.cfg.removeWin){ w.entries.splice(idx,1); if(w.id===this.state.activeWheelId){ this.syncEntriesText(); this.renderWheel(w); } }
     this.renderResults();
-    // winner badge on card
+
     this.showWinnerBadge(w.id, winner.name);
     if(this._batchMode){
       this._batchWinners.push({name:winner.name, wheelName:w.name});
@@ -1658,7 +1632,7 @@ const app = {
     this.broadcast('result',{name:winner.name, wheelName:w.name});
     this.save();
   },
-  // ---- range spin (dải số 0-N)
+
   async spinRange(w){
     if(this.spinning.has(w.id)) return;
     this.spinning.add(w.id);
@@ -1667,7 +1641,7 @@ const app = {
     finally{ this.spinning.delete(w.id); }
   },
   async _doSpinRange(w){
-    // decide target
+
     const step = Math.abs(w.rangeStep)||1;
     const min = Math.min(w.rangeMin, w.rangeMax), max = Math.max(w.rangeMin, w.rangeMax);
     const stepCount = Math.floor((max-min)/step) + 1;
@@ -1676,7 +1650,7 @@ const app = {
       return +(min + idx*step).toFixed(w.rangeDecimals||10);
     };
     let target = randomTarget();
-    // clamp to range
+
     target = Math.max(min, Math.min(max, target));
 
     const dur = this.state.cfg.dur || 6;
@@ -1686,7 +1660,6 @@ const app = {
     cont?.classList.add('spinning');
     if(this.state.cfg.tick && !this.state.cfg.mute) this.playTick(dur);
 
-    // Animate: rapid shuffle → slow → land target
     const start = performance.now();
     let lastFlash = 0;
     let lastValue = min + Math.random()*(max-min);
@@ -1698,9 +1671,9 @@ const app = {
           resolve();
           return;
         }
-        // Phase 1 (0-70%): rapid random flash — interval increases exponentially (slows down)
+
         if(t < 0.72){
-          // interval từ 30ms → 400ms
+
           const interval = 30 + Math.pow(t/0.72, 2)*370;
           if(now - lastFlash > interval){
             lastValue = min + Math.random()*(max-min);
@@ -1708,7 +1681,7 @@ const app = {
             lastFlash = now;
           }
         } else {
-          // Phase 2 (70-100%): smooth converge from lastValue → target with ease-out
+
           const p = (t-0.72)/0.28;
           const eased = 1 - Math.pow(1-p, 3);
           const v = lastValue + (target - lastValue)*eased;
@@ -1731,7 +1704,6 @@ const app = {
     this.save();
   },
 
-  // ---- number spin
   async spinNumbers(w){
     if(this.spinning.has(w.id)) return;
     this.spinning.add(w.id);
@@ -1748,9 +1720,9 @@ const app = {
     const chars = this.numChars(w);
     if(!chars || !chars.length){ this.toast(this.t('status.invalidChars')); return; }
     const range = chars.length;
-    // decide target group indices (index into chars, not raw digit)
-    let targetGroups = null; // array of arrays of indices
-    // helper: convert string to per-column indices, padding to digitCount
+
+    let targetGroups = null; 
+
     const strToIdx = (str) => {
       const arr = this.graphemes(str);
       const idx = [];
@@ -1768,7 +1740,7 @@ const app = {
     if(!targetGroups){
       targetGroups = [];
       if(w.numPool && w.numPool.length){
-        // pick từ pool
+
         for(let g=0;g<w.count;g++){
           const pick = w.numPool[Math.floor(Math.random()*w.numPool.length)];
           targetGroups.push(strToIdx(pick));
@@ -1797,7 +1769,7 @@ const app = {
 
     const totalCols = w.count * w.digitCount;
     const style = w.spinStyle || 'stagger';
-    // build ordered list of (g,i,targetIdx,strip)
+
     const cols = [];
     for(let g=0; g<w.count; g++){
       for(let i=0; i<w.digitCount; i++){
@@ -1832,14 +1804,14 @@ const app = {
     };
 
     if(style === 'sequential'){
-      // từng cột 1: quay xong mới đến cột kế
+
       const perCol = dur / totalCols;
       for(const col of cols) await spinOne(col, Math.max(0.8, perCol));
     } else if(style === 'together'){
-      // tất cả cùng lúc, dừng cùng thời điểm
+
       await Promise.all(cols.map(col => spinOne(col, dur)));
     } else {
-      // stagger (mặc định)
+
       const promises = cols.map((col, idx) => spinOne(col, dur * (0.55 + 0.45*(idx+1)/totalCols)));
       await Promise.all(promises);
     }
@@ -1865,7 +1837,7 @@ const app = {
     el.innerHTML = '<img class="winner-cup-image" src="assets/img/cup.png" alt="" aria-hidden="true">';
     el.append(document.createTextNode(' '+name));
     card.querySelector('.wheel-stage').appendChild(el);
-    // Winner glow spotlight
+
     const inner = document.querySelector(`[data-inner="${wheelId}"]`);
     if(inner){ inner.classList.remove('winner-glow'); void inner.offsetWidth; inner.classList.add('winner-glow'); setTimeout(()=>inner.classList.remove('winner-glow'), 6100); }
   },
@@ -1901,12 +1873,11 @@ const app = {
   },
   async countdown(){ for(const n of [3,2,1]){ this.toast(String(n)); await new Promise(r=>setTimeout(r,700)); } },
 
-  // ---- audio
   audioCtx:null,
   playTick(dur){
     if(this.state.cfg.mute) return;
     const type = this.state.cfg.tickSoundType || 'tick';
-    // Custom uploaded / URL
+
     if(type==='custom' && this.state.cfg.customTickSound){
       const a = this.playCustomAudio(this.state.cfg.customTickSound, true);
       if(a){ setTimeout(()=>this.stopCustomAudio(this.state.cfg.customTickSound), dur*1000); return; }
@@ -1937,13 +1908,13 @@ const app = {
           break;
         }
         case 'woosh': {
-          // sweeping wind, low-to-high pitch swelling then fade
+
           const src = ctx.createBufferSource();
           const buf = ctx.createBuffer(1, ctx.sampleRate*dur, ctx.sampleRate);
           const data = buf.getChannelData(0);
           for(let i=0;i<data.length;i++){
             const p = i/data.length;
-            const env = 4*p*(1-p); // parabolic envelope peaks middle
+            const env = 4*p*(1-p); 
             data[i] = (Math.random()*2-1) * env * .5;
           }
           src.buffer = buf;
@@ -1957,14 +1928,14 @@ const app = {
           break;
         }
         case 'race': {
-          // Engine revving - decreasing frequency
+
           const o = ctx.createOscillator(), g = ctx.createGain();
           o.type = 'sawtooth';
           o.frequency.setValueAtTime(200, now);
           o.frequency.exponentialRampToValueAtTime(60, now+dur);
           g.gain.setValueAtTime(vol*1.5, now); g.gain.exponentialRampToValueAtTime(.001, now+dur);
           o.connect(g).connect(ctx.destination); o.start(now); o.stop(now+dur);
-          // secondary harmonic
+
           const o2 = ctx.createOscillator(), g2 = ctx.createGain();
           o2.type = 'square';
           o2.frequency.setValueAtTime(120, now);
@@ -1974,13 +1945,13 @@ const app = {
           break;
         }
         case 'roulette': {
-          // ball rolling: sine wave with slight frequency wobble slowing down
+
           let t = now, iv = .04;
           while(t<end){ tone(1200 - (t-now)*100, t, .06, vol*.6, 'sine'); t+=iv; iv*=1.04; }
           break;
         }
         case 'drum': {
-          // continuous drum roll
+
           let t = now;
           while(t<end){
             noise(t, .03, vol*1.2);
@@ -1989,7 +1960,7 @@ const app = {
           break;
         }
         case 'bell': {
-          // ding-dong descending bells
+
           let t = now, iv = .08;
           let freqs = [1200, 900, 660, 495, 370, 275];
           let i = 0;
@@ -2010,12 +1981,11 @@ const app = {
   },
   previewTickSound(){ this.playTick(1.5); },
 
-  // ==== Custom audio player ====
   _audioEl:{},
   playCustomAudio(url, loop=false){
     if(!url) return null;
     try{
-      // reuse element for same url
+
       let a = this._audioEl[url];
       if(!a){
         a = new Audio(url);
@@ -2120,7 +2090,7 @@ const app = {
           [523,659,784,1047,1319].forEach((f,i)=> tone(f, now+i*.08, .5, vol));
           break;
         case 'applause': {
-          // white noise burst → clapping
+
           const bufSize = ctx.sampleRate * 1.5;
           const buf = ctx.createBuffer(1, bufSize, ctx.sampleRate);
           const data = buf.getChannelData(0);
@@ -2133,7 +2103,7 @@ const app = {
           src.connect(g).connect(ctx.destination); src.start(now);
           break;
         }
-        case 'arcade': // arcade jingle
+        case 'arcade': 
           [660,880,1100,880,660,880,1320].forEach((f,i)=> tone(f, now+i*.09, .12, vol, 'square'));
           break;
         case 'ding':
@@ -2141,11 +2111,11 @@ const app = {
           tone(2640, now+.02, .5, vol*.7, 'sine');
           tone(3520, now+.04, .8, vol*.5, 'sine');
           break;
-        case 'coin': // classic Mario coin
+        case 'coin': 
           tone(988, now, .1, vol, 'square');
           tone(1319, now+.08, .3, vol, 'square');
           break;
-        case 'laser': // sci-fi win
+        case 'laser': 
           for(let i=0;i<8;i++){ tone(400+i*300, now+i*.04, .1, vol*.8, 'sawtooth'); }
           tone(2000, now+.4, .5, vol, 'sine');
           break;
@@ -2160,14 +2130,13 @@ const app = {
     this.previewWinSound();
   },
   previewWinSound(){
-    // temporarily enable winSound if muted
+
     const wasOn = this.state.cfg.winSound;
     this.state.cfg.winSound = true;
     this.playWin();
     this.state.cfg.winSound = wasOn;
   },
 
-  // ---- rendering
   renderAll(animate=false){
     this.renderGrid(animate);
     this.renderPicker();
@@ -2200,7 +2169,7 @@ const app = {
       else if(w.type==='roller') this.renderRollerStrip(w);
       else this.renderWheel(w);
     });
-    // observe resize to re-fit slot sizes
+
     if(!this._resizeBound){
       this._resizeBound = true;
       window.addEventListener('resize', ()=>{
@@ -2291,7 +2260,7 @@ const app = {
     strip._itemSize = itemSize;
     strip._vpSize = vpSize;
     strip._dir = dir;
-    // Initial display: 3 items (or last winner if exists)
+
     const last = w.results?.[0];
     let centerIdx = 0;
     if(last && last.id){
@@ -2300,23 +2269,22 @@ const app = {
     }
     this._buildRollerStrip(w, strip, centerIdx, 0);
   },
-  // Xây strip 60 items (30 trước + target + 29 sau) — không phụ thuộc N
+
   _buildRollerStrip(w, strip, targetIdx, cyclesBefore){
     const palette = PALETTES[w.palette] || PALETTES.google;
     const n = w.entries.length;
     const dir = strip._dir || 'horizontal';
     const itemSize = strip._itemSize;
-    const before = 30 + cyclesBefore * 30; // items trước target
-    const after = 30; // items sau target (cho padding)
-    // Sample: [random_before]...target...[random_after]
-    // Với N nhỏ, cycle qua entries; N lớn → random
+    const before = 30 + cyclesBefore * 30; 
+    const after = 30; 
+
     let html = '';
     const total = before + 1 + after;
     for(let i=0;i<total;i++){
       let entryIdx;
       if(i === before){ entryIdx = targetIdx; }
       else {
-        // pseudo-random for smooth scroll feel, cycle for small N
+
         if(n <= 100) entryIdx = ((targetIdx - before + i) % n + n) % n;
         else entryIdx = Math.floor(Math.random()*n);
       }
@@ -2329,7 +2297,7 @@ const app = {
       html += `<div class="roller-item${winnerClass}" style="${style}"><span>${this.esc(e.name)}</span></div>`;
     }
     strip.innerHTML = html;
-    strip._targetSlot = before; // index của target trong strip
+    strip._targetSlot = before; 
     strip._total = total;
   },
   _setRollerPos(strip, dir, pxOffset, vpSize, itemSize, animate){
@@ -2346,7 +2314,7 @@ const app = {
   },
   async _doSpinRoller(w){
     if(!w.entries?.length){ this.toast(this.t('status.emptyList')); return; }
-    // pick winner
+
     const idx = Math.floor(Math.random()*w.entries.length);
     const winner = w.entries[idx];
 
@@ -2358,23 +2326,21 @@ const app = {
     const vpSize = dir==='horizontal' ? vp.clientWidth : vp.clientHeight;
     const itemSize = strip._itemSize || Math.floor(vpSize/3);
 
-    // Build strip finite: [random x N + target + random x M] — độc lập kích thước entries
-    const cyclesBefore = 2 + Math.floor(Math.random()*2); // 2-3 để scroll dài hơn
+    const cyclesBefore = 2 + Math.floor(Math.random()*2); 
     this._buildRollerStrip(w, strip, idx, cyclesBefore);
     const targetSlot = strip._targetSlot;
-    // Vị trí đầu strip = slot 0, cuối = _total - 1
-    // Đặt strip sao cho lúc đầu SHOW slot 0-2 (đầu strip) rồi trượt về targetSlot ở center
+
     const startPx = 0;
     const jitter = (Math.random()-0.5) * itemSize * 0.3;
     const targetPx = targetSlot * itemSize + jitter;
 
     const dur = this.state.cfg.dur || 6;
     if(this.state.cfg.tick && !this.state.cfg.mute) this.playTick(dur);
-    // Set startPx với transition=none
+
     strip.style.transition = 'none';
     this._setRollerPos(strip, dir, startPx, vpSize, itemSize, false);
     strip.offsetHeight;
-    // Animate về targetPx
+
     requestAnimationFrame(()=>{
       strip.style.transition = `transform ${dur}s cubic-bezier(.15,.65,.2,1)`;
       requestAnimationFrame(()=>{
@@ -2382,7 +2348,7 @@ const app = {
       });
     });
     await new Promise(r=>setTimeout(r, dur*1000+300));
-    // snap chính xác không jitter
+
     strip.style.transition = 'none';
     this._setRollerPos(strip, dir, targetSlot*itemSize, vpSize, itemSize, false);
     strip.offsetHeight;
@@ -2451,9 +2417,9 @@ const app = {
     this.renderGrid(); this.save();
   },
   openRangeConfig(id){
-    // simple prompt for advanced options
+
     const w = this.findWheel(id); if(!w) return;
-    // TODO: full modal — for now use prompt
+
     this.prompt(this.t('range.decimalsPrompt'), String(w.rangeDecimals||0), this.t('range.configure')).then(v=>{
       if(v==null) return;
       w.rangeDecimals = Math.max(0, Math.min(10, parseInt(v)||0));
@@ -2500,11 +2466,11 @@ const app = {
         return [...seg.segment(s)].map(x=>x.segment);
       }
     }catch{}
-    // fallback regex for common emoji sequences (ZWJ, variation selector, keycap)
+
     return Array.from(s.match(/(\P{M}\p{M}*|\p{Emoji_Presentation}(?:️⃣)?|.)/gu) || []);
   },
   numChars(w){
-    // Nếu dùng danh sách cố định → union tất cả graphemes trong pool + pad char
+
     if(w.numPool && w.numPool.length){
       const set = new Set();
       for(const s of w.numPool){
@@ -2542,7 +2508,7 @@ const app = {
     }
     cont.innerHTML = groups.join('');
     this.fitSlotSize(w, cont);
-    // apply last result
+
     const last = w.results?.[0];
     if(last && last.digitIdx){
       last.digitIdx.forEach((groupIdx, g)=>{
@@ -2561,14 +2527,14 @@ const app = {
   fitSlotSize(w, cont){
     cont = cont || document.querySelector(`.slot-container[data-slot="${w.id}"]`);
     if(!cont) return;
-    // Đo width khả dụng
-    const availW = cont.clientWidth - 32; // trừ padding
+
+    const availW = cont.clientWidth - 32; 
     if(availW<=0) { requestAnimationFrame(()=>this.fitSlotSize(w)); return; }
     const totalCols = w.count * w.digitCount;
-    const gapPerCol = 4; // gap giữa các column
-    const groupPad = 16; // padding của .slot-group
+    const gapPerCol = 4; 
+    const groupPad = 16; 
     const groupCount = w.count;
-    const sepW = groupCount>1 ? (groupCount-1)*30 : 0; // wall for × separators
+    const sepW = groupCount>1 ? (groupCount-1)*30 : 0; 
     const gapsW = totalCols * gapPerCol + groupCount*groupPad;
     const perCol = Math.max(22, Math.min(64, Math.floor((availW - sepW - gapsW) / totalCols)));
     const h = Math.round(perCol / 0.72);
@@ -2578,11 +2544,11 @@ const app = {
     cont.style.setProperty('--slot-font', fontSize+'px');
     cont.querySelectorAll('.slot-strip').forEach(s=>{
       s._h = h;
-      // reapply position with new h
+
       if(s._pos != null){ s.style.transition='none'; s.style.transform=`translateY(-${(s._pos%1===0?s._pos:0)*h}px)`; }
     });
   },
-  // Render 1 ô của slot strip — nếu là ký tự xúc xắc unicode thì vẽ SVG đẹp
+
   renderSlotCell(d, color){
     const diceMap = {'⚀':1,'⚁':2,'⚂':3,'⚃':4,'⚄':5,'⚅':6};
     const n = diceMap[d];
@@ -2590,7 +2556,7 @@ const app = {
     return `<div>${this.esc(d)}</div>`;
   },
   diceSVG(n, color='#333'){
-    // dot positions in 3x3 grid (indices 0-8)
+
     const patterns = {
       1: [4],
       2: [0, 8],
@@ -2604,7 +2570,7 @@ const app = {
     let svg = `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">`;
     svg += `<defs><linearGradient id="dg${n}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#f0f0f5"/></linearGradient></defs>`;
     svg += `<rect x="4" y="4" width="92" height="92" rx="18" ry="18" fill="url(#dg${n})" stroke="rgba(0,0,0,.12)" stroke-width="1.5"/>`;
-    // subtle inner shadow
+
     svg += `<rect x="6" y="6" width="88" height="88" rx="16" ry="16" fill="none" stroke="rgba(0,0,0,.06)" stroke-width="1"/>`;
     dots.forEach(idx => {
       const [x,y] = positions[idx];
@@ -2630,7 +2596,7 @@ const app = {
     if(key==='digitMin' || key==='digitMax') val = Math.max(0, Math.min(9, val));
     w[key] = val;
     if(w.digitMin > w.digitMax) w.digitMin = w.digitMax;
-    // resize color array
+
     while(w.digitColors.length < w.digitCount) w.digitColors.push(DIGIT_COLORS[w.digitColors.length%DIGIT_COLORS.length]);
     this.renderGrid(); this.save();
   },
@@ -2639,7 +2605,6 @@ const app = {
     w.digitColors[i] = color; this.renderNumSlots(w); this.save();
   },
 
-  // ==== Number wheel detailed config ====
   _numCfgId:null,
   openNumConfig(id){
     const w = this.findWheel(id); if(!w || w.type!=='numbers') return;
@@ -2726,7 +2691,7 @@ const app = {
       <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:16px;padding-top:14px;border-top:1px solid var(--border)">
          <button class="mbtn ghost" onclick="app.closeNumConfig()">${this.icon('x',15)} ${this.t('common.close')}</button>
       </div>`;
-    // bind inputs
+
     $('#numConfigBody').querySelectorAll('[data-nc]').forEach(el=>{
       const k = el.dataset.nc;
       const handler = ()=>{
@@ -2782,7 +2747,7 @@ const app = {
   setSpinStyle(style){
     const w = this.findWheel(this._numCfgId); if(!w) return;
     w.spinStyle = style; this.save();
-    this.openNumConfig(w.id); // re-render to update active state
+    this.openNumConfig(w.id); 
   },
   applyNumPool(){
     const w = this.findWheel(this._numCfgId); if(!w) return;
@@ -2790,10 +2755,10 @@ const app = {
     const list = txt.split('\n').map(s=>s.trim()).filter(Boolean);
     if(!list.length){ this.toast(this.t('status.emptyList')); return; }
     w.numPool = list;
-    // auto compute digitCount = max grapheme length
+
     const maxLen = Math.max(...list.map(s=>this.graphemes(s).length));
     w.digitCount = Math.max(1, Math.min(11, maxLen));
-    // pad char = space
+
     w.padChar = ' ';
     this.renderGrid(); this.save(); this.openNumConfig(w.id);
     this.toast(this.t('status.applyValues',{count:list.length,maxLen}));
@@ -2821,20 +2786,20 @@ const app = {
     }
     const p = PALETTES[w.palette]||PALETTES.google;
     const cfg = this.state.cfg;
-    // Perf: nếu N cực lớn → downsample display xuống MAX_SLICES, giữ nguyên winner logic
+
     const MAX_SLICES = 500;
     const displayN = Math.min(n, MAX_SLICES);
     const arc = Math.PI*2/displayN;
     const heavy = n>200;
     const superHeavy = n>5000;
     for(let i=0;i<displayN;i++){
-      // Với heavy, không lấy entry cụ thể (bỏ label/image), chỉ tô màu
+
       const start = i*arc - Math.PI/2, end = start+arc;
       ctx.beginPath(); ctx.moveTo(cx,cy); ctx.arc(cx,cy,r,start,end); ctx.closePath();
       ctx.fillStyle = p[i%p.length]; ctx.fill();
       if(cfg.showBorder && !heavy){ ctx.lineWidth=2; ctx.strokeStyle='rgba(255,255,255,.9)'; ctx.stroke(); }
       if(!superHeavy && arc>.04){
-        // Với display downsample, ánh xạ i → entry gốc
+
         const entryIdx = Math.floor(i * n / displayN);
         const e = w.entries[entryIdx];
         const mid = start+arc/2;
@@ -2854,7 +2819,7 @@ const app = {
       }
     }
     ctx.beginPath(); ctx.arc(cx,cy,r,0,Math.PI*2); ctx.lineWidth=5; ctx.strokeStyle='rgba(0,0,0,.15)'; ctx.stroke();
-    // Overlay text hiển thị số lượng khi downsample
+
     if(n > MAX_SLICES){
       ctx.fillStyle='rgba(255,255,255,.9)';
       ctx.font=`bold 14px -apple-system,sans-serif`;
@@ -2913,12 +2878,11 @@ const app = {
   },
   esc(s){ return String(s).replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); },
 
-  // ---- customize
   openCustomize(){ this.bindCustomize(); this.bindBg(); this.bindCustomAudioInputs(); $('#customizeModal').classList.add('on'); },
 
   bindBg(){
     const bg = this.state.cfg.bg = this.state.cfg.bg || {type:'preset',preset:'default',overlay:0};
-    // render presets
+
     const pre = $('#bgPresets');
     pre.innerHTML = Object.entries(BG_PRESETS).map(([k,v])=>
       `<button class="sbtn" data-bg="${k}" style="background:${v.css};color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.6);border-color:transparent;min-width:110px">${this.icon(v.icon,14)}${this.t('background.'+k)}</button>`
@@ -2926,7 +2890,7 @@ const app = {
     pre.querySelectorAll('[data-bg]').forEach(b=>{
       b.onclick = ()=>{ bg.type='preset'; bg.preset=b.dataset.bg; $('#bg-type').value='preset'; this.applyBg(); this.save(); this.showBgRow(); };
     });
-    // bind controls
+
     $('#bg-type').value = bg.type||'preset';
     $('#bg-type').onchange = e => { bg.type = e.target.value; this.showBgRow(); this.applyBg(); this.save(); };
     $('#bg-color1').value = bg.color1||'#171b21';
@@ -2976,7 +2940,7 @@ const app = {
     bind('msg','msg');
     bind('ttsRate','ttsRate',v=>(+v).toFixed(1));
     bind('autoSpinDelay','autoSpinDelay',v=>v+'s');
-    // load TTS voices
+
     if(window.speechSynthesis){
       const loadVoices = ()=>{
         const voices = speechSynthesis.getVoices();
@@ -2991,9 +2955,8 @@ const app = {
   },
   setPalette(p){ this.activeWheel().palette=p; this.renderWheel(this.activeWheel()); this.save(); this.toast('🎨 '+this.t('look.'+p)); },
 
-  // ---- result modal
   async showResult(name, wheelName){
-    // Suspense delay: hiện overlay "Winner is..." trước
+
     if(this.state.cfg.suspense){
       $('#suspenseText').textContent = this.state.cfg.suspenseText || this.t('suspense.default');
       $('#suspenseOverlay').classList.add('on');
@@ -3002,7 +2965,7 @@ const app = {
       $('#suspenseOverlay').classList.remove('on');
     }
     const box = $('#resultModal .box');
-    // Tìm entry có tên khớp để lấy image (photo winner)
+
     let photoHtml = '';
     for(const wh of this.state.wheels){
       if(wh.type==='numbers' || wh.type==='range') continue;
@@ -3033,7 +2996,6 @@ const app = {
     }
   },
 
-  // ==== Text-to-Speech ====
   speak(text){
     if(!window.speechSynthesis) return;
     try{
@@ -3052,7 +3014,6 @@ const app = {
     }catch(e){}
   },
 
-  // ==== Templates ====
   openTemplates(){
     const cats = {};
     TEMPLATES.forEach(t=>{ const cat=this.templateText(t,'cat'); (cats[cat] = cats[cat]||[]).push(t); });
@@ -3091,7 +3052,6 @@ const app = {
     this.toast(this.t('status.createdTemplate',{name:this.templateText(t,'name')}));
   },
 
-  // ==== Statistics ====
   showStats(){
     const counts = {};
     let total = 0;
@@ -3128,7 +3088,7 @@ const app = {
     navigator.clipboard.writeText(decoded).then(()=>this.toast(this.t('status.copiedWithValue',{value:decoded})));
   },
   undoLastSpin(){
-    // tìm vòng có result mới nhất, restore
+
     let latestWheel=null, latestT=0;
     for(const w of this.state.wheels){
       const r = w.results?.[0];
@@ -3136,7 +3096,7 @@ const app = {
     }
     if(!latestWheel){ this.toast(this.t('status.noUndo')); return; }
     const r = latestWheel.results.shift();
-    // restore entry nếu đã bị xoá (removeWin)
+
     if(latestWheel.type!=='numbers' && r.id && !latestWheel.entries.find(e=>e.id===r.id)){
       latestWheel.entries.push({id:r.id, name:r.name, image:null});
     }
@@ -3155,13 +3115,11 @@ const app = {
     this.closeResult();
   },
 
-  // ---- tabs
   bindTabs(){
     $$('.tab-bar button').forEach(b=>{ b.onclick=()=>{ $$('.tab-bar button').forEach(x=>x.classList.remove('active')); b.classList.add('active'); $$('[data-tab-content]').forEach(p=>p.hidden=p.dataset.tabContent!==b.dataset.tab); }; });
     $$('.dlg-tabs button').forEach(b=>{ b.onclick=()=>{ b.parentElement.querySelectorAll('button').forEach(x=>x.classList.remove('active')); b.classList.add('active'); b.closest('.box').querySelectorAll('[data-cpanel]').forEach(p=>p.hidden=p.dataset.cpanel!==b.dataset.ctab); }; });
   },
 
-  // ---- custom dialog (thay alert/confirm/prompt native)
   dialog({title, body, input, buttons}){
     return new Promise(resolve => {
       const m = $('#dialogModal');
@@ -3235,32 +3193,26 @@ const app = {
     anim();
   },
 
-  // ---- secret hotkeys
   bindKeys(){
     let esc=0, konami=[], seq=['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];
     let buf='';
-    // ==== Chặn DevTools & View Source ====
-    // Chuột phải: cho phép hoàn toàn (user có thể paste/back/copy)
-    // View Source (Ctrl+U + browser menu): browser xử lý riêng, JS không bắt được click menu
-    //   → dùng DevTools-detection heuristic + HTML comment warning ở đầu file
-    // Skip DevTools detection on localhost/dev to avoid false positives.
-    // DevTools detection heuristic removed to avoid false positive lock screens
+
     window.addEventListener('keydown', e => {
-      // F12
+
       if(e.key === 'F12'){ e.preventDefault(); this.stealthFlash('#EA4335'); return; }
-      // Ctrl+U (view source)
+
       if(e.ctrlKey && !e.shiftKey && !e.altKey && (e.key === 'u' || e.key === 'U')){ e.preventDefault(); this.stealthFlash('#EA4335'); return; }
-      // Ctrl+Shift+I / J / C (DevTools shortcuts)
+
       if(e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'i' || e.key === 'J' || e.key === 'j' || e.key === 'C' || e.key === 'c')){
-        // KHÔNG chặn Ctrl+Shift+A (admin) hoặc các phím khác của app
+
         e.preventDefault(); this.stealthFlash('#EA4335'); return;
       }
-      // Ctrl+S (save page)
+
       if(e.ctrlKey && !e.shiftKey && !e.altKey && (e.key === 's' || e.key === 'S')){
         const inField = ['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName);
         if(!inField){ e.preventDefault(); return; }
       }
-    }, true); // capture phase để chặn trước
+    }, true); 
 
     window.addEventListener('keydown', e=>{
       const inField = ['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName);
@@ -3297,9 +3249,8 @@ const app = {
   },
   panic(){ document.body.classList.remove('admin'); this.renderAll(true); this.save(); this.toast(this.t('status.panic')); },
 
-  // ==== Chấm nháy phản hồi phím tắt ====
   stealthFlash(color='#4f6df5'){
-    // Chỉ 1 chấm 6px, không có text.
+
     const el = document.createElement('div');
     el.style.cssText = `position:fixed;bottom:3px;right:3px;width:6px;height:6px;background:${color};border-radius:50%;z-index:99999;pointer-events:none;opacity:.7`;
     document.body.appendChild(el);

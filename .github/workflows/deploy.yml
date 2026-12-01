@@ -27,28 +27,23 @@ jobs:
       - name: Prepare site directory
         run: |
           mkdir -p _site/assets/img _site/assets/css _site/assets/js _site/assets/mp3
-          # Landing hub + legacy .html redirects (spin.html, etc → /spin/)
           cp -v index.html spin.html duck.html _site/ 2>/dev/null || true
-          # Per-mode pages served at clean URLs: /spin/, /duck/
           for m in spin duck; do
             mkdir -p "_site/$m"
             cp -v "$m/index.html" "_site/$m/index.html"
           done
-          # English mirror: /en/ hub + /en/<mode>/ for every mode page.
           mkdir -p _site/en
           cp -v en/index.html _site/en/index.html
           for m in spin duck; do
             mkdir -p "_site/en/$m"
             cp -v "en/$m/index.html" "_site/en/$m/index.html"
           done
-          # Static assets
           cp -v assets/img/*.png assets/img/*.jpg assets/img/*.svg assets/img/*.webp _site/assets/img/ 2>/dev/null || true
           cp -v assets/css/*.css _site/assets/css/ 2>/dev/null || true
           cp -v assets/js/*.js _site/assets/js/ 2>/dev/null || true
           cp -v assets/mp3/*.mp3 _site/assets/mp3/ 2>/dev/null || true
           mkdir -p _site/assets/fonts/kpz
           cp -v assets/fonts/kpz/*.woff2 _site/assets/fonts/kpz/
-          # Root-level SEO / verification files
           cp -v CNAME robots.txt sitemap.xml _site/ 2>/dev/null || true
           cp -v google*.html _site/ 2>/dev/null || true
 

@@ -1,8 +1,4 @@
-# Build script: encode index.html -> index-encoded.html
-# Keeps the full <head> (SEO meta, OG, Twitter, JSON-LD) intact so crawlers see it.
-# Only the <body> is base64-encoded to discourage casual source viewing.
 
-# Script lives in /build; source HTML is at repo root.
 $repoRoot   = Split-Path -Parent $PSScriptRoot
 $sourceFile = Join-Path $repoRoot 'index.html'
 $outputFile = Join-Path $PSScriptRoot 'index-encoded.html'
@@ -48,16 +44,13 @@ $loader = @'
 </script>
 '@
 
-# Insert tiny noscript style right before </head>, keep full SEO head intact
 $noscriptStyle = '<style>body.__ns{background:#0f1120;color:#f1f3f9;font-family:sans-serif;margin:0;padding:40px;text-align:center}</style>'
 $headWithStyle = $headPart -replace '</head>', "$noscriptStyle</head>"
 
-# Plain-text SEO content block for crawlers without JS (Bing, Coc Coc, Zalo, Yandex)
-# Sits between <body> and the base64 blob. Hidden the moment JS runs.
 $seoBlock = @'
 <div id="seo-content" style="max-width:900px;margin:0 auto;padding:24px;font-family:sans-serif;line-height:1.7;color:#eef2f5">
-<h1>Spin &amp; Win — Vòng Quay May Mắn &amp; Bốc Thăm Ngẫu Nhiên Miễn Phí</h1>
-<p><strong>Spin &amp; Win</strong> (spinwin.io.vn) là công cụ vòng quay may mắn và bốc thăm ngẫu nhiên online miễn phí, dùng cho sự kiện, lớp học, livestream, chia đội và các hoạt động giải trí. Không cần đăng ký, không quảng cáo, hoạt động ngay trên trình duyệt.</p>
+<h1>Spin &amp; Win — Vòng Quay Tên &amp; Bốc Thăm Ngẫu Nhiên Miễn Phí</h1>
+<p><strong>Spin &amp; Win</strong> (spinwin.io.vn) là công cụ vòng quay tên và bốc thăm ngẫu nhiên online miễn phí, dùng cho sự kiện, lớp học, livestream, chia đội và các hoạt động giải trí. Không cần đăng ký, không quảng cáo, hoạt động ngay trên trình duyệt.</p>
 <h2>Tính năng chính</h2>
 <ul>
 <li><strong>Vòng quay tên ngẫu nhiên</strong> — nhập danh sách tên, quay để chọn ngẫu nhiên người thắng.</li>
@@ -80,7 +73,7 @@ $seoBlock = @'
 <h3>Có thể chia đội tự động không?</h3>
 <p>Có. Nhập danh sách và chọn số đội, hệ thống chia đều ngẫu nhiên.</p>
 <h2>Dùng cho mục đích nào?</h2>
-<p>Vòng quay may mắn dùng cho tiệc công ty, team building, quiz học sinh, livestream giveaway, chọn người thắng cuộc, bốc thăm giải thưởng, phân công công việc, chia nhóm học tập, chọn nhà hàng ăn trưa và mọi quyết định ngẫu nhiên cần công bằng minh bạch.</p>
+<p>Vòng quay tên dùng cho tiệc công ty, team building, quiz học sinh, livestream giveaway, chọn người thắng cuộc, bốc thăm giải thưởng, phân công công việc, chia nhóm học tập, chọn nhà hàng ăn trưa và mọi quyết định ngẫu nhiên cần công bằng minh bạch.</p>
 <p><em>Lưu ý: Spin &amp; Win là công cụ giải trí.</em></p>
 </div>
 <script>(function(){var el=document.getElementById('seo-content');if(el)el.style.display='none';})();</script>
