@@ -20,7 +20,7 @@
 <link rel="alternate" hreflang="x-default" href="https://spinwin.io.vn/duck/">
 <script>
   const internalMode = new URLSearchParams(location.search);
-  if (internalMode.get('admin') === '1' || internalMode.get('overlay') === '1' || internalMode.get('panel') === 'trick') {
+  if (internalMode.get('admin') === '1' || internalMode.get('overlay') === '1') {
     document.querySelectorAll('meta[name="robots"],meta[name="googlebot"]').forEach(meta => meta.setAttribute('content','noindex, nofollow, noarchive'));
   }
 </script>

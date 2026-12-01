@@ -27,8 +27,8 @@ jobs:
       - name: Prepare site directory
         run: |
           mkdir -p _site/assets/img _site/assets/css _site/assets/js _site/assets/mp3
-          # Landing hub + trick page + legacy .html redirects (spin.html, etc → /spin/)
-          cp -v index.html trick.html spin.html duck.html _site/ 2>/dev/null || true
+          # Landing hub + legacy .html redirects (spin.html, etc → /spin/)
+          cp -v index.html spin.html duck.html _site/ 2>/dev/null || true
           # Per-mode pages served at clean URLs: /spin/, /duck/
           for m in spin duck; do
             mkdir -p "_site/$m"

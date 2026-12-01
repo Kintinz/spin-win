@@ -36,7 +36,6 @@ lucky-wheel/
 ├── spin/index.html           mode: name wheel
 ├── duck/index.html           mode: random race track
 ├── {spin,duck}.html          stub redirect từ URL cũ sang path clean
-├── trick.html                utility page
 ├── CNAME                     tên miền tùy chỉnh (GitHub Pages)
 ├── robots.txt, sitemap.xml   SEO
 ├── assets/

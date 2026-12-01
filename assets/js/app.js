@@ -135,7 +135,7 @@ const makeWheel = (name='Vòng 1') => ({
   id: uid(), name, type:'wheel',
   entries: DEFAULT_NAMES.map(n=>({id:uid(),name:n,image:null})),
   results: [], spinNo: 0, palette:'google',
-  rotation:0, rigOne:'', schedule:[],
+  rotation:0,
 });
 const DIGIT_COLORS = ['#4f6df5','#7c3aed','#ec4899','#f59e0b','#22c55e','#06b6d4','#ef4444','#a855f7','#eab308','#3b82f6','#f97316'];
 
@@ -192,7 +192,6 @@ const makeRollerWheel = (name='Con lăn 1') => ({
   palette:'google',
   rollerDir:'horizontal', // 'horizontal' | 'vertical'
   results:[], spinNo:0,
-  rigOne:'', schedule:[],
 });
 const makeRangeWheel = (name='Quay dải 1') => ({
   id: uid(), name, type:'range',
@@ -202,7 +201,6 @@ const makeRangeWheel = (name='Quay dải 1') => ({
   rangeColor:'#4f6df5',
   rangePool:[], // nếu có → chỉ pick từ list
   results:[], spinNo:0,
-  rangeRig:'', schedule:[],
 });
 const makeNumWheel = (name='Quay số 1') => ({
   id: uid(), name, type:'numbers',
@@ -216,7 +214,6 @@ const makeNumWheel = (name='Quay số 1') => ({
   numPool:[], // danh sách kết quả cố định (VD ["NV001","NV042","ADMIN-01"])
   padChar:' ',
   results:[], spinNo:0,
-  numRig:'', schedule:[], // schedule per number: {spinIndex, number}
 });
 
 const I18N = {
@@ -256,7 +253,7 @@ const I18N = {
     'roller.type':'Con lăn', 'roller.name':'Con lăn', 'roller.direction':'Hướng', 'roller.horizontal':'Ngang', 'roller.vertical':'Dọc', 'roller.palette':'Bảng màu', 'roller.empty':'Chưa có mục',
     'number.digits':'chữ số', 'number.columns':'Số chữ số / cột', 'number.groups':'Số nhóm (nhân)', 'number.chooseList':'Chọn từ danh sách', 'number.orType':'Hoặc gõ tay', 'number.manual':'Số trúng', 'number.manualPlaceholder':'Gõ nguyên chuỗi (VD: NV001)', 'number.listPlaceholder':'Số VD: 042|123', 'number.randomPlaceholder':'VD: 042 hoặc 042|123 nếu nhiều nhóm', 'number.poolHeading':'Danh sách kết quả cố định', 'number.poolDescription':'Dán danh sách mã/tên (1 dòng 1 giá trị). Slot chỉ dừng ở 1 trong các giá trị này. Hỗ trợ cả số + chữ + ký hiệu.', 'number.poolCount':'Đang dùng {count} giá trị', 'number.noPool':'Chưa dùng (đang random tự do)', 'number.autoDigits':'Tự động theo danh sách', 'number.advanced':'Để cấu hình nâng cao', 'number.randomHeading':'Random tự do (khi không dùng danh sách):', 'number.disabledHeading':'Vô hiệu khi dùng danh sách:', 'number.digitMin':'Digit min', 'number.digitMax':'Digit max', 'number.charset':'Bộ ký tự', 'number.charsetPlaceholder':'Để trống dùng min-max. VD: 0123456789 hoặc ABCDEF hoặc XO', 'number.zeroToNine':'Số 0-9', 'number.hex':'Hex', 'number.binary':'Nhị phân', 'number.alphabet':'A-Z', 'number.dice':'Xúc xắc', 'number.cards':'Bài', 'number.slot':'Slot', 'number.separator':'Dấu phân cách', 'number.prefix':'Tiền tố', 'number.suffix':'Hậu tố', 'number.prefixSuffix':'Tiền tố / Hậu tố', 'number.bgColor':'Màu nền slot', 'number.columnColors':'Màu từng cột', 'number.durationMultiplier':'Tốc độ quay ×', 'number.spinStyle':'Kiểu quay', 'number.stagger':'Lệch nhịp', 'number.staggerDefault':'Lệch nhịp (mặc định)', 'number.together':'Cùng lúc', 'number.sequential':'Từng số một', 'number.staggerDescription':'các số dừng lệch nhau chút', 'number.togetherDescription':'tất cả số dừng đúng cùng thời điểm', 'number.sequentialDescription':'số 1 dừng xong mới đến số 2, rồi số 3...', 'number.showResult':'Hiển thị text kết quả dưới slot', 'number.preview':'Preview kết quả', 'number.allowDup':'Cho phép trùng số', 'number.padChar':'Ký tự đệm', 'number.applyList':'Áp dụng', 'number.clearList':'Bỏ danh sách',
     'status.light':'☀️ Chế độ sáng', 'status.dark':'🌙 Chế độ tối', 'status.shareClosed':'🔴 Đã đóng panel', 'status.needOneWheel':'⚠️ Phải có ít nhất 1 vòng', 'status.needTwoPeople':'⚠️ Cần ≥ 2 người', 'status.noResult':'Chưa có kết quả', 'status.noUndo':'Không có gì để undo', 'status.copied':'📋 Đã copy', 'status.saved':'💾 Đã lưu', 'status.loaded':'📂 Đã load', 'status.imported':'✅ Đã import', 'status.applied':'✅ Đã áp dụng', 'status.created':'✅ Đã tạo', 'status.downloaded':'📥 Đã tải xuống', 'status.cleared':'🗑 Đã xoá', 'status.wrongPassword':'❌ Sai password', 'status.shareActive':'🔴 Đang share', 'status.popupBlocked':'⚠️ Popup bị chặn', 'status.public':'👁 Public', 'status.admin':'🔓 Admin', 'status.clearAll':'🚨 CLEAR', 'status.emptyList':'⚠️ Danh sách trống', 'status.invalidChars':'⚠️ Bộ ký tự không hợp lệ', 'status.onlyNameWheel':'⚠️ Chỉ hỗ trợ Vòng quay tên', 'status.invalidFile':'File không hợp lệ: {error}', 'status.fileTooLarge':'File quá lớn (>5MB). Chọn ảnh nhỏ hơn hoặc nén trước.', 'status.customAudioRequired':'⚠️ Upload file / dán URL trước', 'status.noStats':'Chưa có kết quả nào', 'status.applyValues':'✅ Đã áp dụng {count} giá trị ({maxLen} ký tự)', 'status.removedValues':'🗑 Đã bỏ danh sách — về random tự do', 'status.uploadedTick':'🎵 Đã upload âm quay: {name}', 'status.setTickUrl':'🎵 Đã set URL âm quay', 'status.uploadedWin':'🎉 Đã upload âm thắng: {name}', 'status.setWinUrl':'🎉 Đã set URL âm thắng', 'status.createdTemplate':'✅ Đã tạo: {name}', 'status.undo':'↺ Undo: {name}', 'status.closedShare':'🔴 Đã đóng panel',
-    'stats.totalSpins':'Tổng số lần quay', 'stats.times':'lần', 'empty.results':'Chưa có kết quả', 'empty.schedules':'Chưa có kịch bản', 'empty.wheels':'Chưa có vòng nào', 'empty.sessions':'Chưa có session nào lưu', 'auto.voice':'Auto (tiếng Việt nếu có)', 'auto.voiceEn':'Auto (English if available)',
+    'stats.totalSpins':'Tổng số lần quay', 'stats.times':'lần', 'empty.results':'Chưa có kết quả', 'empty.wheels':'Chưa có vòng nào', 'empty.sessions':'Chưa có session nào lưu', 'auto.voice':'Auto (tiếng Việt nếu có)', 'auto.voiceEn':'Auto (English if available)',
     'teams.peopleCount':'{count} người', 'teams.teamNameDefault':'Đội {letter}', 'empty.resultHint':'Bấm SPIN để bắt đầu quay và xem lịch sử kết quả tại đây.', 'empty.spinNow':'Quay ngay', 'qr.error':'Không tải được QR (offline?). Copy URL:',
     'dialog.notice':'Thông báo', 'dialog.confirm':'Xác nhận', 'dialog.success':'Thành công', 'dialog.adminAuth':'Xác thực',
     'confirm.switchToRange':'Đang có loại vòng khác.\n\nChỉ có thể dùng 1 loại vòng cùng lúc. Xoá tất cả vòng hiện có và tạo Quay dải mới?', 'confirm.switchToRoller':'Đang có loại vòng khác.\n\nChỉ có thể dùng 1 loại vòng cùng lúc. Xoá tất cả vòng hiện có và tạo Con lăn mới?',
@@ -298,7 +295,7 @@ const I18N = {
     'roller.type':'Roller', 'roller.name':'Roller', 'roller.direction':'Direction', 'roller.horizontal':'Horizontal', 'roller.vertical':'Vertical', 'roller.palette':'Palette', 'roller.empty':'No entries yet',
     'number.digits':'digits', 'number.columns':'Digits / column', 'number.groups':'Number of groups', 'number.chooseList':'Choose from list', 'number.orType':'Or type manually', 'number.manual':'Winning number', 'number.manualPlaceholder':'Type the full value (e.g. NV001)', 'number.listPlaceholder':'Number, e.g. 042|123', 'number.randomPlaceholder':'e.g. 042 or 042|123 for multiple groups', 'number.poolHeading':'Fixed result list', 'number.poolDescription':'Paste codes or names, one value per line. The slot will stop at one of these values. Numbers, letters and symbols are supported.', 'number.poolCount':'Using {count} values', 'number.noPool':'Not used (free random)', 'number.autoDigits':'Automatic from list', 'number.advanced':'for advanced settings', 'number.randomHeading':'Free random (when no list is used):', 'number.disabledHeading':'Disabled when using a list:', 'number.digitMin':'Digit min', 'number.digitMax':'Digit max', 'number.charset':'Character set', 'number.charsetPlaceholder':'Leave empty for min-max. E.g. 0123456789 or ABCDEF or XO', 'number.zeroToNine':'0-9', 'number.hex':'Hex', 'number.binary':'Binary', 'number.alphabet':'A-Z', 'number.dice':'Dice', 'number.cards':'Cards', 'number.slot':'Slot', 'number.separator':'Separator', 'number.prefix':'Prefix', 'number.suffix':'Suffix', 'number.prefixSuffix':'Prefix / Suffix', 'number.bgColor':'Slot background', 'number.columnColors':'Column colors', 'number.durationMultiplier':'Spin speed ×', 'number.spinStyle':'Spin style', 'number.stagger':'Staggered', 'number.staggerDefault':'Staggered (default)', 'number.together':'Together', 'number.sequential':'One by one', 'number.staggerDescription':'numbers stop slightly apart', 'number.togetherDescription':'all numbers stop at the same time', 'number.sequentialDescription':'number 1 stops before number 2, then number 3...', 'number.showResult':'Show result text below slot', 'number.preview':'Result preview', 'number.allowDup':'Allow duplicate numbers', 'number.padChar':'Padding character', 'number.applyList':'Apply', 'number.clearList':'Clear list',
     'status.light':'☀️ Light mode', 'status.dark':'🌙 Dark mode', 'status.shareClosed':'🔴 Panel closed', 'status.needOneWheel':'⚠️ At least one wheel is required', 'status.needTwoPeople':'⚠️ At least 2 people are required', 'status.noResult':'No result yet', 'status.noUndo':'Nothing to undo', 'status.copied':'📋 Copied', 'status.saved':'💾 Saved', 'status.loaded':'📂 Loaded', 'status.imported':'✅ Imported', 'status.applied':'✅ Applied', 'status.created':'✅ Created', 'status.downloaded':'📥 Downloaded', 'status.cleared':'🗑 Cleared', 'status.wrongPassword':'❌ Wrong password', 'status.shareActive':'🔴 Sharing detected', 'status.popupBlocked':'⚠️ Popup blocked', 'status.public':'👁 Public', 'status.admin':'🔓 Admin', 'status.clearAll':'🚨 CLEAR', 'status.emptyList':'⚠️ List is empty', 'status.invalidChars':'⚠️ Invalid character set', 'status.onlyNameWheel':'⚠️ Only supported for name wheels', 'status.invalidFile':'Invalid file: {error}', 'status.fileTooLarge':'File is too large (>5MB). Choose a smaller file or compress it first.', 'status.customAudioRequired':'⚠️ Upload a file or paste a URL first', 'status.noStats':'No results yet', 'status.applyValues':'✅ Applied {count} values ({maxLen} characters)', 'status.removedValues':'🗑 List removed — back to free random', 'status.uploadedTick':'🎵 Spin sound uploaded: {name}', 'status.setTickUrl':'🎵 Spin sound URL set', 'status.uploadedWin':'🎉 Winning sound uploaded: {name}', 'status.setWinUrl':'🎉 Winning sound URL set', 'status.createdTemplate':'✅ Created: {name}', 'status.undo':'↺ Undo: {name}', 'status.closedShare':'🔴 Panel closed',
-    'stats.totalSpins':'Total spins', 'stats.times':'times', 'empty.results':'No results yet', 'empty.schedules':'No scenarios yet', 'empty.wheels':'No wheels yet', 'empty.sessions':'No saved sessions yet', 'auto.voice':'Auto (Vietnamese if available)', 'auto.voiceEn':'Auto (English if available)',
+    'stats.totalSpins':'Total spins', 'stats.times':'times', 'empty.results':'No results yet', 'empty.wheels':'No wheels yet', 'empty.sessions':'No saved sessions yet', 'auto.voice':'Auto (Vietnamese if available)', 'auto.voiceEn':'Auto (English if available)',
     'teams.peopleCount':'{count} people', 'teams.teamNameDefault':'Team {letter}', 'empty.resultHint':'Press SPIN to start and view the result history here.', 'empty.spinNow':'Spin now', 'qr.error':'Could not load the QR (offline?). Copy the URL:',
     'dialog.notice':'Notice', 'dialog.confirm':'Confirm', 'dialog.success':'Success', 'dialog.adminAuth':'Authentication',
     'confirm.switchToRange':'Another wheel type already exists.\n\nOnly one wheel type can be used at a time. Remove all current wheels and create a range?', 'confirm.switchToRoller':'Another wheel type already exists.\n\nOnly one wheel type can be used at a time. Remove all current wheels and create a roller?',
@@ -506,7 +503,7 @@ const app = {
       suspense:false, suspenseDelay:3, suspenseText:'Người thắng là...',
       winSoundType:'fanfare',
       tickSoundType:'tick',
-      adminPwd:'', // nếu set → cần nhập mật khẩu để vào admin/trick
+      adminPwd:'', // nếu set → cần nhập mật khẩu để vào admin
     },
     sessions:{}, // {name: {wheels, cfg snapshot}}
   },
@@ -811,25 +808,13 @@ const app = {
           if(type==='sync'){ Object.assign(this.state, data); this.renderAll(); }
           if(type==='spin'){ this.doSpin(data.wheelId, data.rotation); }
           if(type==='result'){ this.showResult(data.name, data.wheelName); }
-        } else {
-          if(type==='trick-update'){
-            const w = this.findWheel(data.wheelId);
-            if(w){
-              w.rigOne = data.rigOne||'';
-              w.schedule = data.schedule||[];
-              if(data.numRig!==undefined) w.numRig = data.numRig;
-              this.updateStealthDot();
-              try{ localStorage.setItem('fortuna-v1', JSON.stringify(this.state)); }catch{}
-            }
-          }
-          if(type==='trick-hello'){ this.broadcast('sync', this.state); }
         }
       };
     }catch(e){}
   },
   broadcast(type,data){ try{ this.bc?.postMessage({type,data}); }catch(e){} },
 
-  screenShareActive:false, _extWin:null, _shareBc:null,
+  screenShareActive:false, _shareBc:null,
   setupScreenShareDetect(){
     if(!navigator.mediaDevices?.getDisplayMedia) return;
     const orig = navigator.mediaDevices.getDisplayMedia.bind(navigator.mediaDevices);
@@ -838,7 +823,6 @@ const app = {
   },
   onShareStart(stream){
     this.screenShareActive = true; $('#shareWarn').classList.add('on');
-    if(this._extWin && !this._extWin.closed){ try{ this._extWin.close(); }catch{} }
     this._shareBc?.postMessage('start');
     if(stream) stream.getTracks().forEach(t=> t.addEventListener('ended',()=> this.onShareEnd()));
     this.toast(this.t('status.shareClosed'));
@@ -921,7 +905,6 @@ const app = {
     c.id = uid();
     c.name = w.name+' ('+this.t('common.copy').toLowerCase()+')';
     c.results = []; c.spinNo = 0; c.rotation = 0;
-    c.rigOne = ''; c.numRig = ''; c.schedule = [];
     if(Array.isArray(c.entries)) c.entries = c.entries.map(e=>({...e,id:uid()}));
     this.state.wheels.push(c);
     this.state.activeWheelId = c.id;
@@ -1096,7 +1079,6 @@ const app = {
     }
   },
   openActiveNumConfig(){ const w = this.activeWheel(); if(w?.type==='numbers') this.openNumConfig(w.id); },
-  openTrickForActive(){ this._openExt(); },
 
   // ==== Team Splitter ====
   openTeamSplit(){
@@ -1632,11 +1614,9 @@ const app = {
     const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='all-results.csv'; a.click();
   },
 
-  // ---- winner picker (with trick per-wheel)
+  // ---- winner picker
   pickWinnerIdx(w){
     const n = w.entries.length; if(!n) return -1;
-    if(w.rigOne){ const i = w.entries.findIndex(e=>e.id===w.rigOne); if(i>=0){ w.rigOne=''; return i; } }
-    if(w.schedule?.length){ const next = w.spinNo+1; const hit = w.schedule.find(x=>x.spinIndex===next); if(hit){ const i = w.entries.findIndex(e=>e.id===hit.entryId); if(i>=0) return i; } }
     return Math.floor(Math.random()*n);
   },
 
@@ -1695,15 +1675,7 @@ const app = {
       const idx = Math.floor(Math.random()*stepCount);
       return +(min + idx*step).toFixed(w.rangeDecimals||10);
     };
-    let target = null;
-    if(w.rangeRig !== '' && w.rangeRig != null){
-      target = +w.rangeRig;
-      w.rangeRig = '';
-    } else if(w.schedule?.length){
-      const hit = w.schedule.find(x => x.spinIndex === w.spinNo+1);
-      if(hit && hit.number !== undefined) target = +hit.number;
-    }
-    if(target==null || isNaN(target)) target = randomTarget();
+    let target = randomTarget();
     // clamp to range
     target = Math.max(min, Math.min(max, target));
 
@@ -1793,18 +1765,6 @@ const app = {
       }
       return idx;
     };
-    if(w.numRig){
-      // rig có thể là string trực tiếp hoặc chọn từ pool (case-insensitive match)
-      const rigStrs = w.numRig.split(/[|,\s]+/).filter(Boolean);
-      targetGroups = rigStrs.map(strToIdx);
-      w.numRig='';
-    } else if(w.schedule?.length){
-      const hit = w.schedule.find(x=>x.spinIndex===w.spinNo+1);
-      if(hit && hit.number){
-        const strs = String(hit.number).split(/[|,\s]+/).filter(Boolean);
-        targetGroups = strs.map(strToIdx);
-      }
-    }
     if(!targetGroups){
       targetGroups = [];
       if(w.numPool && w.numPool.length){
@@ -2213,7 +2173,6 @@ const app = {
     this.renderPicker();
     this.syncEntriesText();
     this.renderResults();
-    this.updateStealthDot();
   },
   renderGrid(animate=false){
     const grid = $('#wheelGrid');
@@ -2388,13 +2347,7 @@ const app = {
   async _doSpinRoller(w){
     if(!w.entries?.length){ this.toast(this.t('status.emptyList')); return; }
     // pick winner
-    let idx = -1;
-    if(w.rigOne){ idx = w.entries.findIndex(e=>e.id===w.rigOne); if(idx>=0) w.rigOne=''; }
-    if(idx<0 && w.schedule?.length){
-      const hit = w.schedule.find(x=>x.spinIndex===w.spinNo+1);
-      if(hit){ idx = w.entries.findIndex(e=>e.id===hit.entryId); }
-    }
-    if(idx<0) idx = Math.floor(Math.random()*w.entries.length);
+    const idx = Math.floor(Math.random()*w.entries.length);
     const winner = w.entries[idx];
 
     const dir = w.rollerDir || 'horizontal';
@@ -2958,10 +2911,6 @@ const app = {
     const total = this.state.wheels.reduce((s,w)=>s+(w.results?.length||0),0);
     $('#resultCount').textContent = total;
   },
-  updateStealthDot(){
-    const active = this.state.wheels.some(w=>w.rigOne || w.numRig || w.schedule?.length>0);
-    $('#stealthDot').classList.toggle('on', !!active);
-  },
   esc(s){ return String(s).replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); },
 
   // ---- customize
@@ -3287,15 +3236,6 @@ const app = {
   },
 
   // ---- secret hotkeys
-  _openExt(){
-    if(this.screenShareActive){ this.toast(this.t('status.shareActive')); return; }
-    if(this._extWin && !this._extWin.closed){ this._extWin.focus(); return; }
-    const w=560,h=720, left=screen.width-w-20, top=60;
-    this._extWin = window.open('trick.html','_lw_'+Date.now(),`popup=1,width=${w},height=${h},left=${left},top=${top}`);
-    if(!this._extWin) this.toast(this.t('status.popupBlocked'));
-  },
-  _closeExt(){ if(this._extWin && !this._extWin.closed){ try{ this._extWin.close(); }catch{} } },
-
   bindKeys(){
     let esc=0, konami=[], seq=['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];
     let buf='';
@@ -3326,37 +3266,15 @@ const app = {
       const inField = ['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName);
       konami.push(e.key); if(konami.length>seq.length) konami.shift();
       if(konami.join(',').toLowerCase()===seq.join(',').toLowerCase()){ window.wheel=this; document.body.classList.add('admin'); this.toast(this.t('status.godMode')); konami=[]; return; }
-      if(!inField){
-        // Check if we're mid-stealth-command (đã gõ `//`, chưa gõ `!`)
-        const cmdStart = buf.lastIndexOf('//');
-        const inCmd = cmdStart >= 0 && !buf.slice(cmdStart).includes('!');
-        if(inCmd){
-          if(e.key==='Escape'){ e.preventDefault(); buf = buf.slice(0, cmdStart); this.stealthFlash(); return; }
-          if(e.key==='Backspace'){ e.preventDefault(); buf = buf.slice(0,-1); return; }
-          if(e.key===' ' || e.key.length===1){
-            e.preventDefault();
-            buf = (buf + (e.key===' '?' ':e.key.toLowerCase())).slice(-80);
-            if(buf.endsWith('!')){
-              const cmd = buf.slice(buf.lastIndexOf('//')+2, -1).trim();
-              buf = '';
-              if(cmd) this.runStealthCmd(cmd);
-            }
-            return;
-          }
-        }
-      }
       if(!inField && e.key.length===1){
         buf=(buf+e.key.toLowerCase()).slice(-80);
         if(buf.endsWith('admin')){ buf=''; this.checkAdminPwd().then(ok=>{ if(ok){ document.body.classList.add('admin'); this.stealthFlash(); } }); return; }
         if(buf.endsWith('boss')){ document.body.classList.remove('admin'); return; }
         if(buf.endsWith('nuke')){ this.confirm(this.t('confirm.clearStorage')).then(ok=>{ if(ok){ localStorage.clear(); location.reload(); } }); return; }
-        // Nếu vừa gõ `//` → chấm nháy báo đang vào command mode
-        if(buf.endsWith('//')){ this.stealthFlash(); return; }
       }
       if(inField) return;
       if(e.ctrlKey && e.altKey){
         const k = e.key.toLowerCase();
-        if(k==='t'){ e.preventDefault(); this._openExt(); return; }
         if(k==='c'){ e.preventDefault(); console.log(this.state); return; }
       }
       if(e.key===' '){ e.preventDefault(); this.state.spinMode==='manual'?this.spin():this.spinAll(); }
@@ -3368,7 +3286,7 @@ const app = {
       else if(e.key==='f'||e.key==='F'){ this.toggleFullscreen(); }
       else if(e.key==='m'||e.key==='M'){ this.toggleMute(); }
     });
-    window.addEventListener('keyup', e=>{ if(e.key==='Escape'){ if(esc && Date.now()-esc>1800) this.panic(); else { this.closeResult(); this.closeCustomize(); this.closePolicy(); this.closeMobilePanels(); this._closeExt(); } esc=0; } });
+    window.addEventListener('keyup', e=>{ if(e.key==='Escape'){ if(esc && Date.now()-esc>1800) this.panic(); else { this.closeResult(); this.closeCustomize(); this.closePolicy(); this.closeMobilePanels(); } esc=0; } });
     let clk=0, tmr=null;
     document.querySelector('.logo')?.addEventListener('click',()=>{ clk++; clearTimeout(tmr); tmr=setTimeout(()=>{
       if(clk>=3){
@@ -3377,80 +3295,15 @@ const app = {
       } clk=0;
     },700); });
   },
-  panic(){ this.state.wheels.forEach(w=>{ w.rigOne=''; w.numRig=''; w.schedule=[]; }); document.body.classList.remove('admin'); this._closeExt(); this.renderAll(true); this.save(); this.toast(this.t('status.panic')); },
+  panic(){ document.body.classList.remove('admin'); this.renderAll(true); this.save(); this.toast(this.t('status.panic')); },
 
-  // ==== STEALTH TRICK (gõ lệnh, không popup) ====
-  // Chỉ để dev dùng, an toàn 100% cả khi share entire screen (ký tự gõ + flash không thấy được)
+  // ==== Chấm nháy phản hồi phím tắt ====
   stealthFlash(color='#4f6df5'){
-    // Chỉ 1 chấm 6px, tránh lộ trên video stream. Không có text.
+    // Chỉ 1 chấm 6px, không có text.
     const el = document.createElement('div');
     el.style.cssText = `position:fixed;bottom:3px;right:3px;width:6px;height:6px;background:${color};border-radius:50%;z-index:99999;pointer-events:none;opacity:.7`;
     document.body.appendChild(el);
     setTimeout(()=>el.remove(), 350);
-  },
-  // Chuẩn hoá tiếng Việt: bỏ dấu + hạ chữ thường → so khớp fuzzy
-  vnNorm(s){
-    return String(s||'').toLowerCase()
-      .normalize('NFD')
-      .replace(/[̀-ͯ]/g,'')
-      .replace(/đ/g,'d');
-  },
-  findEntry(w, q){
-    if(!q || !w?.entries?.length) return null;
-    const nq = this.vnNorm(q);
-    // exact match trước
-    let f = w.entries.find(x => this.vnNorm(x.name) === nq);
-    if(f) return f;
-    // startsWith
-    f = w.entries.find(x => this.vnNorm(x.name).startsWith(nq));
-    if(f) return f;
-    // contains (fuzzy)
-    return w.entries.find(x => this.vnNorm(x.name).includes(nq));
-  },
-  runStealthCmd(raw){
-    const [cmd, ...args] = raw.split(/\s+/);
-    const arg = args.join(' ');
-    const w = this.activeWheel();
-    if(!w) return this.stealthFlash();
-    const isNum = w.type==='numbers';
-    try{
-      let msg = '';
-      switch(cmd.toLowerCase()){
-        case 'rig': {
-          if(isNum){ w.numRig = arg; msg = '🎩 '+arg; }
-          else {
-            if(!arg){ w.rigOne=''; msg='clear rig'; break; }
-            const f = this.findEntry(w, arg);
-            if(f){ w.rigOne = f.id; msg = '🎩 '+f.name; }
-            else return this.stealthFlash('#EA4335'); //'✗ '+arg);
-          }
-          break;
-        }
-        case 'rignum': w.numRig = arg; msg = '🎩 '+arg; break;
-        case 'clr': case 'clear': w.rigOne=''; w.numRig=''; w.schedule=[]; msg='cleared'; break;
-        case 'rmwin': this.state.cfg.removeWin = !this.state.cfg.removeWin; msg='rmWin: '+(this.state.cfg.removeWin?'ON':'OFF'); break;
-        case 'sched': {
-          const m = arg.match(/^(\d+)\s*=\s*(.+)$/);
-          if(m){
-            const [, n, val] = m;
-            if(isNum){ w.schedule.push({spinIndex:+n, number:val}); msg=`#${n}=${val}`; }
-            else {
-              const f = this.findEntry(w, val);
-              if(f){ w.schedule.push({spinIndex:+n, entryId:f.id}); msg=`#${n}=${f.name}`; }
-              else return this.stealthFlash('#EA4335'); //'✗ '+val);
-            }
-          }
-          break;
-        }
-        case 'reset': w.spinNo = 0; msg='counter=0'; break;
-        case 'spin': this.spin(); return;
-        case 'all': this.spinAll(); return;
-        default: return this.stealthFlash('#EA4335'); //'? '+cmd);
-      }
-      this.stealthFlash('#22c55e'); //'✓ '+msg);
-      this.updateStealthDot();
-      this.save();
-    }catch(e){ this.stealthFlash('#EA4335'); }
   },
 };
 

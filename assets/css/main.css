@@ -377,8 +377,6 @@
   .policy-section p{margin:0;color:var(--muted);font-size:12px;line-height:1.65}
   .policy-footer{margin-top:14px;padding-top:12px;border-top:1px solid var(--border);color:var(--dim);font-size:11px;line-height:1.55}
   .policy-actions{display:flex;justify-content:flex-end;margin-top:18px}
-  .stealth-dot{position:fixed;bottom:6px;right:6px;width:6px;height:6px;border-radius:50%;background:var(--red);z-index:9999;pointer-events:none;box-shadow:0 0 6px var(--red);display:none}
-  body.admin .stealth-dot.on{display:block}
 
   .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(20px) scale(.98);background:var(--panel);border:1px solid var(--border);padding:10px 16px;border-radius:8px;z-index:2000;opacity:0;transition:opacity var(--motion-base) var(--motion-ease),transform var(--motion-base) var(--motion-pop),background var(--motion-slow) var(--motion-ease),border-color var(--motion-slow) var(--motion-ease);box-shadow:var(--shadow);font-size:13px;pointer-events:none;display:inline-flex;align-items:center;gap:12px;max-width:calc(100vw - 40px)}
   .toast.on{pointer-events:auto}

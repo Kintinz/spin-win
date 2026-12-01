@@ -37,7 +37,7 @@
 <meta name="keywords" content="random name picker, wheel of names, spin the wheel, random winner picker, free name picker, name wheel online, random chooser">
 <script>
   const internalMode = new URLSearchParams(location.search);
-  if (internalMode.get('admin') === '1' || internalMode.get('overlay') === '1' || internalMode.get('panel') === 'trick') {
+  if (internalMode.get('admin') === '1' || internalMode.get('overlay') === '1') {
     document.querySelectorAll('meta[name="robots"],meta[name="googlebot"]').forEach(meta => meta.setAttribute('content','noindex, nofollow, noarchive'));
   }
 </script>
@@ -283,7 +283,6 @@
   </aside>
 </main>
 
-<div class="stealth-dot admin-only" id="stealthDot"></div>
 <div class="share-warn" id="shareWarn"><span class="ui-icon-slot" data-icon="screen-share-off" aria-hidden="true"></span> SCREEN SHARING DETECTED — Control panel disabled</div>
 
 <button class="policy-fab" id="policyFab" type="button" title="Read usage rules" aria-label="Read usage rules"><span class="ui-icon-slot" data-icon="triangle-alert" aria-hidden="true"></span><span class="policy-tooltip" data-i18n="policy.open" aria-hidden="true">Read usage rules</span></button>
